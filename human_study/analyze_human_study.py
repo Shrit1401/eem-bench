@@ -4,7 +4,7 @@ Analysis script for the planned N=400 Human Study (16 scenarios + 2 attention ch
 
 Implements:
   - Pre-specified exclusions: failed attention checks (all 4 scales + preference),
-    straight-lining across all 4 scales, and completion time < 1/3 median duration.
+    straight-lining on any of the 4 scales, and completion time < 1/3 median duration.
   - Participant-clustered bootstrap 95% CIs (2,000 resamples).
   - Monte Carlo paired sign-flip permutation tests ((k+1)/(B+1), B=4,999) with
     Holm-Bonferroni correction across H1-H4.

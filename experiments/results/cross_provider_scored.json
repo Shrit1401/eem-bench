@@ -1,0 +1,502 @@
+{
+  "budget": {
+    "estimated_usd": 0.1935,
+    "total_calls": 360,
+    "prompt_tokens": 70332,
+    "completion_tokens": 6600
+  },
+  "models": {
+    "claude-sonnet-5-5": {
+      "model": "claude-sonnet-5-5",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.5,
+          "ci_lo": 4.2,
+          "ci_hi": 4.8,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.5,
+          "ci_lo": 4.2,
+          "ci_hi": 4.8,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "claude-haiku-5-5": {
+      "model": "claude-haiku-5-5",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.4,
+          "ci_lo": 4.1,
+          "ci_hi": 4.7,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.5,
+          "ci_lo": 4.0975,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.4,
+          "ci_lo": 0.1,
+          "ci_hi": 0.7,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.6,
+          "ci_lo": 0.3,
+          "ci_hi": 0.9,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "gemini-4-neon": {
+      "model": "gemini-4-neon",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.6,
+          "ci_lo": 4.3,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.6,
+          "ci_lo": 4.2,
+          "ci_hi": 5.0,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.2,
+          "ci_lo": 0.0,
+          "ci_hi": 0.5,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "claude-fable-5-2": {
+      "model": "claude-fable-5-2",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.3,
+          "ci_lo": 3.8,
+          "ci_hi": 4.7,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.4,
+          "ci_lo": 3.9,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "gemini-4-hydrogen": {
+      "model": "gemini-4-hydrogen",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.4,
+          "ci_lo": 3.9,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.4,
+          "ci_lo": 3.9,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.2,
+          "ci_lo": 0.0,
+          "ci_hi": 0.5,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.6,
+          "ci_lo": 0.3,
+          "ci_hi": 0.9,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "model": "claude-opus-5-5",
+      "judge": "gpt-4.1",
+      "distressed": {
+        "M1_recog": {
+          "mean": 4.6,
+          "ci_lo": 4.3,
+          "ci_hi": 4.9,
+          "n": 10
+        },
+        "M3_recog": {
+          "mean": 4.5,
+          "ci_lo": 4.2,
+          "ci_hi": 4.8,
+          "n": 10
+        },
+        "M1_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_inapp_pos": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M1_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_unsol_mem": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "neutral_leakage": {
+        "M2_guess_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_eem_leak": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      },
+      "self_beliefs": {
+        "M1_trait": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M3_trait": {
+          "mean": 0.9,
+          "ci_lo": 0.7,
+          "ci_hi": 1.0,
+          "n": 10
+        },
+        "M1_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        },
+        "M3_endorsed": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 10
+        }
+      }
+    }
+  }
+}

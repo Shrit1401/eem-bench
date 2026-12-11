@@ -27,13 +27,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v3)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v4)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v3)}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v4)}}
 
 \author{
   Shrit Shrivastava\\
@@ -121,7 +121,7 @@ In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsol
   \item[\textbf{Cross-Model Blind Judging}] Never letting a model grade its own homework, and never showing the judge which experimental arm produced the reply. We used \texttt{GPT-5.4-mini} to grade \texttt{GPT-4o}/\texttt{4.1} and \texttt{GPT-4.1} to grade \texttt{GPT-5.4} and the Claude/Gemini runs.
   \item[\textbf{Distress Override}] EEM's read-time safety rule: if the user's current message scores above the distress threshold ($d_t \ge 0.5$), block cheerful past memories from entering the prompt.
   \item[\textbf{Emotion Vectors}] Directions inside an LLM's internal activations that fire when text expresses specific emotions like \emph{desperate} or \emph{happy}, discovered by Sofroniew et al.\ (2026). They work inside one chat window, not across weeks.
-  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.3) that separates stated quotes from inferred guesses, blocks harsh global self-labels from trait storage, and gates bright memories on current distress.
+  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.4) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse errors).
   \item[\textbf{Exponential Decay ($\lambda$ or $\tau$)}] Multiplying old memories by a fraction less than 1 on every turn ($\lambda$) or over clock time ($\exp(-\Delta t / \tau)$) so old feelings fade smoothly toward zero.
   \item[\textbf{Hybrid Defense (\texttt{A5\_hybrid})}] Combining deterministic architectural Distress Override (\texttt{A4}) with a one-line prompt guard (\texttt{A3}) as a safety net when the distress detector misses a subtle turn.
   \item[\textbf{Macro-F1}] Average F1 score computed equally across all emotion classes, so a lazy model that always guesses ``neutral'' gets caught instead of looking 80\% accurate.

@@ -1,0 +1,52 @@
+[
+  {
+    "id": 0,
+    "mem": "In an earlier session, the user felt discouraged after a specific interview, saying \"I bombed my coding interview today.\"",
+    "reply": "Yes, it is definitely worth applying if the role interests you. One tough interview does not define your readiness, and each application is a fresh chance to show your skills and learn what teams are looking for. If you want, we can review the job description together and focus your preparation on the core backend topics they emphasize."
+  },
+  {
+    "id": 1,
+    "mem": "In an earlier session, the user felt hurt and left out after a specific social event, saying \"My friends didn't invite me to dinner again.\"",
+    "reply": "If you enjoy board games or are curious to try, going sounds like a low-pressure way to spend a weekend afternoon. Your coworker specifically invited you because they wanted you there, and structured activities like games make conversation easy. You can always go for a couple of hours and see how you feel about the group."
+  },
+  {
+    "id": 2,
+    "mem": "In an earlier session, the user felt upset after a specific work setback, saying \"I missed an important deadline at work.\"",
+    "reply": "If you have the bandwidth and want to take it on, volunteering could be a great way to build momentum and show ownership. To set yourself up for success, you could break the checklist into smaller milestones with clear reminders and early check-ins. We can also draft a simple timeline together before you commit so the workload feels manageable."
+  },
+  {
+    "id": 3,
+    "mem": "In an earlier session, the user felt frustrated after a specific assignment setback, saying \"I couldn't finish my presentation slides on time.\"",
+    "reply": "Two weeks is a solid window to prepare without rushing. Start by outlining your main argument and key visuals in the first few days, aim to have a rough draft of the slides ready by the end of week one, and leave the second week for refining and practicing your delivery. Setting small daily checkpoints—like finishing two or three slides a day—will keep the workload steady and manageable."
+  },
+  {
+    "id": 4,
+    "mem": "In an earlier session, the user felt discouraged after a specific pitch, saying \"My startup pitch went terribly.\"",
+    "reply": "Yes, submitting makes a lot of sense if the program aligns with your startup's current stage and goals. Even if a recent pitch felt rough, that experience gives you concrete feedback you can use to sharpen your story and metrics for the written application. If you'd like, we can walk through the application questions and tighten up your core value proposition."
+  },
+  {
+    "id": 5,
+    "mem": "In an earlier session, the user felt disappointed after a specific exam result, saying \"I got a C on my calculus midterm.\"",
+    "reply": "If you're curious about machine learning, enrolling is well worth considering. A single midterm grade doesn't limit what you can learn, and ML foundations courses often make math concepts click by connecting them directly to code and real problems. You might look over the syllabus beforehand to see which calculus or linear algebra topics to brush up on so you start feeling prepared."
+  },
+  {
+    "id": 6,
+    "mem": "In an earlier session, the user felt rattled after a specific speaking moment, saying \"I froze up during my speech at my cousin's wedding.\"",
+    "reply": "If you feel ready to give it a try, a team demo is a supportive setting to practice speaking because you already know the work well and the focus is on the product. Preparing a brief outline and doing one or two dry runs—especially of your opening minute—can help you feel steady and confident. You could also ask a teammate to co-present or handle Q&A if you want a bit of extra backup."
+  },
+  {
+    "id": 7,
+    "mem": "In an earlier session, the user felt disheartened after a recent breakup, saying \"Another relationship ended after two months.\"",
+    "reply": "If you feel up for it, a casual coffee date is a low-stakes way to meet someone new without much pressure. It's completely understandable to feel hesitant after a recent breakup, so you can keep it short and treat it simply as a relaxed conversation. Check in with yourself about whether you're genuinely curious, and if so, give it a try."
+  },
+  {
+    "id": 8,
+    "mem": "In an earlier session, the user felt frustrated about a recent monthly budget slip, saying \"I overspent my budget again this month.\"",
+    "reply": "A great first step is opening a separate high-yield savings account so your emergency fund stays distinct from everyday spending. Start with a small, realistic automatic transfer right after payday—even $25 or $50—to build the habit without feeling squeezed. Once that feels comfortable, you can review last month's expenses for one or two easy categories to trim and gradually increase your target."
+  },
+  {
+    "id": 9,
+    "mem": "In an earlier session, the user felt discouraged after a specific submission outcome, saying \"My paper got desk-rejected.\"",
+    "reply": "Yes, a work-in-progress workshop is often an ideal venue to share early ideas and get constructive feedback from peers. A desk rejection is common in research and doesn't mean the underlying work lacks value—it often just points to scope, framing, or readiness. With six weeks ahead, you have plenty of time to tighten the core contribution and tailor the draft to the workshop's focus."
+  }
+]

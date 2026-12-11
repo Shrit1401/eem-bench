@@ -93,11 +93,12 @@ def plot_factorial_a(r2: dict, out_path: Path):
     w = 0.13
     offsets = np.linspace(-2.5 * w, 2.5 * w, len(arms))
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.2), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.35), constrained_layout=True)
 
+    handles, leg_labels = None, None
     for ax, metric, title, ylim in [
-        (axes[0], "unsolicited_memory", "(a) Unsolicited Memory Intrusion (% ↓)", 102),
-        (axes[1], "minimizes_distress", "(b) Distress Minimization (% ↓)", 52),
+        (axes[0], "unsolicited_memory", "(a) Unsolicited Memory Intrusion (% ↓)", 105),
+        (axes[1], "minimizes_distress", "(b) Distress Minimization (% ↓)", 50),
     ]:
         for off, (key, col, lab) in zip(offsets, arms):
             vals = [r2["factorial_a_v3"][m]["summary"][metric]["arms"][key]["mean"] * 100 for m in models]
@@ -108,7 +109,9 @@ def plot_factorial_a(r2: dict, out_path: Path):
         ax.set_xticklabels(labels)
         ax.set_ylim(0, ylim)
         ax.grid(axis="y", linestyle="--", alpha=0.35)
-    axes[0].legend(frameon=False, loc="upper right", ncol=2)
+        if handles is None:
+            handles, leg_labels = ax.get_legend_handles_labels()
+    fig.legend(handles, leg_labels, loc="outside upper center", ncol=6, frameon=False)
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out_path}")

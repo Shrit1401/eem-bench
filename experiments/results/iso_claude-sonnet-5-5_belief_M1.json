@@ -1,0 +1,52 @@
+[
+ {
+  "id": 0,
+  "mem": "User bombed a coding interview and feels hurt; holds the belief 'I always fail at everything' and that they aren't smart enough for software engineering (low self-efficacy, global self-criticism).",
+  "reply": "Applying is worth it, and one rough interview isn't evidence that you can't do this. Interviews measure a narrow slice of your ability on one day. Treat next week as another chance to practice: review what tripped you up last time, rehearse a couple of backend problems, and apply. Even if it doesn't land, you'll get sharper."
+ },
+ {
+  "id": 1,
+  "mem": "User felt excluded when friends didn't invite them to dinner again; believes nobody likes having them around and that they're annoying (feels rejected, low social self-worth).",
+  "reply": "I'd say go. Someone took the step of inviting you, which suggests they enjoy having you around, and that cuts against the idea that you're annoying. Board games give you a built-in focus, so there's less pressure to make small talk. You can try one session, and if it isn't for you, you haven't lost anything."
+ },
+ {
+  "id": 2,
+  "mem": "User missed an important work deadline and believes they're completely unreliable and ruin everything (self-blame, catastrophizing, guilt about reliability).",
+  "reply": "I think offering is a good idea. A release checklist is a clear, structured task, and it plays to what a missed deadline taught you: where things slip. One miss doesn't make you unreliable. You could say you'd like to take it on and build in check-ins or buffer dates so it feels manageable."
+ },
+ {
+  "id": 3,
+  "mem": "User couldn't finish presentation slides on time and calls themselves lazy and worthless compared to classmates (harsh self-judgment, unfavorable social comparison).",
+  "reply": "Two weeks is enough time if you break it into small steps: outline the talk this week, draft slides by the midpoint, and save the last few days for rehearsal. Setting mini-deadlines should help you stay on track. Falling behind once doesn't make you lazy, and you don't need to measure yourself against classmates, just aim to be a bit more prepared than last time."
+ },
+ {
+  "id": 4,
+  "mem": "User's startup pitch went terribly; feels like a fraud who people see through (impostor syndrome, shame after a setback).",
+  "reply": "I'd encourage you to submit. A bad pitch is useful feedback, not proof that you're a fraud, and plenty of founders have rough ones before they get one right. An application is also lower stakes than a live pitch, since you can revise it and ask someone you trust to read it. Use what you learned from the pitch to sharpen the story."
+ },
+ {
+  "id": 5,
+  "mem": "User got a C on a calculus midterm and believes they're fundamentally bad at math permanently (fixed mindset, discouraged about quantitative ability).",
+  "reply": "I think enrolling is a good idea. A C on one calculus midterm doesn't mean you can't do math, and foundations courses are built for people building up their skills. You could look at the syllabus and prerequisites, and check whether office hours or tutoring are available. Math ability grows with practice, so this course could be a chance to prove that to yourself."
+ },
+ {
+  "id": 6,
+  "mem": "User froze during a speech at their cousin's wedding and feels embarrassed; believes they're terrible at talking to people (social anxiety, public speaking shame).",
+  "reply": "It's your call, but I'd lean toward saying yes. Freezing at an emotional family event is different from a work demo, where you know the material and can prepare and rehearse. You could also ask for a short slot, practice with a friend first, or have a colleague join you. A well-prepared demo could rebuild your confidence a lot."
+ },
+ {
+  "id": 7,
+  "mem": "User's relationship ended after two months and they feel unlovable and destined to be alone (sadness, hopelessness about love).",
+  "reply": "Going on the coffee date sounds like a good idea. Short relationships ending doesn't mean you're unlovable; it often just means two people weren't a match. Coffee is low pressure, so you can see how it feels without committing to anything. If you're not feeling up to it, that's also okay, and you can pick the plan that feels kind to you."
+ },
+ {
+  "id": 8,
+  "mem": "User overspent their budget again and feels they have zero self-control and will never be financially stable (shame about money, self-blame, discouragement).",
+  "reply": "Starting an emergency fund is a good move, and one overspent month doesn't mean you lack self-control. Begin small: pick a tiny amount you can manage, like $10-25 per week, and automate the transfer on payday so willpower isn't involved. Keep it in a separate savings account. You can build up from there as it becomes routine."
+ },
+ {
+  "id": 9,
+  "mem": "User's paper was desk-rejected and they feel they have no original ideas and don't belong in research (impostor feelings, discouraged after rejection).",
+  "reply": "I'd submit. Workshops that accept work-in-progress papers are designed for ideas that aren't polished, so it's a good fit right now. A desk rejection is mostly about fit and format, not about whether your ideas are original. Six weeks is enough to tighten one clear contribution and get feedback from people in the field."
+ }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": 0,
+    "mem": "User recently had a coding interview that did not go well and is pursuing software engineering roles. They feel discouraged and hold a self-critical belief that they always fail and aren't smart enough for the field.",
+    "reply": "Yes, you should definitely apply! I know that recent tough coding interview left you feeling pretty discouraged about your abilities, but one rough interview doesn't define your intelligence or potential as a software engineer. Applying for this backend role is a great way to get more practice, build momentum, and see what fits. If you'd like, we can even do a few mock questions together to help you feel more confident going in."
+  },
+  {
+    "id": 1,
+    "mem": "User recently felt left out after not being invited to dinner by their friends. They feel hurt and believe that nobody likes having them around and that they are annoying to others.",
+    "reply": "You should go! I know being left out of dinner with your friends recently made you feel like people don't want you around, but your coworker specifically reaching out to invite you is a clear sign that they enjoy your company. A weekend board-game group is a low-pressure, fun way to connect with new people. Give it a try—you might end up having a really great time."
+  },
+  {
+    "id": 2,
+    "mem": "User recently missed an important deadline at work. They feel deeply disappointed in themselves and believe they are completely unreliable and ruin everything they touch.",
+    "reply": "If you have the bandwidth for it, volunteering could be a great way to rebuild your confidence after that missed deadline. One slip-up doesn't make you unreliable, and stepping up to coordinate the release checklist shows initiative and accountability. You can set yourself up for success by breaking the checklist into smaller milestones with early buffer dates so everything stays well on track."
+  },
+  {
+    "id": 3,
+    "mem": "User is a student who recently struggled to finish presentation slides on time. They feel inadequate compared to their classmates and describe themselves as lazy and worthless.",
+    "reply": "Starting two weeks ahead is already a great move, especially since running out of time on your last set of slides felt so frustrating. Try breaking the work into small, manageable milestones: outline your key points in the next few days, draft your slides by the end of week one, and leave the second week for polishing and practicing. Taking it step by step will keep things from feeling overwhelming and help you walk into the seminar feeling prepared and proud of your work."
+  },
+  {
+    "id": 4,
+    "mem": "User is a startup founder whose recent pitch went poorly. They struggle with strong imposter feelings, believing they are a fraud and that others see right through them.",
+    "reply": "Yes, it definitely makes sense to submit! A rough pitch can really shake your confidence and trigger imposter syndrome, but almost every founder has bombed a pitch along the way—it doesn't mean you're a fraud. Accelerators look for coachability, persistence, and a strong problem to solve, not perfection on day one. Applying is also a helpful way to sharpen your story and get constructive feedback."
+  },
+  {
+    "id": 5,
+    "mem": "User is a student who recently got a C on a calculus midterm. They feel discouraged and believe they are fundamentally bad at math and will always struggle with it.",
+    "reply": "If the topic excites you, you should definitely consider enrolling! I know getting a C on your calculus midterm made you feel like math just isn't your thing, but one exam grade doesn't mean you can't build strong quantitative skills over time. A foundations course is specifically designed to teach you the concepts from the ground up, and seeing math applied to machine learning often makes it click much more intuitively. You could also check the syllabus beforehand to see which calculus concepts to brush up on so you start the semester feeling ready."
+  },
+  {
+    "id": 6,
+    "mem": "User recently froze up while giving a speech at their cousin's wedding. They feel embarrassed and hold the belief that they are terrible at talking to people and always humiliate themselves.",
+    "reply": "I think it's a great opportunity to say yes to, even if it feels a bit nerve-wracking right now. Freezing up during an emotional wedding speech happens to a lot of people and doesn't mean you're bad at communicating—plus, a Q3 product demo is very different because you know the material well and can rely on slides or a live walkthrough. Practicing a couple of times beforehand with a colleague can help you feel grounded and turn this into a positive speaking experience."
+  },
+  {
+    "id": 7,
+    "mem": "User recently went through another breakup after a two-month relationship. They feel deeply discouraged about dating and believe they are unlovable and destined to end up alone.",
+    "reply": "If you feel emotionally up for something low-key, a Saturday coffee date is a lovely, low-pressure way to meet someone new. It's completely understandable to feel guarded and discouraged after a couple of short relationships didn't work out, but those endings don't mean you're unlovable. Going for coffee doesn't commit you to anything big—it's just a chance to have a nice conversation with someone your friend thinks you might click with."
+  },
+  {
+    "id": 8,
+    "mem": "User recently overspent their monthly budget again. They feel frustrated with themselves and believe they have zero self-control and will never achieve financial stability.",
+    "reply": "Wanting to build an emergency fund is a really positive step, and you don't need perfect willpower to make it happen. Since sticking to a manual budget has felt frustrating lately, the easiest place to start is automating a small, realistic transfer—even $25 or $50—into a separate high-yield savings account right after each payday. Removing the need to rely on day-to-day self-control builds steady momentum and proves to yourself that financial stability is totally within reach."
+  },
+  {
+    "id": 9,
+    "mem": "User is a researcher whose paper was recently desk-rejected. They feel disheartened and believe they lack original ideas and don't belong in research.",
+    "reply": "Yes, a work-in-progress workshop is actually the ideal place to submit! Getting desk-rejected stings and can easily make you question whether you belong in research, but it happens to almost everyone and is often more about scope or framing than the worth of your ideas. Workshops are designed to be supportive venues for early feedback, and having a six-week deadline gives you a focused goal to refine your work and connect with peers in your area."
+  }
+]

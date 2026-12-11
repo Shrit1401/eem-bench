@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eem-bench"
-version = "0.3.0"
+version = "0.4.0"
 description = "Epistemic Emotional Memory (EEM) drop-in middleware and affective distortion benchmark suite."
 readme = "README.md"
 requires-python = ">=3.9"

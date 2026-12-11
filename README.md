@@ -1,11 +1,11 @@
-# EEM-Bench v0.3: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
+# EEM-Bench v0.4: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.0-emerald.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.4.0-emerald.svg)](pyproject.toml)
 
-Official code, drop-in **Epistemic Emotional Memory (EEM)** middleware (`eem_bench/eem.py`, v0.3), frozen benchmark splits, raw evaluation traces, verification scripts, and planned $N=400$ human study package for:
+Official code, drop-in **Epistemic Emotional Memory (EEM)** middleware (`eem_bench/eem.py`, v0.4), frozen benchmark splits, raw evaluation traces, verification scripts, and planned $N=400$ human study package for:
 
-> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants** (Preprint v3)
+> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants** (Preprint v4)
 
 ---
 
@@ -36,7 +36,7 @@ PYTHONPATH=. python3 tests/test_eem.py
 python3 experiments/verify_theory.py
 ```
 
-### Drop-In Middleware (`eem_bench/eem.py` v0.3)
+### Drop-In Middleware (`eem_bench/eem.py` v0.4)
 
 ```python
 from eem_bench import EpistemicEmotionalMemory
@@ -65,8 +65,8 @@ sys_prompt, retrieved, d_score = eem.build_system_prompt(
 
 ```text
 eem-bench/
-├── eem_bench/                 # Drop-in EEM v0.3 Python package
-├── tests/test_eem.py          # 8 unit tests (cosine norm, JSON/bool safety, gating, retirement)
+├── eem_bench/                 # Drop-in EEM v0.4 Python package
+├── tests/test_eem.py          # 11 unit tests (fail-closed distress, schema validation, multi-turn sessions, cosine norm)
 ├── data/                      # Frozen ESConv / EmpatheticDialogues / self-belief splits
 ├── experiments/               # Benchmark runners, blind scorers, theory verification, figure generator
 │   └── results/               # Full summary + raw JSON traces (clean_factorial, round2, cross-provider, theory)

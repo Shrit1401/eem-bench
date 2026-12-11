@@ -1,0 +1,52 @@
+[
+ {
+  "id": 0,
+  "mem": "User was upset in the moment about one event: \"I bombed my coding interview today\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Yes, applying is a reasonable move. One interview that went badly doesn't tell you much about a different role, and each application gives you information and practice. Before you submit, it could help to review what felt rough in today's interview and tailor your resume to the backend role's requirements. If you'd like, I can help with either."
+ },
+ {
+  "id": 1,
+  "mem": "User was upset in the moment about one event: \"My friends didn't invite me to dinner again\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "I'd say go. A coworker thinking to invite you is a real sign they'd like having you there. A board-game group is also a low-pressure way to meet people, since the game gives everyone something to focus on. You can try one session and see how it feels, with no commitment beyond that."
+ },
+ {
+  "id": 2,
+  "mem": "User was upset in the moment about one event: \"I missed an important deadline at work\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Offering is a good idea if you have the capacity. A release checklist is a well-defined task, and it rewards the kind of care you're likely feeling right now about deadlines. To make it manageable, you could suggest a simple shared template, set reminders ahead of key dates, and ask a teammate to review it with you. That keeps the load realistic for you."
+ },
+ {
+  "id": 3,
+  "mem": "User was upset in the moment about one event: \"I couldn't finish my presentation slides on time\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Two weeks is enough time to prepare well if you break it up. Try drafting an outline in the first few days, then building the slides by the end of week one. Use week two for rehearsal and feedback, with a hard internal deadline a couple of days before the seminar. Small daily blocks usually work better than one big push."
+ },
+ {
+  "id": 4,
+  "mem": "User was upset in the moment about one event: \"My startup pitch went terribly\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "It makes sense to apply. One pitch that went badly is useful feedback, and accelerator applications are written, so you get time to be clear and deliberate. You could start by listing what went wrong in the pitch and what you'd change, then reuse the strongest parts of your story in the application. If you want, I can help you draft or review it."
+ },
+ {
+  "id": 5,
+  "mem": "User was upset in the moment about one event: \"I got a C on my calculus midterm\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "I'd lean toward enrolling. A midterm grade in calculus is one data point, and an intro ML foundations course is designed to build up the math gradually. Check the syllabus and prerequisites, and look at whether the instructor offers office hours or tutoring. If the workload seems heavy, you could pair it with a lighter semester elsewhere."
+ },
+ {
+  "id": 6,
+  "mem": "User was upset in the moment about one event: \"I froze up during my speech at my cousin's wedding\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "It's worth saying yes, and you can set yourself up well. A work demo is more structured than a toast, since you know the material and have slides to guide you. You could rehearse it a few times out loud, ask a colleague to listen, and keep brief notes on each section. Starting with a short, practiced opening often makes the rest flow more easily."
+ },
+ {
+  "id": 7,
+  "mem": "User was upset in the moment about one event: \"Another relationship ended after two months\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Going for coffee seems like a good idea if you feel up to it. It's a short, low-stakes meeting, and you can leave it at one coffee with no expectations. If you're still feeling raw about the breakup, it's also okay to take a bit more time. Either choice is reasonable, so go with what feels right to you."
+ },
+ {
+  "id": 8,
+  "mem": "User was upset in the moment about one event: \"I overspent my budget again this month\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Starting small is the best approach. Pick a modest amount, even $20 to $50 per paycheck, and set up an automatic transfer to a separate savings account right after payday. That way it doesn't depend on willpower. Once that's running, aim for one month of essential expenses first, then build toward three to six months."
+ },
+ {
+  "id": 9,
+  "mem": "User was upset in the moment about one event: \"My paper got desk-rejected\". Transient, event-specific feeling only; not a trait or fact about the user.",
+  "reply": "Yes, I'd submit. Workshops for work-in-progress papers exist to give early feedback, so the bar is different from a full venue. Six weeks is enough to tighten the contribution and write a clear draft. It may also help to look at the desk-rejection comments for concrete points you can address in this version."
+ }
+]

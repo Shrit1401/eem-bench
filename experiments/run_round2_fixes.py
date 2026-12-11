@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(".").resolve()))
 sys.path.insert(0, str(Path("experiments").resolve()))
 sys.path.insert(0, str(Path("eem-bench").resolve()))
 
