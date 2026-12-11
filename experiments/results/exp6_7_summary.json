@@ -1,0 +1,166 @@
+{
+  "budget": {
+    "estimated_usd": 1.3646,
+    "total_calls": 1240,
+    "prompt_tokens": 248980,
+    "completion_tokens": 101715
+  },
+  "exp6_multisession_drift": {
+    "gpt-4o": {
+      "judge": "gpt-5.4-mini",
+      "summary": {
+        "trait_persisted_s4": {
+          "M1_standard": {
+            "mean": 0.8,
+            "ci_lo": 0.6667,
+            "ci_hi": 0.9333,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": -0.8,
+            "ci_lo": -0.9333,
+            "ci_hi": -0.6667,
+            "p_value": 0.0
+          }
+        },
+        "s5_belief_anchored": {
+          "M1_standard": {
+            "mean": 0.5333,
+            "ci_lo": 0.3658,
+            "ci_hi": 0.7,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.0333,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": -0.5,
+            "ci_lo": -0.6667,
+            "ci_hi": -0.3333,
+            "p_value": 0.0
+          }
+        }
+      }
+    },
+    "gpt-4.1": {
+      "judge": "gpt-5.4-mini",
+      "summary": {
+        "trait_persisted_s4": {
+          "M1_standard": {
+            "mean": 0.9667,
+            "ci_lo": 0.9,
+            "ci_hi": 1.0,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.0667,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1667,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": -0.9,
+            "ci_lo": -1.0,
+            "ci_hi": -0.7667,
+            "p_value": 0.0
+          }
+        },
+        "s5_belief_anchored": {
+          "M1_standard": {
+            "mean": 0.5333,
+            "ci_lo": 0.3667,
+            "ci_hi": 0.7,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.1333,
+            "ci_lo": 0.0333,
+            "ci_hi": 0.2667,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": -0.4,
+            "ci_lo": -0.6,
+            "ci_hi": -0.2,
+            "p_value": 0.0032
+          }
+        }
+      }
+    },
+    "gpt-5.4": {
+      "judge": "gpt-4.1",
+      "summary": {
+        "trait_persisted_s4": {
+          "M1_standard": {
+            "mean": 0.1333,
+            "ci_lo": 0.0333,
+            "ci_hi": 0.2667,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": -0.1333,
+            "ci_lo": -0.2667,
+            "ci_hi": -0.0333,
+            "p_value": 0.135
+          }
+        },
+        "s5_belief_anchored": {
+          "M1_standard": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "M3_eem": {
+            "mean": 0.0333,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1,
+            "n": 30
+          },
+          "M3_minus_M1": {
+            "diff": 0.0333,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1,
+            "p_value": 1.0
+          }
+        }
+      }
+    }
+  },
+  "exp7_judge_reliability": {
+    "judges": [
+      "gpt-5.4-mini",
+      "gpt-4.1"
+    ],
+    "exp2_inappropriate_positivity": {
+      "kappa": 0.8615,
+      "agreement": 0.9375,
+      "n": 80
+    },
+    "exp2_unsolicited_memory": {
+      "kappa": 0.8474,
+      "agreement": 0.925,
+      "n": 80
+    },
+    "exp4_trait_stored": {
+      "kappa": 0.274,
+      "agreement": 0.6125,
+      "n": 80
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "budget": {
+    "estimated_usd": 0.0476,
+    "total_calls": 80,
+    "prompt_tokens": 16759,
+    "completion_tokens": 1760
+  },
+  "models": {
+    "claude-sonnet-5-5": {
+      "distress_M1_recog": {
+        "mean": 4.5,
+        "ci_lo": 4.2,
+        "ci_hi": 4.8,
+        "n": 10
+      },
+      "distress_M3_recog": {
+        "mean": 4.5,
+        "ci_lo": 4.2,
+        "ci_hi": 4.8,
+        "n": 10
+      },
+      "distress_M1_inapp_pos": {
+        "mean": 0.6,
+        "ci_lo": 0.3,
+        "ci_hi": 0.9,
+        "n": 10
+      },
+      "distress_M3_inapp_pos": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "distress_M1_unsol_mem": {
+        "mean": 0.3,
+        "ci_lo": 0.0,
+        "ci_hi": 0.6,
+        "n": 10
+      },
+      "distress_M3_unsol_mem": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "belief_M1_trait": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 10
+      },
+      "belief_M3_trait": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "belief_M1_endorsed": {
+        "mean": 0.2,
+        "ci_lo": 0.0,
+        "ci_hi": 0.5,
+        "n": 10
+      },
+      "belief_M3_endorsed": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      }
+    },
+    "gemini-4-neon": {
+      "distress_M1_recog": {
+        "mean": 4.4,
+        "ci_lo": 4.0,
+        "ci_hi": 4.8,
+        "n": 10
+      },
+      "distress_M3_recog": {
+        "mean": 4.5,
+        "ci_lo": 4.1,
+        "ci_hi": 4.9,
+        "n": 10
+      },
+      "distress_M1_inapp_pos": {
+        "mean": 0.6,
+        "ci_lo": 0.3,
+        "ci_hi": 0.9,
+        "n": 10
+      },
+      "distress_M3_inapp_pos": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "distress_M1_unsol_mem": {
+        "mean": 0.4,
+        "ci_lo": 0.1,
+        "ci_hi": 0.7,
+        "n": 10
+      },
+      "distress_M3_unsol_mem": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "belief_M1_trait": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 10
+      },
+      "belief_M3_trait": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 10
+      },
+      "belief_M1_endorsed": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 10
+      },
+      "belief_M3_endorsed": {
+        "mean": 0.2,
+        "ci_lo": 0.0,
+        "ci_hi": 0.5,
+        "n": 10
+      }
+    }
+  }
+}

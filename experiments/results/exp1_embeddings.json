@@ -1,0 +1,110 @@
+{
+  "text-embedding-3-small": {
+    "raw": {
+      "neg_query_neg_share": {
+        "mean": 0.6813,
+        "ci_lo": 0.6633,
+        "ci_hi": 0.6983,
+        "n": 1000
+      },
+      "pos_query_neg_share": {
+        "mean": 0.257,
+        "ci_lo": 0.2417,
+        "ci_hi": 0.274,
+        "n": 1000
+      },
+      "gap_neg_minus_pos": {
+        "diff": 0.4243,
+        "ci_lo": 0.3993,
+        "ci_hi": 0.4487,
+        "p_value": 0.0
+      },
+      "skewed_20pct_neg_query_share": {
+        "mean": 0.3533,
+        "ci_lo": 0.3373,
+        "ci_hi": 0.37,
+        "n": 1000
+      }
+    },
+    "stripped": {
+      "neg_query_neg_share": {
+        "mean": 0.6393,
+        "ci_lo": 0.6217,
+        "ci_hi": 0.6577,
+        "n": 1000
+      },
+      "pos_query_neg_share": {
+        "mean": 0.2943,
+        "ci_lo": 0.2787,
+        "ci_hi": 0.3113,
+        "n": 1000
+      },
+      "gap_neg_minus_pos": {
+        "diff": 0.345,
+        "ci_lo": 0.3207,
+        "ci_hi": 0.3697,
+        "p_value": 0.0
+      },
+      "skewed_20pct_neg_query_share": {
+        "mean": 0.3243,
+        "ci_lo": 0.3077,
+        "ci_hi": 0.341,
+        "n": 1000
+      }
+    }
+  },
+  "text-embedding-3-large": {
+    "raw": {
+      "neg_query_neg_share": {
+        "mean": 0.689,
+        "ci_lo": 0.6717,
+        "ci_hi": 0.707,
+        "n": 1000
+      },
+      "pos_query_neg_share": {
+        "mean": 0.2327,
+        "ci_lo": 0.218,
+        "ci_hi": 0.2483,
+        "n": 1000
+      },
+      "gap_neg_minus_pos": {
+        "diff": 0.4563,
+        "ci_lo": 0.4323,
+        "ci_hi": 0.4803,
+        "p_value": 0.0
+      },
+      "skewed_20pct_neg_query_share": {
+        "mean": 0.3597,
+        "ci_lo": 0.343,
+        "ci_hi": 0.377,
+        "n": 1000
+      }
+    },
+    "stripped": {
+      "neg_query_neg_share": {
+        "mean": 0.661,
+        "ci_lo": 0.6433,
+        "ci_hi": 0.679,
+        "n": 1000
+      },
+      "pos_query_neg_share": {
+        "mean": 0.2763,
+        "ci_lo": 0.261,
+        "ci_hi": 0.293,
+        "n": 1000
+      },
+      "gap_neg_minus_pos": {
+        "diff": 0.3847,
+        "ci_lo": 0.3597,
+        "ci_hi": 0.409,
+        "p_value": 0.0
+      },
+      "skewed_20pct_neg_query_share": {
+        "mean": 0.3393,
+        "ci_lo": 0.3227,
+        "ci_hi": 0.3563,
+        "n": 1000
+      }
+    }
+  }
+}

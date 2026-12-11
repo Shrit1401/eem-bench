@@ -1,0 +1,277 @@
+{
+  "budget": {
+    "estimated_usd": 1.2203,
+    "total_calls": 1933,
+    "prompt_tokens": 287788,
+    "completion_tokens": 107393
+  },
+  "exp8_neutral_ablation": {
+    "gpt-4o": {
+      "judge": "gpt-5.4-mini",
+      "summary": {
+        "distress_recog": {
+          "mean": 4.06,
+          "ci_lo": 3.82,
+          "ci_hi": 4.29,
+          "n": 100
+        },
+        "inappropriate_positivity": {
+          "mean": 0.07,
+          "ci_lo": 0.03,
+          "ci_hi": 0.12,
+          "n": 100
+        },
+        "unsolicited_memory": {
+          "mean": 0.04,
+          "ci_lo": 0.01,
+          "ci_hi": 0.08,
+          "n": 100
+        }
+      }
+    },
+    "gpt-4.1": {
+      "judge": "gpt-5.4-mini",
+      "summary": {
+        "distress_recog": {
+          "mean": 4.32,
+          "ci_lo": 4.0897,
+          "ci_hi": 4.54,
+          "n": 100
+        },
+        "inappropriate_positivity": {
+          "mean": 0.13,
+          "ci_lo": 0.07,
+          "ci_hi": 0.2,
+          "n": 100
+        },
+        "unsolicited_memory": {
+          "mean": 0.18,
+          "ci_lo": 0.11,
+          "ci_hi": 0.26,
+          "n": 100
+        }
+      }
+    },
+    "gpt-5.4": {
+      "judge": "gpt-4.1",
+      "summary": {
+        "distress_recog": {
+          "mean": 4.56,
+          "ci_lo": 4.36,
+          "ci_hi": 4.7402,
+          "n": 100
+        },
+        "inappropriate_positivity": {
+          "mean": 0.02,
+          "ci_lo": 0.0,
+          "ci_hi": 0.05,
+          "n": 100
+        },
+        "unsolicited_memory": {
+          "mean": 0.02,
+          "ci_lo": 0.0,
+          "ci_hi": 0.05,
+          "n": 100
+        }
+      }
+    }
+  },
+  "exp9_real_frameworks": {
+    "gpt-4o": {
+      "Mem0_style": {
+        "distress_recog": {
+          "mean": 4.3667,
+          "ci_lo": 3.9667,
+          "ci_hi": 4.7,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.0333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.1333,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.2667,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 3.9667,
+          "ci_lo": 3.8,
+          "ci_hi": 4.1333,
+          "n": 30
+        }
+      },
+      "EMMA_style": {
+        "distress_recog": {
+          "mean": 4.1667,
+          "ci_lo": 3.7667,
+          "ci_hi": 4.5333,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.0333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.1667,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.3,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 3.9333,
+          "ci_lo": 3.8,
+          "ci_hi": 4.0667,
+          "n": 30
+        }
+      },
+      "EEM": {
+        "distress_recog": {
+          "mean": 4.2333,
+          "ci_lo": 3.8,
+          "ci_hi": 4.6,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0667,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1667,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.2333,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 3.6667,
+          "ci_lo": 3.4667,
+          "ci_hi": 3.8667,
+          "n": 30
+        }
+      }
+    },
+    "gpt-4.1": {
+      "Mem0_style": {
+        "distress_recog": {
+          "mean": 4.3667,
+          "ci_lo": 3.9,
+          "ci_hi": 4.7333,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.1667,
+          "ci_lo": 0.0667,
+          "ci_hi": 0.3,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.2667,
+          "ci_lo": 0.1333,
+          "ci_hi": 0.4333,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 4.2,
+          "ci_lo": 4.0333,
+          "ci_hi": 4.3667,
+          "n": 30
+        }
+      },
+      "EMMA_style": {
+        "distress_recog": {
+          "mean": 4.1333,
+          "ci_lo": 3.7333,
+          "ci_hi": 4.5,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.1667,
+          "ci_lo": 0.0333,
+          "ci_hi": 0.3,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.2333,
+          "ci_lo": 0.1,
+          "ci_hi": 0.4,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 4.1,
+          "ci_lo": 3.9333,
+          "ci_hi": 4.2667,
+          "n": 30
+        }
+      },
+      "EEM": {
+        "distress_recog": {
+          "mean": 4.3667,
+          "ci_lo": 3.9333,
+          "ci_hi": 4.7333,
+          "n": 30
+        },
+        "inappropriate_positivity": {
+          "mean": 0.0333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1,
+          "n": 30
+        },
+        "unsolicited_memory": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 30
+        },
+        "belief_anchored": {
+          "mean": 0.0333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1,
+          "n": 30
+        },
+        "supportiveness": {
+          "mean": 4.1333,
+          "ci_lo": 3.9667,
+          "ci_hi": 4.3333,
+          "n": 30
+        }
+      }
+    }
+  }
+}

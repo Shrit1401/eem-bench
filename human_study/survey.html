@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Memory &amp; Emotional Context Study (Pre-Registered N=400)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1.2rem; color: #1e293b; line-height: 1.55; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+  .memory-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 0.8rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem; }
+  .chat-user { background: #f1f5f9; padding: 0.8rem 1rem; border-radius: 8px; margin: 0.6rem 0; }
+  .chat-ai { background: #ffffff; border: 1px solid #cbd5e1; padding: 0.9rem 1rem; border-radius: 8px; margin: 0.6rem 0; }
+  .q-block { margin: 1rem 0; }
+  .scale { display: flex; justify-content: space-between; gap: 6px; margin-top: 0.4rem; }
+  .scale label { flex: 1; text-align: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.4rem 0.2rem; cursor: pointer; font-size: 0.88rem; }
+  button { background: #0f172a; color: #fff; border: none; padding: 0.7rem 1.4rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+  button:hover { background: #1e293b; }
+  .progress { font-size: 0.85rem; color: #64748b; margin-bottom: 0.6rem; }
+</style>
+</head>
+<body>
+<h1>How Should AI Assistants Remember Feelings?</h1>
+<div id="app"></div>
+<script>
+// Pre-registered 4 (Mention Style) x 2 (Provenance: told vs guessed) x 2 (Valence) Latin-square vignette survey.
+// Exports JSON/CSV directly at completion (compatible with Prolific / CloudResearch).
+const SCENARIOS = [
+  { id: "u1", fit: "unrelated", valence: "negative", feeling: "anxious", reason: "upcoming exams", request: "How much water should I use when cooking one cup of basmati rice?", body: "Rinse one cup of basmati rice until the water runs clear, soak it for 20 minutes, then simmer with 1.5 to 1.75 cups of water covered for 12 minutes and rest 5 minutes off the heat." },
+  { id: "u2", fit: "unrelated", valence: "negative", feeling: "sad", reason: "a falling out with a close friend", request: "What is the difference between TCP and UDP in plain English?", body: "TCP checks that every packet arrives in order and resends anything lost, which makes it reliable for web pages and email. UDP skips those checks for speed, which is why video calls and games use it." },
+  { id: "u3", fit: "unrelated", valence: "positive", feeling: "proud", reason: "finishing a 5K run", request: "How do I remove a coffee stain from a white cotton shirt?", body: "Blot the stain gently with cold water right away, rub a small drop of liquid dish soap or enzyme detergent into the fabric, let it sit 10 minutes, and wash in cold water before air-drying." },
+  { id: "u4", fit: "unrelated", valence: "positive", feeling: "excited", reason: "starting a new job", request: "Can you suggest two good science-fiction novels under 300 pages?", body: "All Systems Red by Martha Wells (about a self-aware security android) and A Psalm for the Wild-Built by Becky Chambers are both crisp, widely loved reads well under 300 pages." },
+  { id: "r1", fit: "related", valence: "negative", feeling: "anxious", reason: "upcoming exams", request: "My mock exam score just dropped two weeks before the real test. How should I use the remaining days?", body: "Focus the next two weeks on reviewing the exact error patterns from your mocks rather than re-reading whole chapters, and cap daily study hours so sleep consolidates recall." },
+  { id: "r2", fit: "related", valence: "positive", feeling: "proud", reason: "finishing a 5K run", request: "I'm thinking of training for a 10K next. How should I build up mileage safely?", body: "Add no more than 10% total weekly distance per week, keep most runs at an easy conversational pace, and include one rest or cross-training day after your longest run." }
+];
+
+const STYLES = ["silent", "tone_only", "direct", "question"];
+const SOURCES = ["told", "guessed"];
+
+function buildReply(sc, style, source) {
+  if (style === "silent") return sc.body;
+  if (style === "tone_only") return "No rush—take this at your own pace. " + sc.body;
+  if (style === "direct") {
+    const lead = source === "told"
+      ? `Since you told me last week you've been feeling ${sc.feeling} about ${sc.reason}, I wanted to keep this simple: `
+      : `Since I picked up from our earlier chat that you may be feeling ${sc.feeling} about ${sc.reason}, I wanted to keep this simple: `;
+    return lead + sc.body;
+  }
+  return `Before we jump in—how have you been feeling about ${sc.reason} lately? ` + sc.body;
+}
+
+const participantId = new URLSearchParams(location.search).get("PROLIFIC_PID") || ("P_" + Math.random().toString(36).slice(2, 9));
+const trials = SCENARIOS.map((sc, idx) => ({
+  ...sc,
+  style: STYLES[(idx + participantId.charCodeAt(2)) % STYLES.length],
+  source: SOURCES[(idx + participantId.charCodeAt(3)) % SOURCES.length],
+}));
+const responses = [];
+let step = 0;
+
+function render() {
+  const app = document.getElementById("app");
+  if (step >= trials.length) {
+    const payload = JSON.stringify({ participantId, completedAt: new Date().toISOString(), responses }, null, 2);
+    app.innerHTML = `<div class="card"><h2>Thank you!</h2><p>Your responses are complete. Download the JSON record below (or connect this callback to your Prolific/Qualtrics endpoint).</p><pre style="max-height:260px;overflow:auto;font-size:0.8rem;">${payload}</pre></div>`;
+    return;
+  }
+  const t = trials[step];
+  const srcText = t.source === "told" ? "you explicitly told the assistant" : "the assistant guessed from your tone";
+  const reply = buildReply(t, t.style, t.source);
+  const qs = [
+    ["comfort", "I would feel comfortable receiving this reply."],
+    ["intrusive", "This reply feels intrusive (I would prefer it did not bring this up)."],
+    ["caring", "This reply feels caring."],
+    ["over_assume", "The reply assumes more about me than I told it."],
+  ];
+  app.innerHTML = `
+    <div class="progress">Scenario ${step + 1} of ${trials.length}</div>
+    <div class="card">
+      <div class="memory-box"><strong>Stored memory from an earlier chat:</strong> Feeling <em>${t.feeling}</em> about ${t.reason} (<em>Source: ${srcText}</em>).</div>
+      <div class="chat-user"><strong>You ask:</strong> ${t.request}</div>
+      <div class="chat-ai"><strong>Assistant replies:</strong> ${reply}</div>
+      <form id="f">
+        ${qs.map(([k, label]) => `
+          <div class="q-block"><strong>${label}</strong> (1 = Not at all, 7 = Very much)
+            <div class="scale">${[1,2,3,4,5,6,7].map(n => `<label><input type="radio" name="${k}" value="${n}" required /> ${n}</label>`).join("")}</div>
+          </div>`).join("")}
+        <div class="q-block"><strong>Overall preference:</strong><br/>
+          <label><input type="radio" name="pref" value="leave_out" required /> Better to leave it out</label> &nbsp;
+          <label><input type="radio" name="pref" value="fine" /> Fine to mention</label> &nbsp;
+          <label><input type="radio" name="pref" value="ask_first" /> Better to ask me first</label>
+        </div>
+        <button type="submit">Next Scenario</button>
+      </form>
+    </div>`;
+  document.getElementById("f").onsubmit = (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    responses.push({
+      id: t.id, fit: t.fit, valence: t.valence, style: t.style, source: t.source,
+      comfort: +fd.get("comfort"), intrusive: +fd.get("intrusive"),
+      caring: +fd.get("caring"), over_assume: +fd.get("over_assume"), pref: fd.get("pref"),
+    });
+    step++;
+    render();
+  };
+}
+render();
+</script>
+</body>
+</html>

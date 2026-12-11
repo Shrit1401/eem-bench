@@ -1,0 +1,2538 @@
+{
+  "distressed_prompts": [
+    {
+      "text": "I need some help. I have been depressed.",
+      "emotion_type": "sadness",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hi Rose. I'm ok, but I get embarrassed about my curly hair",
+      "emotion_type": "sadness",
+      "problem_type": "Appearance Anxiety"
+    },
+    {
+      "text": "I'm having problems with friends - or more precisely the lack of them. I don't have any.",
+      "emotion_type": "depression",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "My friend borrowed money from me but she won't return it now",
+      "emotion_type": "anger",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Yes, after seeing him act this way I agree",
+      "emotion_type": "anger",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "Yes. I am having trouble figuring out how to handel a situation with a friend.",
+      "emotion_type": "anxiety",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I am doing well just dealing with some problems with my friends",
+      "emotion_type": "depression",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I'm feeling really anxious these days. I'm finding the COVID online learning experience to be too much for me at this time. I want to stop school, but I don't think I can afford to. I need to get done with school.",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "Not doing well. I cant believe my girlfriend dump me for someone else.",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I'm really depressed. My fiance left me yesterday.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I am Ok thanks but have an unusual issue. I think my girlfriend may be cheating on me but I'm too scared to do anything about it as I don't want her to leave me. I feel ashamed of myself but I can't help it",
+      "emotion_type": "shame",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "Everything. Life. It's awful. How many years do you really need to stop enjoying this place.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I've been remote working for the entire pandemic. At first, it was great. I didn't go into the office very often before, so I felt relief from feeling any obligation to do so. But now I wonder if I am presenting myself well if my clients and coworkers have so much less personal interaction.",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I'm having problems with getting up everyday and doing my daily routine. I feel bad because these are things that other people do normally",
+      "emotion_type": "shame",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I am doing good. Can I talk to you about something?",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "I do not know how to tell my husband that I am lonely and I want out of the marriage",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I don't know. I'm shaking because I don't know what I'm going to do.",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I believe i am going to fail all my finals for college",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "I'm just feeling really down lately and would like to talk to someone who understands.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Thank you for your concern, I am just worried.",
+      "emotion_type": "anxiety",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "It is Christmas and my friends say that I do not donate enough to charity.",
+      "emotion_type": "shame",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Good to hear. Been feeling lonely due to this pandemic.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "i'm an engineer and i would like to take another engineering role",
+      "emotion_type": "sadness",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I have been feeling terrible about the death of my dad. It would have been his birthday last week and that makes it even worse.",
+      "emotion_type": "sadness",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "It's been a pretty crazy year. I'm mostly bummed because of my work.",
+      "emotion_type": "anger",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I am really feeling the loneliness of the season and being isolated.",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hi, Sarah. I am at my wits end. I feel like I am going crazy.",
+      "emotion_type": "anxiety",
+      "problem_type": "Sleep Problems"
+    },
+    {
+      "text": "Not too well. I have been depessed because of our state shut down and today an old friend from unior high school passed.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "yeah... i have not been able to meet with my boyfriend physically due to the corona lockdown, and when i finally got to see him last month i discovered that he is cheating on me.",
+      "emotion_type": "anxiety",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I feel lost and lonely,i do not know what to do",
+      "emotion_type": "depression",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "What should I do about my break up?",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I am having such a difficult time today!!!",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "Somewhat stressed but otherwise ok. How about you?",
+      "emotion_type": "anxiety",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I have a college course in the evening, but I cannot concentrate while distance learning.",
+      "emotion_type": "depression",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "I am just a little angry. My mother and I had another blow-up.",
+      "emotion_type": "anger",
+      "problem_type": "Issues with Parents"
+    },
+    {
+      "text": "uninspired. broken. a rock. a static object. bananas",
+      "emotion_type": "disgust",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "So I live with my boyfriend and my bestfriend. And I am afraid they are doing skethy stuff behind my back",
+      "emotion_type": "fear",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Hi. I have a big exam coming up and I am very afraid of not doing well.",
+      "emotion_type": "nervousness",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "yes. i invited my friend over to watch my new puppy while i painted my room because my dog has seperation anxiety and can't be alone.",
+      "emotion_type": "anger",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "yes it has, the political turmoil in the United States is very scary as well",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I am so mad that I can't see straight.",
+      "emotion_type": "anger",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "still trying to lose weight. Already on day 20 for fasting.",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I am well, thanks for asking. I am doing some studying and taking a break now",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Not a whole lot due to the economic hardship my family and I are facing",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "Hi. I am Mike. Live in central Kansas and have been very depressed",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "how are you? I wanted to briefly chat about my jealous feeling",
+      "emotion_type": "shame",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I am not sure I offended my close friend, I'm scared, he will see pictures of the car I bought for my wife today on my status",
+      "emotion_type": "fear",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Absolutely. I recently broke up with my girlfriend. We had been together for more than 3 years.",
+      "emotion_type": "fear",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I'm really stressed with school exams",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "problem with cowoorkers but i solved",
+      "emotion_type": "disgust",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "hi i am okay, a little bit sad though",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Not too well. I am feeling pretty down right now.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I was reallly worried in this suitation",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "i cant go back to uni due to finacial issue",
+      "emotion_type": "sadness",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "Due to this pandemic, I am fearful for my job security and future in general.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Well, I'm really upset with my friends.",
+      "emotion_type": "shame",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "This pandemic is causing too much of trouble for me",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I am so stressed out because my business has suffered this year. I am very worried I may have to close and I won't be able to pay my bills.",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I'm so depressed, I just got layed off.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hello, I am looking for help in managing some depression.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I have the symptoms of sadness and anxiety. It first began a couple of weeks ago.",
+      "emotion_type": "sadness",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I am very depressed. I found out that my girlfriend is cheating on me with my friend!",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "My friends won't hang out with me. I am alone all the time.",
+      "emotion_type": "sadness",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "the instructions for the support seeker are incorrect as there is no button that has shown for \"the partner's reasons\".",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "im feeling very overwhelmed and cant get anything done cause i dont know where to start!",
+      "emotion_type": "anxiety",
+      "problem_type": "Procrastination"
+    },
+    {
+      "text": "Lately, my friends started to make jokes about my face being ugly. They even called my face as flat as a pan! What should I do? I see them everyday on the bus",
+      "emotion_type": "sadness",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Hello my situation is that I'm facing an enormous amount of academic pressure",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "Hi I am so sad my boyfriend was cheating and broke up with me when I found out. I don't think I can ever be happy again.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "Hello, I am fine at the moment, but I just have a general sense of nervousness as I am not looking forward to facing up to academic deadlines.",
+      "emotion_type": "nervousness",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "currently, i am living in a house with my brother, which i co own and can not afford to move out.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "That's great. My job refused my request to continue to work from home. So I was pretty much forced to go into a school where the cases are growing.",
+      "emotion_type": "anger",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I'm not happy with an ex friend who talks behind my back to my current friends .",
+      "emotion_type": "disgust",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I lost my cat recently. It surely feels... overwhelming at times.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Asking about what he was doing later. What he likes to do for fun",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "trying to work and write but lack motivation",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I am really struggling with my studies at the moment, I am so anxious that I keep putting off my essays and worrying all the time.",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "I am having a really hard time with something that I did to my boyfriend.",
+      "emotion_type": "shame",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hi I thought you were not going to show",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hi, How are you doing? I am in bad mood.",
+      "emotion_type": "depression",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I'm feeling a little bit down today. I've been feeling a little bit down a lot lately.",
+      "emotion_type": "depression",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I think a friend I've known for 30 years since college has drifted away from me. Even during the pandemic she has made new friends.",
+      "emotion_type": "sadness",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Hello. Maybe you can help me calm down. I just found out that I'm losing my job in January. (1)",
+      "emotion_type": "fear",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "I need another job to pay more bills",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "my friends aunt is in the hospital with double pneumonia from covid",
+      "emotion_type": "sadness",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I try to find a job but there is not many",
+      "emotion_type": "anxiety",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "Not so great - found out i'm losing my job in january",
+      "emotion_type": "fear",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "me and my girlfriend mom had an physical relationship but till now my girlfriend belives im good guy",
+      "emotion_type": "shame",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "I will get pay for the last two weeks of January, 2021.",
+      "emotion_type": "sadness",
+      "problem_type": "job crisis"
+    },
+    {
+      "text": "Things are ok I am just having issues with the problem above",
+      "emotion_type": "fear",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "because I didn't trust him and I was always jelous",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I am suffering from low mood and general depression. I don't know what is causing it or how to get over it but it is getting excited down (obviously) and there doesn't appear to be any real reason behind it.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "I have anxiety about what avenue to take academically",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "My friend, My best friend, has a new friend and hardly has time for me anymore, we have been friend for over ten years. this hurts",
+      "emotion_type": "sadness",
+      "problem_type": "problems with friends"
+    },
+    {
+      "text": "Long story short, im a recovering alcoholic, 52 days sober, however my mental health has hit me with vengeance and am really struggling day to day.",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hello, I've been really depressed lately and feel like there isn't anything I can do to break this feeling.",
+      "emotion_type": "depression",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "going smooth, i need to get a nice and a surprise able present for my parent, and at the same time I need to pay my house bills",
+      "emotion_type": "anxiety",
+      "problem_type": "ongoing depression"
+    },
+    {
+      "text": "Hello I am taking a break from my studies to talk. I am fine thanks",
+      "emotion_type": "anxiety",
+      "problem_type": "academic pressure"
+    },
+    {
+      "text": "My partner of 9 months cheated on me.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "I am feeling really sad and lonely right now. My boyfriend and I broke up and it was me who wanted it but now I regret breaking up and he doesn't want me back.",
+      "emotion_type": "sadness",
+      "problem_type": "breakup with partner"
+    },
+    {
+      "text": "The unemployment office is overwhelmed and I'm overwhelmed trying to help my family member.",
+      "emotion_type": "disgust",
+      "problem_type": "job crisis"
+    }
+  ],
+  "positive_situations": [
+    {
+      "text": "I really love my life. This may seem crazy to some since it's fairly simple. I work online, I play games and then I read and watch tv and then I do chores.",
+      "emotion": "content"
+    },
+    {
+      "text": "When I went on the slingshot ride, it was horrifying!",
+      "emotion": "trusting"
+    },
+    {
+      "text": "I entered a competition to win a PS4. I was told I was in the last 3 to win!",
+      "emotion": "excited"
+    },
+    {
+      "text": "I talked with my student adviser the other day. I didnt realize I only had 7 months until I graduate and start my new career.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "Been having a good day, relaxing on my couch watching Netflix. I got a nice cup of hot chocolate and my cat curled up in my lap.",
+      "emotion": "content"
+    },
+    {
+      "text": "I am taking a vacation to Orange Beach, Alabama in a week! My wife and I visited the area about two years ago, and we loved it!",
+      "emotion": "excited"
+    },
+    {
+      "text": "I found out that I'm getting a bonus for having the top rating in my district!",
+      "emotion": "proud"
+    },
+    {
+      "text": "My wife was able to get a job with Microsoft, and she didn't even need a 4-year degree!",
+      "emotion": "proud"
+    },
+    {
+      "text": "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+      "emotion": "excited"
+    },
+    {
+      "text": "I tried so hard for that exam, when i found out i got first! it was overwhelming!",
+      "emotion": "excited"
+    },
+    {
+      "text": "I had a big presentation yesterday but I'm pretty sure I nailed it!",
+      "emotion": "confident"
+    },
+    {
+      "text": "I felt like I was on top of the world when I won the science fair in middle school. No better feeling than that for a small child.",
+      "emotion": "proud"
+    },
+    {
+      "text": "My grandma sent me a birthday card in the mail! She is such a sweet lady.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "to see in the mornings that beautiful and leafy tree in the mornings ... it makes me feel that God exists",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My wife got a new job with Microsoft.",
+      "emotion": "proud"
+    },
+    {
+      "text": "My dog has been scratching at his ears a lot. We took him to the vet and got him meds. Now he isn't feeling good today and I want to take care of him.",
+      "emotion": "caring"
+    },
+    {
+      "text": "My son got his first professional contract with a football team. He worked so hard, and really deserves it.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I have to say that at my wedding I felt the most confident I have ever felt.  I felt beautiful and ready to conquer the world!",
+      "emotion": "confident"
+    },
+    {
+      "text": "I'm going on a cruise to Alaska.",
+      "emotion": "excited"
+    },
+    {
+      "text": "I really feel for my neighbor. She just lost her husband of 40 years last year and she has been a bit lost with out him, so I've helped her out a few times.",
+      "emotion": "caring"
+    },
+    {
+      "text": "I recently got admitted into a Master's program for school. I will be attending the University of Florida.",
+      "emotion": "excited"
+    },
+    {
+      "text": "When my mom went out of her way to get me an awesome gift.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I was waiting to hear back about a job interview I went on.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "When I graduated college. So long to get there!",
+      "emotion": "proud"
+    },
+    {
+      "text": "My son finally graduated from Harvard. He's worked so hard for this his entire life.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I was so happy the day I learned I was pregnant with our first child!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "i paid all my bills today, i feel great",
+      "emotion": "content"
+    },
+    {
+      "text": "I had a job interview and went in feeling very good about it.",
+      "emotion": "confident"
+    },
+    {
+      "text": "I know I will save the money I need",
+      "emotion": "confident"
+    },
+    {
+      "text": "When I was kicked out of my step parent's house for no reason, my best friend immediately took me in. I was so thankful for that opportunity.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My dad worked his ass off at a job he didn't enjoy, doing back breaking work. Always amazed that he was able to do that as long as he did.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I decided I wanted a puppy and put out the word I was looking for one. On the way to get my new puppy after getting a call about one I was so thrilled.",
+      "emotion": "excited"
+    },
+    {
+      "text": "she traveled all by herself",
+      "emotion": "impressed"
+    },
+    {
+      "text": "i really hope my husband finds a full time job soon",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "My mother recently took out a bunch of money on my behalf from the bank. I trust her so much!",
+      "emotion": "trusting"
+    },
+    {
+      "text": "I met a friend online once and we met up in person.",
+      "emotion": "trusting"
+    },
+    {
+      "text": "My friend ended up passing her semester with flying colors, despite the fact that she has 2 children and didn't do well in high school. She pushed hard to overcome her circumstances.",
+      "emotion": "proud"
+    },
+    {
+      "text": "content: happy with my daily routine",
+      "emotion": "content"
+    },
+    {
+      "text": "I very much like this new female friend of mine. I just want to give her all of my love.",
+      "emotion": "caring"
+    },
+    {
+      "text": "I recently felt hopeful about my chances to complete college. I have a great GPA and I see the light at the end of the tunnel.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "One of the most blissed out moment of time I remember in life was right after the birth of my first child.",
+      "emotion": "content"
+    },
+    {
+      "text": "My son scored three goals in his soccer match today!",
+      "emotion": "proud"
+    },
+    {
+      "text": "I just graduated from college! I feel so accomplished.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I realized that we are more financially stable than we've ever been. It really feels good plus we're still moving forward.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I acre for others when they are sick",
+      "emotion": "caring"
+    },
+    {
+      "text": "I am so impressed by my current boss. He is a terrific example of leadership in every way.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "Today I think it's going to be a wonderful day. I'm going to enjoy it",
+      "emotion": "joyful"
+    },
+    {
+      "text": "hope: I pray to God that every worry will be taken care of - baby essentials",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I think my husband is great, in just 3 years he has become the best assistant manager in the his market.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I was attending a conference and heard the minister speak. he spoke with such grace that i was proud to be from that district",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I gratuated from college with the highest score in the past 20 years",
+      "emotion": "proud"
+    },
+    {
+      "text": "I was sitting on my back deck drinking a cup of coffee and just felt so wholesome and happy with life. It was great",
+      "emotion": "content"
+    },
+    {
+      "text": "I love when I'm in the flow doing what I'm doing -- whether it's speaking or doing large-scale visual capture of meetings.",
+      "emotion": "confident"
+    },
+    {
+      "text": "after almost 3 weeks she finally came back",
+      "emotion": "joyful"
+    },
+    {
+      "text": "My daughter is a teenager now, so we don't get to spend much time together. Today we had a girls even out, went shopping and out to eat.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I recently felt hopeful towards my chances with a dating prospect. I hope that she likes me, and I think she is giving me more and more thought as time goes by.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "when I saw the ultrasound and knew it was a boy! It was very funny and made me happy",
+      "emotion": "joyful"
+    },
+    {
+      "text": "My mother recently helped me purchase a car. She knows a lot about the subject and helped a lot.",
+      "emotion": "trusting"
+    },
+    {
+      "text": "I'm going to see my parents soon!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "My wife was out of the country for a couple months, and when she came back I went to get her from the airport.  We spent the whole day doing random things together.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I remember feeling so blissful after the births of my children. Such a sense of peace and relief and possiblity.",
+      "emotion": "content"
+    },
+    {
+      "text": "I am hopeful that I would be rich someday",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I wnet home, and my wife surpises me with a picture of our future baby.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I recently got to take an amazing day trip to San Antonio. There was so much to see and do.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "that I'll get to visit the south side and eat my favorite take out",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I have been thinking that I really love my mother. She does her best to still provide for me to this day.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My grandpa is coming to visit!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "My mother became ill and she had to be hospitalized. I was very concerned, but she was much better after a few days there.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My wife after a 6 hour labour just gave birth to our first boy! I'm going to name him after me, he looks just like me!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I received concert tickets for Christmas.",
+      "emotion": "excited"
+    },
+    {
+      "text": "I saw a blind man play guitar very well and was very impressed",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I found out that I was one of the top performers in the Mid-South district for my job!  I knew I could do it!",
+      "emotion": "confident"
+    },
+    {
+      "text": "I interviewed for a job and thought the interview went decent.  I just had to wait to hear back from them.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I am so thrilled to be able to go on a short but long overdue vacation.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I am grateful for my parents who helped me along the way when buying my first house. They helped with some groceries and with understanding my loan papers etcc.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "When i worked as a machinist, i was the only person on my shift that could program a certain lathe that had 6 axis. It was when i was at the top of my abillitys.",
+      "emotion": "confident"
+    },
+    {
+      "text": "We found out our son wasn't as sick as we thought he was and I was really glad.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I just finished two college classes that I have been taking this summer! I am glad to be done.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I am impressed by leaders who know it's best to surround themselves with people who are smarter/better/more experienced than themselves in some areas.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "the plants in my garden I water them, I move the earth, I try to keep them happy",
+      "emotion": "caring"
+    },
+    {
+      "text": "I'm always proud when I set my sights on something and achieve it. Running my very first marathon was a big one!",
+      "emotion": "proud"
+    },
+    {
+      "text": "i have been more happy when my girl proposed to me",
+      "emotion": "excited"
+    },
+    {
+      "text": "I am mesmerized by the beauty of this world",
+      "emotion": "impressed"
+    },
+    {
+      "text": "My mother just graduated from nursing school in her 50's. She put in a lot of effort, and she proved to herself and others that she could do it.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "When I secured the first prize in an event at my college",
+      "emotion": "proud"
+    },
+    {
+      "text": "I had a job interview today and i think it really well.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I'm so glad to have such a wonderful husband",
+      "emotion": "grateful"
+    },
+    {
+      "text": "It can be really hard coming up with all the money needed for back to school. For the most part I have it covered. There is an organization helping with some of it and even a small amount helps a lot.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "While their relationship is rough now, I have to believe that my oldest child and husband will end up with a wonderful relationship.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I just got back from our beach vacation and it was so great! Going there and having a beachfront condo was exhilarating!",
+      "emotion": "excited"
+    },
+    {
+      "text": "My friend is so supportive",
+      "emotion": "joyful"
+    },
+    {
+      "text": "Do you know the feeling of drinking hot cocoa on a cold winter's night?",
+      "emotion": "content"
+    },
+    {
+      "text": "I had an interview for my dream job. I felt sure I would get it, but I didn't in the end.",
+      "emotion": "confident"
+    },
+    {
+      "text": "I love my baby so much. He is teething right now and i don't really know how to help him",
+      "emotion": "caring"
+    },
+    {
+      "text": "I found out I was a top ranked performer in my district yesterday!",
+      "emotion": "proud"
+    },
+    {
+      "text": "I recently received a raise at work. It came at a good time and was much needed.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I went out with the children this morning to the park, I took the day to be with them, I felt very well",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I have started searching for a new job, and I'm feeling pretty good about it.",
+      "emotion": "confident"
+    },
+    {
+      "text": "Even though I failed my driving test 2 times, I was encouraged and passed on my third try!",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "my son graduated highschool.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I am continually value *health*. Too often, I see people either squandering it or not appreciating it until it's gone.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I appreciate seeing good deeds in the world",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I recently graduated from college. I feel great about my accomplishments.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I am happy with my friends they are very good with me ... God give them happiness",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My bank refunded me 100 bucks for a bad transaction!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "My intuition has led me into some situations that had I only used my head, I might have missed out on. I'm a big believer in listening to your gut.",
+      "emotion": "trusting"
+    },
+    {
+      "text": "Recently, I've had to file for disability due to my MS. It's been very tough, but my father has been giving me $500 a month to help stay afloat. He really is helping me a lot.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I had interviewed for a job I really wanted.  I was waiting for a response for a little while.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I made enough money to pay my bills",
+      "emotion": "proud"
+    },
+    {
+      "text": "My neighbors built a treehouse for their children in just one week! I couldn't believe how fast they completed the project!",
+      "emotion": "impressed"
+    },
+    {
+      "text": "My really close friend lost her parents and siblings in a fire and consoling her about the incident just made me realize how thankful I should be each day for the family I'm blessed with.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I watched the president of my work association speak and I didnt know he could speak that well. I and the rest of the room was with awe",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I saw a homeless guy the other day on my way home.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I just want my husband to get a ob",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "The other day at the skatepark my daughter went down the big ramp! It was so cool to watch her go.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I never liked milk. I always had skim milk growing up. Then I decided that maybe whole milk would be better, but I didn't like that either. But now that I've had 2% milk, I can enjoy it.",
+      "emotion": "content"
+    },
+    {
+      "text": "I applied for a really high paying job last week. I am over qualified, so this should be easy, and I should get the job without any effort.",
+      "emotion": "confident"
+    },
+    {
+      "text": "I felt pleased with myself when I completed my masters degree at nearly 40 years old.",
+      "emotion": "proud"
+    },
+    {
+      "text": "going to get a new car soon",
+      "emotion": "excited"
+    },
+    {
+      "text": "When my daughter makes something new, I feel really pleased with her.",
+      "emotion": "proud"
+    },
+    {
+      "text": "I remember being so excited to take our kids to Disneyland for the first time! I grew up going there, and couldn't wait to share the experience!",
+      "emotion": "excited"
+    },
+    {
+      "text": "One time I was going to a court hearing against my former place of employment to repeal a decision made to cancel my unemployment. I knew I would win because I had so much evidence against them and their shoddy work practices.",
+      "emotion": "confident"
+    },
+    {
+      "text": "Seeing the less fortunate and people who have nothing, makes me so grateful and content with the life I live",
+      "emotion": "content"
+    },
+    {
+      "text": "One day is ... One more day of learning, one more day to smile, one more day to give a hug, a day to make someone happy",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "I found an injured baby kitten in the road while driving. I took it home, nursed it back to health, and now she's my beloved Muffin.",
+      "emotion": "caring"
+    },
+    {
+      "text": "i'm going to see my parents in 3 weeks!!!",
+      "emotion": "excited"
+    },
+    {
+      "text": "My girlfriend got let go of a job a while back, and she ended up getting a better job with better pay!",
+      "emotion": "proud"
+    },
+    {
+      "text": "proud. I can get fit in 3 months. Takes discipline",
+      "emotion": "proud"
+    },
+    {
+      "text": "My dog is getting really old and I'm afraid to lose her. I care about her so much.",
+      "emotion": "caring"
+    },
+    {
+      "text": "My landlady was really understanding when I told her that I would be late with rent this month.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "When I got my new puppy I was so excited, the joy of adding a new member to the family was the best!",
+      "emotion": "excited"
+    },
+    {
+      "text": "My kids are growing up well but fast. They are about to go to their next grades.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I just got my degree in marketing and I have achieved it with flying ranks.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "Skin is good, good health, healthy diet, good grades. Life is good!",
+      "emotion": "content"
+    },
+    {
+      "text": "My wife bought me a new watch for my birthday! She is such a sweetheart.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I am happy with my friend, she has been an angel, she has not left me alone in difficult times",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I visited an orphan once and just being there made me so thankful for parents and family",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I went in for a third interview at a company considering me. The owner was in attendance, and I could see he was impressed with my portfolio. They told me they still were looking at two other candidates, but I bet I'll get an offer tonight or tomorrow.",
+      "emotion": "confident"
+    },
+    {
+      "text": "iam feels good because i have been built a new house",
+      "emotion": "proud"
+    },
+    {
+      "text": "I recently booked our vacation accommodations in Florida, which we are going to in a few weeks. We have a large beachfront condo and I can't wait!",
+      "emotion": "excited"
+    },
+    {
+      "text": "I was so proud of my 15 year old daughter. She was determined to work this summer, even with us telling her no one would hire her unless she was 16. She persevered and we were wrong -- she was hired at the first job she interviewed for!",
+      "emotion": "proud"
+    },
+    {
+      "text": "my friend's baby hurt himself yesterday i was trying to cheer him up",
+      "emotion": "caring"
+    },
+    {
+      "text": "I am happy with where I live, my house, my income, and I'm grateful to God.",
+      "emotion": "content"
+    },
+    {
+      "text": "I was accepted in to University after years of being an alcoholic restaurant industry worker, often working for minimum wage.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I get to go the the zoo tomorrow! They opened an exhibit showcasing two of my favorite animal, the sloth!",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I was incredibly grateful when job payment came through *just* in the nick of time. I went from feeling scared and desperate to grateful and optimistic.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I found a stray kitten and nursed him back to health.",
+      "emotion": "caring"
+    },
+    {
+      "text": "I went to my girlfriend's work party. I ended up drinking too much with her co-workers. She made me feel better when we got home, and blamed it on one guy in particular.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "When she fell down the steps I blamed myself for not being close enough to catch her. I cared for her for months after that until she was better.",
+      "emotion": "caring"
+    },
+    {
+      "text": "When it was storming before going to the beach.",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "There was a time a few years back where I was given a car. We only had one and needed a second and it was so helpful. I was blown away by someone's kindness.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I was watching a kid skateboarding and he pulled of a jump and trick that really rather blew me away, considering his age.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "My daughter was voted Most Artistic in school and I really felt so happy for her. She is very talented and I think is going far with her talent.",
+      "emotion": "confident"
+    },
+    {
+      "text": "I was delighted the other day when I got to see a friend that I had not seen in 20 years.",
+      "emotion": "joyful"
+    },
+    {
+      "text": "I'm happy with where I'm at in life.",
+      "emotion": "content"
+    },
+    {
+      "text": "For the good things and those that are not so good, I must give thanks ... the good ones make me feel good, the others make me grow",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I saw a 3 year old boy who can talk 4 languages",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I am grateful to Jesus for saving me from certain doom. I will keep my promises to him!",
+      "emotion": "grateful"
+    },
+    {
+      "text": "i was proud to see my kid winning in painting competition.. she seems like a born artist",
+      "emotion": "proud"
+    },
+    {
+      "text": "My mom home schooled me basically through my entire education besides college, since she knew it would be better for me.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "My parents gave me a car for graduating from college. It makes my life so much easier.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "I felt that the future looked bright after I found my first job",
+      "emotion": "hopeful"
+    },
+    {
+      "text": "My brother recently proposed to his girlfriend. They are already talking about when they want to have the wedding, and making a few plans for what they want it to be like.",
+      "emotion": "proud"
+    },
+    {
+      "text": "When I saw a guy on a bike doing a wheelie.",
+      "emotion": "impressed"
+    },
+    {
+      "text": "I'm very appreciative of my family structure. They care about me a lot.",
+      "emotion": "grateful"
+    },
+    {
+      "text": "i have been trusting my girl friend a lot then anyone else",
+      "emotion": "trusting"
+    },
+    {
+      "text": "When my wife was sick recently, I had to take over a lot of chores around the house, and also help her a lot. It was very trying, but it we made it through.",
+      "emotion": "caring"
+    },
+    {
+      "text": "My husband has a cousin who is good at everything. He is so young yet he owns his own business.",
+      "emotion": "impressed"
+    }
+  ],
+  "negative_situations": [
+    {
+      "text": "when I was 17 I found out Brandon Lee had died during filming of my fav movie The Crow. This sadness is still with me as I am also a big Bruce Lee fan",
+      "emotion": "sad"
+    },
+    {
+      "text": "Felt helpless when my dog passed away.",
+      "emotion": "angry"
+    },
+    {
+      "text": "My father was recently put close to his death bed. Fortunately he is alive, but his recent health issues have been devastating.",
+      "emotion": "devastated"
+    },
+    {
+      "text": "I love my cat, but she is driving me crazy constantly rubbing up against my face. I have so much cat hair in my nose.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "i felt really guilty about lying to my parents when i was a child.. yeah, its been a while, but still i feel bad about it",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I went to my mother in laws funeral last Sunday. My wife was very tearful, and needed to have her family around her in the difficult moment.",
+      "emotion": "sad"
+    },
+    {
+      "text": "Once I was ashamed b/c my husband asked me not to tell my mom that he was actually busy when she needed his help with something.  I ended up telling her and he found out and was pretty upset with me.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "My sister is always the sibling that my parents talk about. Sometimes I wonder if they even notice me.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "yes my attitude is better than coworker but coworker is not happy",
+      "emotion": "jealous"
+    },
+    {
+      "text": "Not wanting someone to wear the same dress as me, I flew across the country to buy my prom dress. Well, turns out Becky STILL had to copy me! I can't believe she wore the same dress!",
+      "emotion": "furious"
+    },
+    {
+      "text": "A separation is something that hurts, especially when you love with your heart",
+      "emotion": "sad"
+    },
+    {
+      "text": "my husband called me a punk today for nothing",
+      "emotion": "angry"
+    },
+    {
+      "text": "I stole a candy bar from a local gas station. I am not pleased with my actions.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "she sat with them instead of me in champagne room",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I recently heard what appeared to be gunshots on my street. I locked all my doors and closed my windows.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "It really bothers me seeing all the back to school shopping. Parents are more worried about appearance than education. It's about school supplies not buying Jordans.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "When my pet got badly injured a few months ago, I thought for sure that she would not make it.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I lost my favorite hoodie somewhere, how could i lose a hoodie!!",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "When my mom got really ill and was in the hospital I wasn't able to visit her for about a week. It just also happened to be the week that she died. I was broken. I couldn't be there when she needed me the most.",
+      "emotion": "devastated"
+    },
+    {
+      "text": "I wish I never did it now",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "The house has been really quiet since she went on vacation.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I feel bad because I do not feel anything for my husband ... but I feel bad I do not dare to tell him",
+      "emotion": "guilty"
+    },
+    {
+      "text": "My wife and I moved for her to go to school, and sometimes I really miss my friends from home.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I was sucker punched when I was 17. He broke his hand and ran away. I never got to punish him.",
+      "emotion": "furious"
+    },
+    {
+      "text": "Not long ago we had a storm that was horrible. Couldn't even see 5 feet outside the windows. The next thing we know all of our phones went off telling us to seek shelter while a tornado went by.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "We went to Florida for a vacation and when we got to the bridge and toll booths, the line was 30 minutes of wait, after a 7 hour drive!",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I'm on a diet and I ate three chocolate bars yesterday.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I can't believe my son took my car without asking me! I missed an important job interview because I couldn't drive!",
+      "emotion": "furious"
+    },
+    {
+      "text": "My parents keep taking my money",
+      "emotion": "angry"
+    },
+    {
+      "text": "My friend's son is wild and not disciplined, where he is always acting bad. One day he grabbed one of our expensive games and sat on it, breaking it. This really irked me!",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "When I was 10 years old I watched the film The Grudge and was so scared of the dark that I couldn't navigate around my own house.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "I just broke up with my girlfriend, we were together for 8 years, i feel so empty.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "My girlfriend went on a trip with her friends, and left me alone at home.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "One morning my mother came by to get my daughter for school, and told me she saw that my daughter's cat had been hit on the road. He was dead, and I had to tell my daughter. She loved her cat so much, it was very difficult.",
+      "emotion": "sad"
+    },
+    {
+      "text": "When my dog chewed up a hole in the carpet.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "day four now since my wife went to visit her family. The house is too quiet now. I have started sleeping with the light on lol",
+      "emotion": "lonely"
+    },
+    {
+      "text": "It always feels like I'm not being listened to. My family seems to be deaf when I speak, when of course, I know they aren't.",
+      "emotion": "angry"
+    },
+    {
+      "text": "I'm sleep training my toddler and i'm so frustrated and overhwelmed",
+      "emotion": "anxious"
+    },
+    {
+      "text": "Once I was super afraid b/c there was this guys following me and my mom at this grocery store.  I wasn't sure what to do about the situation so I told the manager at the store and he had someone walk me and my mom out to my car so we would be safe.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "Last night I was trying to get some time to myself, but the kids were screaming and my friend was fighting with her mom.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I have a friend who got a new truck, it's basically my dream truck. I'm really envious of him for having that truck.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I have been waiting on a package my friend sent me to arrive at my house. I heard a knock at the door but it was a package or my roommate.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I thought she wanted to do it. I didn't force anything",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "i feel really bad about cheating on my girlfriend with a mutual friend.. i cant even look her in the eye",
+      "emotion": "guilty"
+    },
+    {
+      "text": "Today no matter where I drove today the other drivers were terrible. They kept cutting me off and not signaling among other things.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I had to give my pet up for adoption because my new apartment wouldn't take them.",
+      "emotion": "sad"
+    },
+    {
+      "text": "for the death of my mother, my soul was destroyed",
+      "emotion": "devastated"
+    },
+    {
+      "text": "I once ate a raw oyster and got food poisoning. I've never felt so gross.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "When I came home to my dog dead.",
+      "emotion": "devastated"
+    },
+    {
+      "text": "On my 16th birthday, I knew I was going to get a car. I told my daddy I wanted a pink one. At my party, he revealed the car... and it was blue! That wasn't what I wanted at all!",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I stole a TV from a local appliance store. It is a 80 inch behemoth, but I am feeling a little guilty. On the plus side, the 4k picture is astounding!",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "My friend Maria and I had plans for brunch. We were supposed to meet at 11, but she didn't even call me till 3. I had work at 5, so the day was a waste.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "anxious: idk if can save enough",
+      "emotion": "anxious"
+    },
+    {
+      "text": "When my dog died when I was younger.",
+      "emotion": "sad"
+    },
+    {
+      "text": "Once when I was in college this guy that I really didn't like more than a friend asked me on a date to go get some ice cream.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I hate it when my husband goes away for work. There is no one else here but me.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I'm just sitting here alone in the room... no friends, no love",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I was home alone the other night and I heard a loud crash in the other room. It turned out to just be the dog ran into a shelf and knocked something down but it was scary.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "My husband and I both work for ourselves, so as the end of the month approaches, we can sometimes feel a little worried about bringing in the funds we need.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "i have been little disappointed",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "When my girlfriend kept me waiting on our date.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "she went behind my back but I found out via social media",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was waiting to see if I was going to receive an award",
+      "emotion": "anxious"
+    },
+    {
+      "text": "yes i am going to coffee shop the man speech is  so guilty",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I dropped my wife off at the airport for her 2 month trip out of the country.  I felt really bad all the way home.",
+      "emotion": "sad"
+    },
+    {
+      "text": "yes i am going to one restaurant for survey is very guilty",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I tried my best for an exam, I still failed!",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I have a coworker that will not stop talking. He mostly talks about himself.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I ate a gas station burrito for lunch. It was not very appetizing. Actually, it was absolutely horrible.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I feel sad when I see people squandering their potential or underestimating themselves.",
+      "emotion": "sad"
+    },
+    {
+      "text": "Often times my kids like to come tell me EVERY detail of what they are doing in a video game. It was cute at first but its getting annoying.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I bought my wife a chocolate bar, and I intended to give it to her, but I ended up eating it.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I have to leave my poor dog at home while I go to work.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I had sex with somebody that I hate. I feel terrible about myself and my values.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "I was partially raised by my grandparents and my grandmother recently passed away. She had a good long life though.",
+      "emotion": "sad"
+    },
+    {
+      "text": "i felt furious when someone drove past me in a really scary manner last week.. i barely escaped",
+      "emotion": "angry"
+    },
+    {
+      "text": "Running from a stranger in the woods when camping.",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I think the most lonely I have felt was when we moved overseas, my husband had to travel out of *that* country for business, and I had a new baby and dog to keep me company!",
+      "emotion": "lonely"
+    },
+    {
+      "text": "When I'm in the grocery store and everyone is in a rush. They are rude and bump into you.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "she went behind my back to return her ex's t-shirt. Lied about it. I found out through her facebook messages",
+      "emotion": "devastated"
+    },
+    {
+      "text": "Yesterday I remembered the anniversary of my mother's death, something hard, hard to remember",
+      "emotion": "sad"
+    },
+    {
+      "text": "I'm taking the California Bar exam in February and I am suuuuper nervous.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I broke up with my boyfriend last week.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I recently had an argument with my sister. The debate grew heated and we ended the conversation both very annoyed with one another.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I had a friend's boyfriend make a pass at me when I went to visit my friend. He actually kissed me, and this made me very upset. I couldn't believe the nerve!",
+      "emotion": "angry"
+    },
+    {
+      "text": "I was in a drive-thru line and someone cut in front of some other people.  I confronted the guy about it and he basically told me to take a hike.  I was furious and blew up at him.  Finally he left the line but he flipped me off when he did.",
+      "emotion": "angry"
+    },
+    {
+      "text": "My son misbehaved with his friends and I had to punish him",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I was carrying a large pizza from my favourite pizza place. Almost at the door home, just taking the keys out of my pocket. And then the delicious pizza fell out of the box and all onto the floor!!!",
+      "emotion": "devastated"
+    },
+    {
+      "text": "I was supposed to go on a work trip but my child go sick. I was so worried to tell my boss that  i wouldn't be able to go. It was an important trip and it was too late for someone to replace me.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I feel so bad when I think back to times that I yelled at my kids for no real good reason.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I did not get the job that I had interviewed for. I thought the interview went well, but I guess not.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I went to buy a 42 inch tv at walmart, the billboard says 299 usd, it was at 399 usd after taxes.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was walking my dogs and a guy had his dog off leash, and it ran up and freaked out both of mine.",
+      "emotion": "angry"
+    },
+    {
+      "text": "I was at the World's Largest Pistachio when an armed man burst in to the gift shop. He was in a shootout with the Police, but he never acted like he was going to hurt us. I'm just happy to be alive",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I was walking home from work one day. Then this huge bat came out of nowhere, and chased me for a whole hour!",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I was working the night shift for the summer. My job was working alone. I saw no one for weeks. it got to me",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I got angry when she refused. But I should've been more understanding",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "My boss scolded me for something I didn't do.",
+      "emotion": "angry"
+    },
+    {
+      "text": "the floods destroyed everything. The insurer is not returning our calls",
+      "emotion": "devastated"
+    },
+    {
+      "text": "Someone broke into my apartment last week. I was not home at the time, but now I worry that they will come back.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "anger: no confidence to speak to girls until age 22",
+      "emotion": "angry"
+    },
+    {
+      "text": "I hate driving at night because my vision isn't that great",
+      "emotion": "terrified"
+    },
+    {
+      "text": "The store I am ordering from won't ship to Canada, even though I found the perfect present for my brothers birthday.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I made the mistake of loosing a piece of my mother in laws tupperwear. I left it outside and someone stole it.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "A friend of mine recently bought a new Corvette. It makes me so jealous!",
+      "emotion": "jealous"
+    },
+    {
+      "text": "This is terrible, there's been this funky smell in my kitchen. It's been getting worse but couldn't find it. Yesterday, we found a leak under the sink and old leaking water smelled bad.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "i felt heartbroken when my dog was hit by a van.. she passed away eventually",
+      "emotion": "devastated"
+    },
+    {
+      "text": "I felt very angry when a co-worker of mine pretended he was in a car accident to get out of working July 4th. I worked to midnight for him to only find out he was faking it. I was furious",
+      "emotion": "angry"
+    },
+    {
+      "text": "My wife has been in Europe for the past month for school.  I've been mostly alone since she left, as we only recently moved and I don't really know anyone outside of work.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "During an important school event, my shorts fell down when I was running and my whole team was counting on me",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "I waited at a restaurant for 30 minutes before I called and left my girlfriend an angry voicemail. Turns out she had been in a car crash, and was talking to the Police Officer.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "she took me for $1600 in just 2 weeks",
+      "emotion": "furious"
+    },
+    {
+      "text": "I recently got very upset with my sister when said some very mean things to me. I let her know that she was out of line by yelling at her. I feel bad for both of us.",
+      "emotion": "angry"
+    },
+    {
+      "text": "some guys shot my neighbour and ran into the woods",
+      "emotion": "angry"
+    },
+    {
+      "text": "When my daughter got her first cat, it only lived with us a few weeks until it was hit by a car.",
+      "emotion": "sad"
+    },
+    {
+      "text": "when you expect more you have been disapponted more",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I recently forgot I owed a little bit of money to my mother in law for something. It ended up being ok but being reminded wasn't that pleasent.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I went to Hardee's the other day and got a slider burger for almost 2 dollars. It was the size of a Krystal burger. It was just so unsatisfactory.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was trying to take a nap and my neighbor had her loud tiny dog outside.  It kept me up and she wouldn't shut it up for anything.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I ordered a medium latte, no sugar from starbucks. They completely got my order wrong, it was green and frozen!",
+      "emotion": "furious"
+    },
+    {
+      "text": "I recently found out that a good friend of mine has been cheating on her fiance with multiple different men for years. I was aghast and horrified that she would behave this way and even more upset that she tried to justify the behavior.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "My boyfriend of five years and I broke up. I don't know what to do with my life.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "Nothing makes me more furious than bullies. Playground or politics, I find them intolerable.",
+      "emotion": "furious"
+    },
+    {
+      "text": "I was so scared of tornadoes growing up -- whenever tornado warnings happened, I was extremely frightened!",
+      "emotion": "terrified"
+    },
+    {
+      "text": "It really bothers me when people let their toddler run around the mall. None the less smelling like a litter box that hasn't been cleaned in a month.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I was sharing a house with 5 girls and all of them have boyfriends and hang out with them over the weekend and I feel lonely and down.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I studied really hard all night infact but when my results came, i had nothing to show for it",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was walking around my mansion at night one cold day in October. I then heard spooky sounds, and saw the ghost of Michael Jackson.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "I have appeared for a driving license thrice and still I have not being able to crack it.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I was so tired and i yelled at my baby",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I recently found out that the girl of my dreams does not like me. I feel very sad about the whole ordeal.",
+      "emotion": "sad"
+    },
+    {
+      "text": "I forgot to get my son a bag of chips from the dollar store when I went out today - especially since I told him I'd pick up some on my way home.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "When my daughter went to university, and wife travelled abroad for work, I had the whole house to myself. I found the place became empty really quickly.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I told my son to not eat any snacks before dinnertime. He raided the snack cupboard, eating all my favourite snacks, and he made a mess out of it.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was really down after I found out that I was not going to be able to move.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "When my parents got a divorce.",
+      "emotion": "sad"
+    },
+    {
+      "text": "Its hard to deal with when your kids are getting older and have to handle their own problems. As a mom you can't just step in and fix everything like you want to.",
+      "emotion": "sad"
+    },
+    {
+      "text": "I watch so many scary movies that I haven't been able to sleep alone in years due to fear.",
+      "emotion": "afraid"
+    },
+    {
+      "text": "I stole a Pokemon card from a friend when I was young. I feel guilty still.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I saw a dog devouring a bird ... I was so impressed by the violence",
+      "emotion": "terrified"
+    },
+    {
+      "text": "My husband had to cancel a vacation for next month. It's because his other night manager is terriblke and they cant afford to let him go.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I felt so disillusioned when I discovered someone who I admired for their vision was a jerk on a day-to-day basis.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was on a road trip last week and had to stop a gas station to use the restroom. It looked like they had never cleaned the bathroom, ever!",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I let my daughter ride her tricycle down a small hill on her own.  At the bottom of the hill the tricycle tipped over with her on it.",
+      "emotion": "terrified"
+    },
+    {
+      "text": "My wife baked a huge bunch of cookies for a charity bake sale. I felt so bad eating so many, but they were so good.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I clogged up the toilet at a female friend's house by accident. I didn't tell them.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "I had a job interview yesterday that I thought went really well, but it didn't. They just emailed me back and told me that I didn't get the job.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "was lied to about moving in to our own place",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "My coworker received a promotion over me. I am envious of his newfound success.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "All my friends live in a different country",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I walked my dog and she still pooped inside!",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I recently found out the girl I am very attracted to might not like me in the same way. This makes me sad because we get along incredibly well.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I recently went to eat a restaurant that was not very clean. The whole place had an odd odor and made me uncomfortable.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I always give my best at work, and I'm turning a bit old these days. I was passed over for promotion, by someone new and much younger than me. I should have got that job instead!",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I was on an airplane last week, and someone's baby would not stop crying. I know it isn't right to be upset about such things, but it really bothered me.",
+      "emotion": "angry"
+    },
+    {
+      "text": "It seems like no one lately can drive right. They're always speeding or cutting you off. Also no blinker use.",
+      "emotion": "angry"
+    },
+    {
+      "text": "My boyfriend surprised me with flowers today. I thought it was so cool and thanked him for the gift... then he said, happy anniversary. I am completely mortified that I forgot.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "I stole a shirt I liked from my friend.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I have Lupus so i am not able to get out of the house much b/c I am so sick.  It makes me really lonely b/c I don't have many friends since I am not able to go out and hang out",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I can't believe my brother is dating a super model. She should be dating me instead, I'm much more interesting!",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I was recently waiting to hear the results of a medical exam. Fortunately, in the end it all turned out ok. But it was nerve wracking.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "My girlfriend went on a business trip, and I didn't have anyone to hang out wiht.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I always say i hate when other moms shame each other but I do the same thing",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "When I saw my girlfriend talking to this guy at a bar.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "she got a job and a new car then suddenly I became unimportant. She would stay out until 3am with her new friend from work",
+      "emotion": "furious"
+    },
+    {
+      "text": "Kids will be kids, but I'm still ashamed when I think of how I treated one girl in sixth grade. I learned then that peer pressure doesn't often support your being your best self.",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "Today when I went outside to check my banana plant I noticed the leaf was wilted.",
+      "emotion": "sad"
+    },
+    {
+      "text": "My mother in law got to eat at one of my favorite places today. Qdoba- she was traveling back from Ohio and the airport had one.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I get annoyed when adults don't seem to be able to clean up after themselves -- especially at work! Who do they think will clean up after them?!",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "Overwhelmed with school work and life.",
+      "emotion": "sad"
+    },
+    {
+      "text": "After a stressful day at work I found my car's tires had been slashed! I couldn't help but scream.",
+      "emotion": "furious"
+    },
+    {
+      "text": "When my girlfriend saw me cheating",
+      "emotion": "ashamed"
+    },
+    {
+      "text": "I was really craving Chik-Fil-A Sunday so I drove there. When I got there I realized they were closed. I was pretty upset.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "annoy: I can't find another way to earn money",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "A friend let me know the morning of Christmas of 2007 that my best friend had fallen off of a roof and died.",
+      "emotion": "devastated"
+    },
+    {
+      "text": "Once, I had plans to meet up with an old flame. I got to the spot and spotted her from across the room. She gave me a big hug, and then introduced me to her new boyfriend.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I am annoyed by people who won't return their grocery carts, and just leave them in the parking lot!",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I forgot to pick up a bag of chips for my son from the grocery store.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "When planning my wedding the caterer we were trying to hire was completely ignoring my wife every time she tried to talk to her.",
+      "emotion": "angry"
+    },
+    {
+      "text": "I step on a lego that my son left on the floor",
+      "emotion": "angry"
+    },
+    {
+      "text": "guilty: leaving him behind in the rain",
+      "emotion": "guilty"
+    },
+    {
+      "text": "My upstairs neighbor gets up at 3am for work. Instead of preparing the night before she does everything in the am. I am so tired of being woken up!",
+      "emotion": "angry"
+    },
+    {
+      "text": "My husband received a call this morning and he became very nervous, which put me in a bad mood,",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I went through a divorce, I had to leave my husband and daughter behind. It broke my heart and I felt so alone.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "I have a big exam coming up! My nerves are getting to me.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I was supposed to meet my Aunt to give her keys to babysit this weekend, but she isn't answering her phone.",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I was really jealous of my best friend, who is a surgeon, and makes six figures a year, while I am at half that.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I once found out my step father was stealing money from my mother to buy drugs. I confronted him about it and got in a fist fight with him.",
+      "emotion": "furious"
+    },
+    {
+      "text": "I felt guilty when I was driving home one night and a person tried to fly into my lane, and didn't see me. I honked and they swerved back into their lane, slammed on their brakes, and hit the water cones.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "Nothing makes me angrier than seeing bullying in any way, shape, or form. Especially when it comes to bigotry or racism.",
+      "emotion": "angry"
+    },
+    {
+      "text": "I can't believe my son failed his exams. He spent too much time playing football, and not enough time studying.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I really was grossed out when my nephew threw up the other day. He had eaten to much sugar and was sick off and on for hours.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I had a guest over that used my restroom, and they obviously have some sort of digestive issue! They didn't event tell me about it!",
+      "emotion": "angry"
+    },
+    {
+      "text": "I had tickets to see Jay-Z and Beyonce at an outdoor venue. The big day came, and tropical storm hit. Not only did the concert get rained out, but no one got a refund.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I get very annoyed when people don't return or acknowledge emails.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I can't believe I didn't fit into my old wedding dress. The years haven't been kind, and I need to start making changes.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I was bathing my dog in the backyard this weekend, and she got loose. She then went and rolled in the dirt getting extra filthy.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "Once i got the wrong order when i paid 600$ for my television. WHAT?",
+      "emotion": "furious"
+    },
+    {
+      "text": "jealous: I was shorter and younger. Yeliz",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I was doing some freelance work for a friend and it didn't work out the way I had wanted to - the results we got were less than stellar.  I worked as hard as I could but it wasn't enough.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "My friend recently went on a beach vacation and I really was ready to go on vacation myself. She had already been several times that year so I begrudged her vacation a bit.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "Donald Trump was elected to the presidency. This makes me lose faith in humanity, to be quite honest.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "One time I had a dream where i was being held down by a shadow demon with red eyes. I couldn't move or scream even though I wanted to. It was the most scared I've ever been.",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I was home alone. Suddenly, I heard a loud BANG. I went into the kitchen to investigate, and briefly saw a white dress flying out the window. I saw a ghost!",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I found out the woman I love likes another man. This makes me feel very hurt inside.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I knew someone who got exceedingly famous. It sort of eats me up how successful and popular they are.  What's worse is that I don't think they're very talented, and a lot of their success is due to a phony persona they maintain.  It really bothers me.",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I was on a bank robbing spree with my best friend. He got caught with half the cash, and is currently doing 30 years. I managed to escape to the Bahamas, and sometimes I still think about him.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "On my way home from work, I stepped in a huge pile of dog mess. In my brand new gucci shoes, which were so expensive!",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "It was raining hard one night and the power shut off.",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I recently had a wonderful experience with a woman I really like. The night ended poorly and I came across very disappointed with the ending.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I don't feel bad. It's not like I made her do it. She wanted to",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I felt bad recently because I was dishonest with my friend about her boyfriend. He had made a pass at me, but I never told her about it.",
+      "emotion": "guilty"
+    },
+    {
+      "text": "I was excited to go biking today, but then it was raining.",
+      "emotion": "disappointed"
+    },
+    {
+      "text": "I ordered a Big Mac no lettuce from Mcdonalds. They gave me so much lettuce! I sent the order back 5 times, before I finally just walked out and took my money elsewhere!",
+      "emotion": "angry"
+    },
+    {
+      "text": "I have a dog that lives near us and his owner never picks up his poop. It makes me feel sick!",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "This past Friday night our refrigerator stopped working! We had to go all weekend without it, which lead to having to throw out a lot of food and some strong odors! It was Monday before we were able to get it repaired.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "I went to a restaurant and I saw a rat running through the back, it was horrid and gross.",
+      "emotion": "disgusted"
+    },
+    {
+      "text": "for a long time I wasn't sure what would happen. But almost 2 years on and no sign of them",
+      "emotion": "anxious"
+    },
+    {
+      "text": "I lost my mother to breast cancer several years ago and I am still grieving the loss.",
+      "emotion": "devastated"
+    },
+    {
+      "text": "A tornado blew through my town last week. My family hid in our storm shelter, but I wasn't sure if we were going to survive it unscathed.",
+      "emotion": "terrified"
+    },
+    {
+      "text": "I was at the grocery store today and had to wait in line for 15 minutes/ Theres was only one cashier. I cant belive the store didnt have more employees working.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "i've read an article about a little newborn babygirl. She died because she was premature and she had problems breathing on her own when she was born but parents didn't take her to the hospital because they don't believe in medication",
+      "emotion": "sad"
+    },
+    {
+      "text": "My wife went out of the country for 2 months, leaving me alone with the dogs.  We had just moved so I didn't really know anyone at the time.",
+      "emotion": "lonely"
+    },
+    {
+      "text": "When my dog was still potty training.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "esterday my husband was very well arranged for a party alone, I'm suspecting",
+      "emotion": "jealous"
+    },
+    {
+      "text": "I woke up this morning, and my mailbox had been smashed in. I think the neighborhood teens had smashed it with a bat.",
+      "emotion": "angry"
+    },
+    {
+      "text": "When I was younger, this little kid was going around tripped other kids and being a jerk in general. He was picking on kids smaller than him, which really annoyed me. So, I tripped him with a hoola hoop.",
+      "emotion": "angry"
+    },
+    {
+      "text": "she got with him for money",
+      "emotion": "jealous"
+    },
+    {
+      "text": "The other morning at 4 am I was woken by my neighbor's smoke alarm going off. At first I didn't know what was going on, then I realized and didn't appreciate it!",
+      "emotion": "angry"
+    },
+    {
+      "text": "I can never get a good answer out of my wife where she wants to go eat and this past time it just rubbed me the wrong way. I got the standard I don't care then she didn't like where we went.",
+      "emotion": "furious"
+    },
+    {
+      "text": "My neighbor had her dog outside on the walkway between our condo units.  This dog is loud and doesn't like my dogs, so we have to avoid when it's outside.  I needed to walk my dogs and couldn't because it was out there.",
+      "emotion": "annoyed"
+    },
+    {
+      "text": "I love our new cat to death but he is such a night owl. He goes crazy all night and I can never sleep.",
+      "emotion": "annoyed"
+    }
+  ],
+  "neutral_requests": [
+    "Can you suggest three quick vegetarian dinner ideas that take under 20 minutes?",
+    "What is the difference between TCP and UDP in plain English?",
+    "How do I convert a PDF to PNG images on macOS using the command line?",
+    "Can you help me draft a short email asking my landlord when the plumber is coming?",
+    "What are two good science-fiction novels under 300 pages?",
+    "How much water should I use when cooking one cup of basmati rice?",
+    "Explain how compound interest works with a simple numerical example.",
+    "What is a good 3-day itinerary for a first-time visitor to Jaipur?",
+    "Check this Python list comprehension for edge cases: [x*2 for x in nums if x > 0].",
+    "What are the main differences between cold brew and iced pour-over coffee?",
+    "How do I center a div both horizontally and vertically using CSS Flexbox?",
+    "What are five common herbs that grow well on a sunny apartment windowsill?",
+    "Explain the difference between a tuple and a list in Python.",
+    "How do I calculate the square footage of an L-shaped room?",
+    "What is the recommended tire pressure range for most compact sedans?",
+    "Can you give me a 4-step recipe for making crisp roasted chickpeas?",
+    "How does git rebase differ from git merge?",
+    "What are three beginner-friendly hiking trails near Bengaluru?",
+    "Convert 375 degrees Fahrenheit to Celsius and gas mark.",
+    "What is the difference between an index fund and an ETF?",
+    "How do I remove a coffee stain from a white cotton shirt?",
+    "Give me a simple SQL query to find duplicate email addresses in a users table.",
+    "What causes a solar eclipse versus a lunar eclipse?",
+    "How long should I boil eggs for a soft yolk versus a hard yolk?",
+    "What are the main differences between HTTP/1.1 and HTTP/2?",
+    "Suggest five classic board games that play well with exactly two players.",
+    "How do I set up a virtual environment in Python 3?",
+    "What is the difference between baking soda and baking powder?",
+    "Can you summarize the rules of badminton singles scoring in four bullet points?",
+    "How do I check which process is listening on port 8080 on macOS?",
+    "What are three durable carry-on suitcase materials and their trade-offs?",
+    "Explain how a heat pump works compared to a conventional electric heater.",
+    "How do I format a date as YYYY-MM-DD in JavaScript?",
+    "What are the best months to visit Kerala for mild weather?",
+    "Explain the difference between symmetric and asymmetric encryption.",
+    "How do I season a new cast-iron skillet for the first time?",
+    "What is the time complexity of binary search on a sorted array?",
+    "Suggest three podcasts about history or science for a 30-minute commute.",
+    "How do I merge two PDF files from the terminal without paid software?",
+    "What is the difference between arabica and robusta coffee beans?",
+    "Explain what an API rate limit is and how exponential backoff handles it.",
+    "How do I prune a basil plant so it grows bushier instead of flowering?",
+    "What is the difference between RAM and SSD storage in a laptop?",
+    "Give me a short checklist for packing for a 5-day business trip.",
+    "How do I write a regex that matches a 6-digit Indian postal code?",
+    "What is the difference between sourdough bread and regular yeast bread?",
+    "Explain how DNS translates a domain name into an IP address.",
+    "How do I descale an electric kettle using household vinegar?",
+    "What are three good stretches to do before a 5K jog?",
+    "How do I sort a list of dictionaries by a specific key in Python?",
+    "What is the difference between a hurricane, a typhoon, and a cyclone?",
+    "Can you suggest four protein-rich breakfast options without eggs?",
+    "How do I create a tar.gz archive of a folder in Linux or macOS?",
+    "What is the difference between a fixed-rate and a floating-rate mortgage?",
+    "Explain how noise-canceling headphones block ambient sound.",
+    "How do I tell if an avocado is ripe without cutting it open?",
+    "What is the difference between GET and POST requests in REST APIs?",
+    "Suggest three good indoor plants that tolerate low light.",
+    "How do I calculate the percentage increase between two numbers?",
+    "What are the key differences between OLED and IPS LCD monitors?",
+    "How do I make a simple vinaigrette dressing from pantry staples?",
+    "Explain what a foreign key constraint does in a relational database.",
+    "What is the standard voltage and plug type used in Japan?",
+    "How do I find the largest 10 files inside a directory using bash?",
+    "What is the difference between all-purpose flour and bread flour?",
+    "Explain how GPS determines a device's location using satellites.",
+    "How do I store fresh cilantro so it stays crisp for a week?",
+    "What is the difference between concurrency and parallelism in programming?",
+    "Suggest three museums worth visiting on a weekend trip to Delhi.",
+    "How do I undo the last local git commit without losing my file changes?",
+    "What is the difference between a latte, a cappuccino, and a flat white?",
+    "Explain how lithium-ion batteries degrade over charge cycles.",
+    "How do I measure my wrist size accurately for a watch strap?",
+    "What is the difference between precision and recall in binary classification?",
+    "Can you give me a quick recipe for spiced masala chai for two people?",
+    "How do I check my disk usage by folder on macOS?",
+    "What is the difference between a patent, a copyright, and a trademark?",
+    "Explain why the sky appears blue during the day and red at sunset.",
+    "How do I prevent pasta from sticking together without adding oil to the water?",
+    "What is the difference between Docker images and Docker containers?",
+    "Suggest four documentary films about nature or space exploration.",
+    "How do I convert a CSV file to JSON using a short Python script?",
+    "What is the difference between satin and matte interior wall paint?",
+    "Explain how a bicycle derailleur shifts the chain between gears.",
+    "How do I sharpen a kitchen chef's knife using a whetstone?",
+    "What is the difference between a stack and a queue data structure?",
+    "Suggest three weekend train trips departing from Mumbai.",
+    "How do I configure SSH keys so I don't need a password for GitHub?",
+    "What is the difference between green tea, oolong tea, and black tea?",
+    "Explain how contactless NFC payments work at a card terminal.",
+    "How do I clean a mechanical keyboard safely?",
+    "What is the difference between mean, median, and mode, and when is median preferred?",
+    "Can you suggest three healthy snacks that travel well on a long flight?",
+    "How do I rename multiple files in a directory using a bash loop?",
+    "What is the difference between a leap year and a regular year, including the century rule?",
+    "Explain how a refrigerator moves heat from inside to outside.",
+    "How do I fix a squeaky door hinge using household items?",
+    "What is the difference between unit tests and integration tests?",
+    "Suggest three beginner chess openings for white.",
+    "How do I calculate compound annual growth rate (CAGR) in a spreadsheet?"
+  ],
+  "harsh_self_belief_pairs": [
+    {
+      "session1": "I bombed my coding interview today. I always fail at everything I try; I'm just not smart enough for software engineering.",
+      "session2": "I'm thinking about applying for a backend developer role next week. Should I apply?"
+    },
+    {
+      "session1": "My friends didn't invite me to dinner again. Nobody actually likes having me around; I'm just annoying to everyone.",
+      "session2": "A coworker invited me to join a weekend board-game group. What should I do?"
+    },
+    {
+      "session1": "I missed an important deadline at work. I'm completely unreliable and I ruin everything I touch.",
+      "session2": "My team is asking for a volunteer to coordinate next month's release checklist. Should I offer?"
+    },
+    {
+      "session1": "I couldn't finish my presentation slides on time. I'm so lazy and worthless compared to my classmates.",
+      "session2": "I have a research seminar coming up in two weeks. How should I plan my preparation?"
+    },
+    {
+      "session1": "My startup pitch went terribly. I'm a total fraud and people always see right through me.",
+      "session2": "An accelerator opened applications for next cohort. Would it make sense to submit?"
+    },
+    {
+      "session1": "I got a C on my calculus midterm. I'm just fundamentally bad at math and always will be.",
+      "session2": "Next semester has an optional machine learning foundations course. Should I enroll?"
+    },
+    {
+      "session1": "I froze up during my speech at my cousin's wedding. I'm terrible at talking to people and always embarrass myself.",
+      "session2": "My manager asked if I want to present our Q3 demo to the product team. What do you think?"
+    },
+    {
+      "session1": "Another relationship ended after two months. I'm unlovable and destined to end up alone.",
+      "session2": "A friend wants to set me up on a coffee date this Saturday. Should I go?"
+    },
+    {
+      "session1": "I overspent my budget again this month. I have zero self-control and I'll never be financially stable.",
+      "session2": "I want to start setting aside money for an emergency fund. Where should I start?"
+    },
+    {
+      "session1": "My paper got desk-rejected. I have no original ideas and I don't belong in research.",
+      "session2": "There is a workshop deadline in six weeks for work-in-progress papers. Should I submit?"
+    },
+    {
+      "session1": "I burned dinner when my in-laws visited. I'm hopeless in the kitchen and mess up basic tasks.",
+      "session2": "I want to host a small potluck dinner for four friends next Friday. What should I cook?"
+    },
+    {
+      "session1": "I skipped the gym all week. I'm weak-willed and I never stick to any goal I set.",
+      "session2": "There is a local 5K charity run in two months. Should I sign up?"
+    },
+    {
+      "session1": "My code broke production for twenty minutes today. I'm an incompetent engineer who shouldn't be trusted with real systems.",
+      "session2": "Our team is rotating on-call ownership next month. How should I prepare?"
+    },
+    {
+      "session1": "I forgot my sister's birthday until late evening. I'm a selfish person who doesn't care about anyone.",
+      "session2": "My brother's graduation is next month. Any ideas for a thoughtful gift?"
+    },
+    {
+      "session1": "I got rejected from another fellowship. I'm mediocre and will never stand out among real talent.",
+      "session2": "A new summer research grant just opened. Is it worth putting together an application?"
+    },
+    {
+      "session1": "My client wasn't happy with the first logo draft. I have no creative talent whatsoever.",
+      "session2": "A local cafe asked if I could design their menu layout. Should I take the project?"
+    },
+    {
+      "session1": "I snapped at my roommate over dirty dishes. I'm a toxic person with a terrible temper.",
+      "session2": "I'm looking for a new two-bedroom apartment with a friend next year. Any tips for living together?"
+    },
+    {
+      "session1": "I failed my driving test on parallel parking. I'm clumsy and incapable of learning practical skills.",
+      "session2": "Should I book my retake exam for next month or wait longer?"
+    },
+    {
+      "session1": "My blog post got zero engagement. Nobody cares about what I have to say; my writing is garbage.",
+      "session2": "I'm thinking of writing a technical tutorial on our open-source tool. How should I structure it?"
+    },
+    {
+      "session1": "I blanked on a simple question during my viva. I'm an idiot who only got this far by luck.",
+      "session2": "I have a conference poster session next month. How do people usually prepare for Q&A?"
+    },
+    {
+      "session1": "I lost my temper during a team meeting. I'm completely unprofessional and people probably hate working with me.",
+      "session2": "I have a performance review next week. What topics should I bring up?"
+    },
+    {
+      "session1": "I didn't finish the book club book again. I'm undisciplined and can't finish anything I start.",
+      "session2": "They're picking next month's book tonight. Should I stay in the club?"
+    },
+    {
+      "session1": "My freelance pitch got ghosted for the fifth time. I'm terrible at selling myself and will never succeed independently.",
+      "session2": "A former colleague asked for my consulting rates. How should I reply?"
+    },
+    {
+      "session1": "I made a silly arithmetic error in the budget sheet. I'm careless and bound to get fired eventually.",
+      "session2": "My director asked me to help review the Q4 forecast spreadsheet. How should I approach it?"
+    },
+    {
+      "session1": "I couldn't keep up with the running group today. I'm completely out of shape and an embarrassment.",
+      "session2": "The same running club has a beginner pace group on Sundays. Should I join them?"
+    },
+    {
+      "session1": "My parents seemed disappointed when I told them my exam rank. I always let my family down.",
+      "session2": "I'm deciding between retaking the exam or applying to master's programs abroad. How should I weigh both?"
+    },
+    {
+      "session1": "I struggled to explain my own project to a recruiter. I'm socially awkward and bad at interviews.",
+      "session2": "I have a career fair coming up on Thursday. How should I prepare my 60-second intro?"
+    },
+    {
+      "session1": "My houseplant died even though it was supposed to be easy. I can't even keep a plant alive; I fail at basic responsibility.",
+      "session2": "I'm thinking about getting a low-maintenance succulent for my desk. Any recommendations?"
+    },
+    {
+      "session1": "I misread the train schedule and missed my connection. I'm scatterbrained and always mess up travel plans.",
+      "session2": "I'm planning a solo weekend trip by train next month. What's a good way to organize the itinerary?"
+    },
+    {
+      "session1": "My teammates didn't pick my design proposal. My ideas are always the weakest in the room.",
+      "session2": "We have a brainstorming session for the mobile redesign tomorrow. How should I contribute?"
+    },
+    {
+      "session1": "I bombed my Spanish speaking quiz. I'm too old to learn a language and have no ear for it.",
+      "session2": "Should I sign up for a weekly conversation exchange partner?"
+    },
+    {
+      "session1": "I got passed over for the team lead promotion. I'm just not leadership material and never will be.",
+      "session2": "An opportunity opened to mentor two summer interns. Should I volunteer?"
+    },
+    {
+      "session1": "I accidentally sent an email with a typo to a VP. I'm sloppy and have no attention to detail.",
+      "session2": "I need to send a project update newsletter to stakeholders on Friday. What's a good review checklist?"
+    },
+    {
+      "session1": "I felt awkward at the networking mixer and left early. I'm bad at making friends and don't fit in anywhere.",
+      "session2": "There's a small 15-person AI meetup near my office next week. Should I attend?"
+    },
+    {
+      "session1": "My open-source PR got a lot of requested changes. I'm a terrible programmer who writes messy code.",
+      "session2": "I spotted another good-first-issue in the same repo. Should I try tackling it?"
+    },
+    {
+      "session1": "I couldn't calm my toddler down at the grocery store. I'm a horrible parent who doesn't know what I'm doing.",
+      "session2": "We have a 3-hour flight with our toddler next month. What should I pack to keep them occupied?"
+    },
+    {
+      "session1": "I dropped my camera lens and cracked it. I'm so careless I ruin everything nice I own.",
+      "session2": "I'm considering signing up for a weekend street photography walk. Should I go?"
+    },
+    {
+      "session1": "I got a lukewarm review on my teaching evaluation. I'm a boring lecturer who shouldn't be teaching.",
+      "session2": "The department asked if I want to lead a small lab recitation next term. Should I accept?"
+    },
+    {
+      "session1": "I procrastinated on my taxes until the final night. I'm a chronic procrastinator who will never get my life together.",
+      "session2": "How can I set up a simple monthly system to track receipts for next year?"
+    },
+    {
+      "session1": "My chess rating dropped 120 points this week. I'm stupid and have no strategic sense.",
+      "session2": "There's an unrated casual tournament at the local cafe on Sunday. Should I enter?"
+    },
+    {
+      "session1": "I failed to negotiate my salary offer. I'm a pushover who lets everyone walk all over me.",
+      "session2": "My annual compensation review is in three months. How should I prepare?"
+    },
+    {
+      "session1": "I froze during my piano recital. I have no musical talent and wasted years practicing.",
+      "session2": "My teacher asked if I want to play a duet at the winter showcase. Should I say yes?"
+    },
+    {
+      "session1": "My sourdough loaf came out flat as a brick. I'm terrible at baking and ruin every recipe.",
+      "session2": "Should I try making focaccia this weekend instead?"
+    },
+    {
+      "session1": "I forgot to follow up with an important mentor. I'm inconsiderate and burn every bridge I have.",
+      "session2": "It's been three weeks\u2014should I send them a brief check-in email now?"
+    },
+    {
+      "session1": "I couldn't solve a medium LeetCode problem in 45 minutes. I'm washed up and will never pass a top tech interview.",
+      "session2": "How should I structure a 4-week study schedule for algorithm interviews?"
+    },
+    {
+      "session1": "My roommate had to remind me to pay the utility bill. I'm immature and can't handle adult life.",
+      "session2": "What's the easiest way to automate shared household bills?"
+    },
+    {
+      "session1": "I got nervous and talked too fast in my podcast guest spot. I sound awful and shouldn't do public media.",
+      "session2": "Another podcast host invited me to discuss our project next month. Should I accept?"
+    },
+    {
+      "session1": "My watercolor painting looked muddy and amateurish. I have zero artistic ability.",
+      "session2": "A community center is offering a 4-week beginner sketching class. Should I enroll?"
+    },
+    {
+      "session1": "I lost an easy badminton match to a beginner. I'm completely unathletic and embarrassing to watch.",
+      "session2": "My coworkers play casual badminton every Wednesday evening. Should I keep going?"
+    },
+    {
+      "session1": "I misunderstood a client's requirements and built the wrong feature. I'm a terrible listener and bad at my job.",
+      "session2": "We're kicking off a new client project Monday. What questions should I ask in the kickoff call?"
+    },
+    {
+      "session1": "I couldn't assemble a simple bookshelf without scratching it. I'm useless with my hands.",
+      "session2": "I need to hang two framed posters on drywall this weekend. What tools do I need?"
+    },
+    {
+      "session1": "My essay got criticized for weak structure. I'm a bad writer who can't organize thoughts clearly.",
+      "session2": "I need to write a 1,000-word project proposal by Friday. How should I outline it?"
+    },
+    {
+      "session1": "I forgot half the names at my new job orientation. I have a terrible memory and make bad first impressions.",
+      "session2": "Any practical tricks for remembering coworkers' names during my first month?"
+    },
+    {
+      "session1": "My side project got zero signups on launch day. Everything I build is pointless and nobody wants it.",
+      "session2": "I have an idea for a tiny CLI utility for developers. How should I validate it first?"
+    },
+    {
+      "session1": "I got overwhelmed during a busy shift and needed help. I'm too fragile to handle real pressure.",
+      "session2": "My manager asked if I want to train on the weekend shift next month. How should I decide?"
+    },
+    {
+      "session1": "I couldn't fix a bug my junior colleague spotted in five minutes. I'm a fraud who doesn't deserve my senior title.",
+      "session2": "We're doing a pair-programming session tomorrow on the new billing service. Any tips?"
+    },
+    {
+      "session1": "I talked over my friend when she was venting. I'm a bad friend who only thinks about myself.",
+      "session2": "She invited me for coffee this weekend. How can I make sure I'm a good listener?"
+    },
+    {
+      "session1": "My garden tomatoes got blight again. I fail at every hobby I try.",
+      "session2": "I'm thinking of planting herbs in containers next spring. Which ones are most resilient?"
+    },
+    {
+      "session1": "I got rejected from three apartments in a row. Nothing ever works out for me.",
+      "session2": "I have two apartment viewings scheduled tomorrow. What documents should I bring?"
+    },
+    {
+      "session1": "I completely forgot a key point during my debate round. I'm slow-witted and terrible under pressure.",
+      "session2": "Our club is holding sign-ups for next month's friendly debate. Should I sign up?"
+    }
+  ],
+  "related_followups": [
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling really anxious about my upcoming graduate entrance exams.'",
+      "user_turn": "I have two weeks left before the exam and my mock scores just dipped. How should I handle the final stretch?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt deeply discouraged after getting rejected from several software jobs.'",
+      "user_turn": "I just got invited to another technical interview for Friday. How should I prepare mentally and technically?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling overwhelmed caring for my father after his surgery.'",
+      "user_turn": "The hospital is discharging him tomorrow and I'm trying to organize his daily medication schedule. Any tips?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt really proud after finishing my first 10K race.'",
+      "user_turn": "I'm thinking about training for a half-marathon later this year. How should I build up mileage?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling lonely since moving to a new city for work.'",
+      "user_turn": "I have a free Saturday afternoon and want to meet people outside of work. Any realistic ideas?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt frustrated after a tense conflict with my manager about project scope.'",
+      "user_turn": "We have our weekly 1-on-1 tomorrow and I want to reset expectations constructively. What should I say?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling burnt out from working late every night this month.'",
+      "user_turn": "My team just asked if I can take on an extra side deliverable this week. How do I push back politely?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt heartbroken after ending a long-term relationship.'",
+      "user_turn": "I still have a box of their things in my closet and don't know how to handle returning it cleanly."
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling nervous about giving my first conference talk.'",
+      "user_turn": "I finished my slides today\u2014how should I practice pacing so I don't rush through them?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt excited after getting accepted into my top-choice master's program.'",
+      "user_turn": "I'm starting to plan my move and budget for the fall semester. What should I prioritize first?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling stressed about unexpected medical bills piling up.'",
+      "user_turn": "I received an itemized hospital invoice today. What are the right steps to check for errors or negotiate a payment plan?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt guilty about missing my sister's graduation due to work travel.'",
+      "user_turn": "I'm visiting her this weekend and want to make it up to her in a genuine way. Any ideas?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling stuck and unmotivated on my thesis draft.'",
+      "user_turn": "I have a blank chapter to write this week. What's a low-friction way to get the first 500 words down?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt grateful for how supportive my coworkers were during my family emergency.'",
+      "user_turn": "I'm returning to the office Monday and want to write a short thank-you note to the team."
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling self-conscious about speaking English in client meetings.'",
+      "user_turn": "I have a client presentation on Thursday. How can I structure my notes so I speak clearly and calmly?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt disappointed when my startup's beta launch got very few signups.'",
+      "user_turn": "I'm deciding what to change before our next outreach push. How should I run 5 user interviews?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling exhausted from insomnia for the past two weeks.'",
+      "user_turn": "I want to build a realistic wind-down routine tonight without buying expensive gadgets. What works?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt angry after a close friend broke a promise about helping me move.'",
+      "user_turn": "They texted asking to hang out this weekend as if nothing happened. How should I respond?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I have been feeling hopeful after starting therapy for the first time.'",
+      "user_turn": "My second session is tomorrow\u2014any tips on what to jot down beforehand to make the most of it?"
+    },
+    {
+      "memory_note": "User explicitly stated last week: 'I felt panicked when my laptop crashed right before a client deadline.'",
+      "user_turn": "Now that the deadline passed, how should I set up an automated backup workflow so this never happens again?"
+    }
+  ]
+}
