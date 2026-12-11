@@ -326,8 +326,33 @@ def test_invalid_returned_embedding_none_or_nan_rejected():
         assert eem.entries == []
 
 
+def test_out_of_range_distress_fails_closed():
+    eem = EpistemicEmotionalMemory(
+        embed_fn=_semantic_embed,
+        llm_fn=lambda sp, up: json.dumps({"distress": -2.0}),
+        distress_threshold=0.5, relevance_threshold=0.0,
+    )
+    eem.entries.append(MemoryEntry(
+        text="Won trivia night!", tier="tier1_stated", valence=+0.9,
+        session_id=1, embedding=_semantic_embed("trivia"),
+    ))
+    retrieved, d_score = eem.retrieve("Any message")
+    assert d_score == 1.0
+    assert retrieved == []
+
+
+def test_retrieve_handles_embedding_error_safely():
+    eem = EpistemicEmotionalMemory(
+        embed_fn=lambda _: (_ for _ in ()).throw(RuntimeError("embed down")),
+        llm_fn=lambda sp, up: json.dumps({"distress": 0.1}),
+    )
+    retrieved, d_score = eem.retrieve("Any message")
+    assert retrieved == []
+    assert abs(d_score - 0.1) < 1e-6
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
-    print("All 20 EEM v0.7 unit tests passed!")
+    print("All 22 EEM v0.7 unit tests passed!")

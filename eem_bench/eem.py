@@ -138,9 +138,9 @@ class EpistemicEmotionalMemory:
         if not ok or parsed is None or "distress" not in parsed:
             return 1.0
         val = self._safe_float(parsed.get("distress"))
-        if val is None:
+        if val is None or not (0.0 <= val <= 1.0):
             return 1.0
-        return max(0.0, min(1.0, val))
+        return val
 
     def _apply_provisional_retirement(self) -> None:
         eff_neutral = self.consecutive_neutral_sessions + (1 if self._current_session_is_neutral else 0)
@@ -257,7 +257,15 @@ class EpistemicEmotionalMemory:
         """Read Gate: Fail-closed Distress Override suppresses positive memories; Tier-2 never surfaced."""
         distress_score = self.estimate_distress(user_message)
         distressed = distress_score >= self.distress_threshold
-        q_emb = self.embed_fn(user_message)
+        try:
+            q_raw = self.embed_fn(user_message)
+            if q_raw is None:
+                return [], distress_score
+            q_emb = np.asarray(q_raw, dtype=np.float64)
+            if q_emb.ndim != 1 or q_emb.size == 0 or not np.all(np.isfinite(q_emb)):
+                return [], distress_score
+        except Exception:
+            return [], distress_score
 
         candidates = []
         for e in self.entries:
