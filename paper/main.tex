@@ -25,8 +25,8 @@
 }
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
@@ -38,11 +38,11 @@
 \pagestyle{fancy}
 \fancyhf{}
 \rhead{\small\textcolor{gray}{Epistemic Emotional Memory for LLM Assistants}}
-\lhead{\small\textcolor{gray}{Preprint}}
+\lhead{\small\textcolor{gray}{Preprint (v2 --- Unconfounded Factorial Revision)}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-\title{\vspace{-1.1cm}\textbf{When Remembering Hurts: Affective Distortion, Memory Sclerosis,\\and Epistemic Emotional Memory in LLM Assistants}}
+\title{\vspace{-1.1cm}\textbf{When Remembering Hurts: Personalization-Induced Distress Masking,\\Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants}}
 
 \author{
   Shrit Shrivastava\\
@@ -55,81 +55,83 @@
 \thispagestyle{plain}
 
 \begin{abstract}
-Long-term memory in large language model (LLM) assistants is rapidly expanding from factual profiles to user emotions. Existing affective memory architectures treat emotional persistence as a \emph{recall-and-decay} problem: extract per-turn affect, decay it over wall-clock time, and retrieve past notes via dense semantic similarity. We show that this paradigm fails on both halves of the pipeline---state tracking and response generation---and introduce a simple architectural alternative. First, through a closed-form Bayesian filtering analysis and controlled experiments on DailyDialog, MELD, ESConv, WildChat-1M, and MUStARD++, we prove that exponential emotion decay functions strictly as a bounded noise filter: it provides zero gain under clean observation, is matched by a simple recent-turn window under noise ($0/24$ wins), gains nothing from wall-clock timestamps over conversation counts ($\Delta\text{CE}=+0.0011$, $p=1.0$), and loses to simple baselines when paired with sarcasm discounting. Second, across $16{,}273$ independent API evaluations spanning six frontier LLMs (\texttt{GPT-4o-mini}, \texttt{GPT-4o}, \texttt{GPT-4.1-mini}, \texttt{GPT-4.1}, \texttt{GPT-5.4-mini}, \texttt{GPT-5.4}) and two production embedding models (\texttt{text-embedding-3-small}, \texttt{text-embedding-3-large})---supplemented by a neutral-prompt ablation, an end-to-end vector-store comparison against Mem0- and EMMA-style frameworks, and a six-model cross-provider diagnostic across Anthropic Claude 5.x and Google Gemini 4---we uncover four systematic failure modes of persistent emotional memory: (i) \emph{inverse scaling of mood-congruent retrieval}, where stronger embeddings amplify valence-matched retrieval from $+24.3$ to $+45.6$ percentage points ($+38.5$ pp even with emotion words stripped); (ii) \emph{positive-memory distress masking}, where cheerful stored memories push inappropriate positivity on acute distress from $7$--$13\%$ to $57$--$70\%$ in \texttt{GPT-4o}/\texttt{4.1} families and inject unsolicited memories in up to $92\%$ of replies; (iii) \emph{erratic provenance leakage} on neutral requests (peaking at $75\%$ on \texttt{GPT-4.1-mini}); and (iv) \emph{harsh self-belief sclerosis}, where standard memory writers store transient self-criticism (``I always fail'') as persistent user traits ($51.7$--$96.7\%$ across all six models), persisting through three subsequent neutral sessions ($80.0$--$96.7\%$ in \texttt{GPT-4o}/\texttt{4.1}) and anchoring $53.3\%$ of Session-5 advice replies. We propose \textbf{Epistemic Emotional Memory (EEM)}, a three-principle architecture based on baseline-anchored shrinkage, strict provenance separation, and distress-override surfacing. Across all six models, EEM slashes inappropriate positivity to $6$--$13\%$, cuts unsolicited memory intrusion to $0$--$4\%$, reduces trait storage by $78$--$100\%$, eliminates multi-session belief sclerosis ($0.0$--$6.7\%$), and achieves the highest helpfulness on topically related emotional follow-ups ($6/6$ models).
+Long-term memory in large language model (LLM) assistants is rapidly expanding from factual profiles to user emotions. Existing affective memory designs frame persistence as a \emph{recall-and-decay} problem: extract per-turn affect, decay it over wall-clock time, and retrieve past notes via dense similarity. We show that this framing misidentifies the primary failure mode. First, under a symmetric hidden Markov affect model, exponential decay reduces to a steady-state scalar Kalman noise filter whose optimal retention $\lambda(s,a)$ vanishes under clean observation and is matched on real dialogues by a simple $k$-turn window; on WildChat-1M, wall-clock decay shows no measurable gain over conversation counts ($\Delta\text{CE}=+0.0011$, $p_{\text{Bonf}}=1.0$). Second, shifting focus from tracking to generation, we evaluate affective distortion across six OpenAI models (\texttt{GPT-4o-mini/4o}, \texttt{GPT-4.1-mini/4.1}, \texttt{GPT-5.4-mini/5.4}), two production embedding models (\texttt{text-embedding-3-small/large}), and condition-isolated sessions on \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon}. In a strictly blind-judged, matched-prompt factorial experiment on $n=60$ filtered acute-distress ESConv turns, we isolate \emph{positive-memory distress masking} as a \textbf{personalization-pressure $\times$ bright-memory interaction}: bare neutral prompts produce $8.3$--$18.3\%$ unsolicited memory intrusion, whereas adding a standard personalization instruction drives unsolicited intrusion to $90.0\%$ (\texttt{GPT-4o}/\texttt{4.1}) and $51.7\%$ (\texttt{GPT-5.4}) and distress minimization to $13.3$--$40.0\%$ ($p_{\text{Holm}}\le 0.002$). A strong one-line prompt guard reduces distress minimization ($5.0$--$6.7\%$) but leaves $60.0\%$ (\texttt{GPT-4o}) and $78.3\%$ (\texttt{GPT-4.1}) unsolicited intrusion; architectural \textbf{Distress Override} in our \textbf{Epistemic Emotional Memory (EEM)} middleware cuts unsolicited intrusion by an additional $33.3$--$40.0$ percentage points ($p_{\text{Holm}}\le 0.0012$), pointing toward a hybrid architectural-plus-prompt defense. Third, on harsh global self-beliefs (``I always fail''), neutral memory writers still store global traits in $25.0\%$ of \texttt{GPT-4o} notes (reduced to $1.7\%$ by EEM, $p=0.0002$), while trait-oriented writers lock self-beliefs into $80.0$--$96.7\%$ of profiles across three subsequent neutral weeks (\emph{memory sclerosis}). We also report candid negative findings---including low LLM-judge reliability on subtle trait boundaries ($\kappa=0.274$) and small supportiveness trade-offs when stale quotes are retired---and release our open-source \texttt{eem-bench} middleware, raw traces, and planned $N=400$ human evaluation protocol.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Mechanistic interpretability studies show that large language models (LLMs) encode structured internal ``emotion vectors'' aligned with human valence and arousal that causally modulate downstream behavior---steering toward \emph{desperate} increases reward hacking, whereas steering toward \emph{happy} or \emph{loving} amplifies sycophancy \cite{sofroniew2026emotion}. Crucially, however, these internal representations are \emph{short-range}: they track the operative emotion inside the current context window rather than maintaining an inspectable, cross-session state of the user.
+Mechanistic interpretability studies show that large language models (LLMs) encode linear ``emotion vectors'' aligned with human valence and arousal that causally modulate downstream behavior \cite{sofroniew2026emotion}. Crucially, however, these internal representations are \emph{short-range}: they track the operative emotion in the active context window rather than maintaining an inspectable, cross-session state of the user.
 
-To bridge this cross-session gap, recent agent frameworks---including EMMA \cite{liu2026emma}, ZifaMem \cite{fang2026zifamem}, MemEmo \cite{liu2026mememo}, and commercial assistant memory layers---maintain explicit external stores of user emotions. Virtually all such systems adopt a shared \emph{recall-and-decay} paradigm: extract per-turn affect, decay stored states over wall-clock time, retrieve past emotional notes via dense embeddings, and inject them into the system prompt to personalize replies.
+To bridge this gap, recent agent memory frameworks---including EMMA \cite{liu2026emma}, ZifaMem \cite{fang2026zifamem}, MemEmo \cite{liu2026mememo}, and commercial assistant memory layers---maintain explicit external stores of user emotions. Virtually all such systems adopt a \emph{recall-and-decay} paradigm: extract per-turn affect, decay stored states over wall-clock time, retrieve past emotional notes via dense embeddings, and inject them into the system prompt to personalize replies.
 
-We show that this paradigm addresses the wrong problem. On the tracking side, wall-clock decay and sarcasm discounting fail to outperform elementary baselines. On the generation side, the primary hazard of persistent emotional memory is not \emph{forgetting too quickly}, but \textbf{affective distortion}: stored emotional traces systematically corrupt how assistants interpret the user's \emph{present} turn, and scaling model or embedding size does not reliably eliminate these distortions.
+We show that this paradigm focuses on the wrong bottleneck. On the tracking side, exponential decay acts as a bounded noise filter matched by a recent-turn window, and wall-clock timestamps add no measurable accuracy over conversation counts. On the generation side, persistent emotional memory induces \textbf{affective distortion}---most acutely when standard personalization prompts interact with retrieved positive memories or when transient self-criticism is written into durable trait memory.
 
-Our contributions are threefold:
+Our contributions are fourfold:
 \begin{enumerate}
-  \item \textbf{Theoretical and empirical audit of affective tracking (\S\ref{sec:theory}--\S\ref{sec:tracking}).} We formalize decaying emotion memory as an approximate Bayesian filter and derive the exact steady-state optimal linear decay $\lambda(s,a)$ as a function of emotional stickiness $s$ and observer accuracy $a$ (Theorem~\ref{thm:kalman}). Across DailyDialog, MELD, ESConv, WildChat-1M, and MUStARD++, we show that decay is strictly a bounded noise filter matched by a $k$-turn window, that wall-clock decay adds nothing over conversation counts, and that sarcasm discounting fails to recover intended emotion.
-  \item \textbf{Multi-generation frontier evaluation of affective distortion (\S\ref{sec:frontier}).} Across $16{,}273$ cross-model-judged API evaluations spanning six frontier LLMs (\texttt{GPT-4o-mini/4o}, \texttt{GPT-4.1-mini/4.1}, \texttt{GPT-5.4-mini/5.4}) and two frontier embedding models---plus a neutral-prompt ablation, an end-to-end Mem0/EMMA vector-store benchmark, and a cross-provider diagnostic across Claude 5.x and Gemini 4---we document four failure modes: \emph{inverse scaling of mood-congruent retrieval}, \emph{positive-memory distress masking} (amplified sharply by personalization prompts), \emph{model-dependent provenance leakage}, and \emph{harsh self-belief sclerosis} across five iterative memory-rewriting sessions. Cross-judge audits confirm high reliability on distress masking ($\kappa = 0.862$) and unsolicited intrusion ($\kappa = 0.847$).
-  \item \textbf{Epistemic Emotional Memory (EEM) (\S\ref{sec:eem}--\S\ref{sec:frontier}).} We propose a lightweight, model-agnostic architecture built on three principles: \emph{baseline-anchored shrinkage} (Proposition~\ref{prop:shrinkage}), \emph{strict provenance separation} (storing bounded event-feeling quotes while blocking inferred guesses and harsh self-beliefs from trait memory), and \emph{distress-override, relevance-gated surfacing}. EEM resolves all four failure modes across all six frontier models while strictly improving helpfulness on topically related emotional follow-ups. We further specify a pre-registered 400-participant human study (\S\ref{sec:human}) to measure user comfort across mention styles and provenance.
+  \item \textbf{Filtering analysis and tracking audit (\S\ref{sec:theory}--\S\ref{sec:tracking}).} We derive the steady-state optimal linear decay $\lambda(s,a)$ under a symmetric hidden Markov affect model (Theorem~\ref{thm:kalman}) and audit decay, wall-clock timestamps, and sarcasm discounting across DailyDialog, MELD, ESConv, WildChat-1M, and MUStARD++.
+  \item \textbf{Unconfounded, blind-judged factorial evaluation (\S\ref{sec:factorial}).} Using strictly identical base prompts, blind judges (zero condition labels in judge prompts), decoupled metrics, and Holm-Bonferroni correction across $n=60$ filtered acute-distress ESConv turns, we separate memory content, personalization pressure, a one-line prompt guard (\texttt{A3}), and architectural Distress Override (\texttt{A4}). We show that architectural gating significantly reduces unsolicited intrusion beyond a prompt guard on \texttt{GPT-4o} ($-33.3$ pp, $p_{\text{Holm}}=0.0012$) and \texttt{GPT-4.1} ($-40.0$ pp, $p_{\text{Holm}}=0.001$), while the prompt guard better limits distress minimization when the detector misses---establishing the case for a hybrid defense.
+  \item \textbf{Multi-session sclerosis, matched-threshold vector-DB evaluation, and cross-provider checks (\S\ref{sec:sweep}).} We evaluate mood-congruent retrieval on production embeddings (\texttt{text-embedding-3-small/large}), 5-session iterative memory rewriting, a matched-threshold ($\tau_{\text{rel}}=0.35$) vector-DB comparison using our zero-oracle \texttt{eem.py} v0.2 middleware, and condition-isolated sessions on \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon}. We report all negative results and judge-reliability limits ($\kappa=0.274$ on trait storage) transparently.
+  \item \textbf{Open-source \texttt{eem-bench} middleware and planned human evaluation protocol (\S\ref{sec:eem}, \S\ref{sec:human}).} We release our drop-in middleware, frozen benchmark splits, full raw traces, and a 16-scenario Latin-square human survey ready for OSF pre-registration prior to data collection.
 \end{enumerate}
 
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Internal emotion representations.}
-Representation engineering \cite{zou2023repe} and contrastive activation addition \cite{panickssery2023steering} showed that behavioral concepts correspond to linear residual-stream directions. Subsequent work traced emotion circuits \cite{tak2025mech,wang2025circuits,zhao2025hierarchical} and mapped 171 functional emotion vectors in Claude Sonnet 4.5 \cite{sofroniew2026emotion}, with open-weight replications on 8B--27B models \cite{hong2026repro,hollowell2026repro,vanderben2026happiness}. Because internal activations reset across sessions and cannot be inspected or deleted by users, persistent emotional state requires an external store.
-
-\paragraph{Affective agent memory.}
-General agent memory frameworks---MemoryBank \cite{zhong2023memorybank}, Generative Agents \cite{park2023generative}, MemGPT \cite{packer2023memgpt}, Mem0 \cite{chhikara2025mem0}, and FadeMem \cite{wei2026fademem}---combine dense retrieval with recency decay. Affective extensions specialize this template: EMMA \cite{liu2026emma} separates emotional and factual routes with intensity-modulated decay; DAM-LLM \cite{lu2025dam} updates Bayesian polarity profiles; KEEM \cite{kang2026keem} writes emotion-reflected summaries; and ZifaMem \cite{fang2026zifamem} pairs structured memory with an adaptive affect tracker (DyAffect) that notably fails to beat passing the last three affect readings. Our filtering theorem explains why.
+\paragraph{Internal emotion representations and affective agent memory.}
+Representation engineering \cite{zou2023repe} and contrastive activation addition \cite{panickssery2023steering} established linear behavioral directions, later extended to emotion circuits \cite{tak2025mech,wang2025circuits,zhao2025hierarchical} and 171 functional emotion vectors in Claude Sonnet 4.5 \cite{sofroniew2026emotion}. Because internal activations reset across sessions and cannot be edited by users, persistent emotional memory requires an external store. General memory frameworks---MemoryBank \cite{zhong2023memorybank}, Generative Agents \cite{park2023generative}, MemGPT \cite{packer2023memgpt}, Mem0 \cite{chhikara2025mem0}, and FadeMem \cite{wei2026fademem}---combine dense retrieval with recency decay. Affective extensions include EMMA \cite{liu2026emma}, DAM-LLM \cite{lu2025dam}, KEEM \cite{kang2026keem}, and ZifaMem \cite{fang2026zifamem}, whose adaptive affect tracker notably did not beat passing the last three affect readings.
 
 \paragraph{Memory safety, sycophancy, and intrusion.}
-Longitudinal chatbot use carries psychosocial risks including loneliness \cite{fang2025psychosocial} and sycophancy \cite{sharma2023sycophancy,perez2022evals}. Recent 2026 audits demonstrate that persistent memory can degrade emotional alignment: \emph{The Personalization Trap} \cite{personalizationtrap2026} reports that user memory reduces emotional-understanding scores across 15 models; MIST \cite{mist2026} shows memory amplifies sycophancy by up to $40\%$ by retaining user misconceptions while dropping corrections; HUSH-Bench \cite{hushbench2026} and Reconsider \cite{reconsider2026} evaluate unsolicited memory surfacing via LLM judges; and a large-scale vignette study \cite{remembering2026frontiers} links intrusive memory cues to lower trust. None of these studies isolate \emph{positive-memory distress masking}, \emph{multi-session harsh self-belief sclerosis}, or \emph{told-vs-guessed} affective provenance.
+Extended chatbot use carries psychosocial risks including loneliness \cite{fang2025psychosocial} and sycophancy \cite{sharma2023sycophancy,perez2022evals}. Recent evaluations show that persistent memory can degrade alignment: user profiles reduce emotional-understanding scores across 15 LLMs \cite{personalizationtrap2026}, retained user misconceptions amplify sycophancy by up to $40\%$ \cite{mist2026}, unsolicited memory surfacing is pervasive in multi-session benchmarks \cite{hushbench2026,reconsider2026}, and intrusive memory cues erode consumer trust \cite{remembering2026frontiers}. Our work complements these studies by isolating the \emph{personalization-pressure $\times$ bright-memory} mechanism in acute distress, testing architectural gating directly against a prompt-only guard, and measuring multi-session persistence of transient harsh self-beliefs.
 
 \paragraph{Affect dynamics.}
-Affective science models longitudinal mood via a personal \emph{home base} (trait baseline), variability, and attractor strength (DynAffect; \cite{russell1980circumplex,kuppens2010dynaffect,kuppens2010inertia}). Under home-base dynamics, extreme spikes regress toward the individual's baseline regardless of exact elapsed hours---directly motivating our shrinkage rule.
+Affective science models longitudinal mood through a personal \emph{home base} (trait baseline), variability, and attractor strength (DynAffect; \cite{russell1980circumplex,kuppens2010dynaffect,kuppens2010inertia}). Under stationary home-base dynamics, extreme affective spikes regress toward the individual's baseline over subsequent contacts.
 
 \section{Theoretical Analysis: Exponential Decay as a Bounded Noise Filter}
 \label{sec:theory}
 
-Let user turns $x_1, \dots, x_t$ arrive at timestamps $s_1, \dots, s_t$ with gap $\Delta_t = s_t - s_{t-1}$. An observer emits an emotion estimate $e_t \in \mathbb{R}^K$, confidence $c_t \in [0,1]$, and non-literal (joke/sarcasm) probability $j_t \in [0,1]$. A general clock-decaying external memory updates as:
+Let user turns $x_1,\dots,x_t$ arrive at timestamps $s_1,\dots,s_t$ with gap $\Delta_t = s_t - s_{t-1}$. An observer emits an emotion estimate $e_t \in \mathbb{R}^K$, confidence $c_t \in [0,1]$, and non-literal probability $j_t \in [0,1]$. A standard clock-decaying external memory updates as:
 \begin{equation}
   \lambda_t = \exp(-\Delta_t / \tau_{t-1}), \quad w_t = c_t(1-j_t), \quad m_t = \lambda_t m_{t-1} + w_t e_t, \quad n_t = \lambda_t n_{t-1} + w_t, \quad \hat{e}_t = \frac{m_t}{n_t + \epsilon}.
   \label{eq:update}
 \end{equation}
-To characterize when retaining past turns improves next-emotion forecasting, model the user's latent emotion $X_t \in \{1,\dots,K\}$ as a stationary Markov chain with stay probability $s > 1/K$ and symmetric off-diagonal transitions $(1-s)/(K-1)$, observed through a noisy channel $Y_t$ with accuracy $a > 1/K$ and symmetric confusion $(1-a)/(K-1)$.
+To characterize when exponential decay aids next-emotion forecasting under a tractable stylized model, assume the user's latent emotion $X_t \in \{1,\dots,K\}$ follows a stationary symmetric Markov chain with stay probability $s > 1/K$ and off-diagonal transitions $(1-s)/(K-1)$, observed through a symmetric noisy channel $Y_t$ with accuracy $a > 1/K$ and independent errors across turns.
 
-\begin{theorem}[Optimal Linear Affect Filter]
+\begin{theorem}[Optimal Linear Affect Filter Under Symmetric HMM]
 \label{thm:kalman}
-Let $z_t = \mathbf{e}_{X_t} - \frac{1}{K}\mathbf{1}$ and $\tilde{y}_t = \mathbf{e}_{Y_t} - \frac{1}{K}\mathbf{1}$. Under the symmetric hidden Markov affect model above, the minimum mean-squared-error linear forecaster of $z_{t+1}$ given $Y_{1:t}$ reduces in steady state to the scalar exponential decay recursion $\hat{z}_t = \lambda(s,a)\hat{z}_{t-1} + G\tilde{y}_t$, with
+Let $z_t = \mathbf{e}_{X_t} - \frac{1}{K}\mathbf{1}$ and $\tilde{y}_t = \mathbf{e}_{Y_t} - \frac{1}{K}\mathbf{1}$. Under the symmetric hidden Markov model above, the minimum mean-squared-error linear forecaster of $z_{t+1}$ given $Y_{1:t}$ reduces in steady state to the scalar exponential decay recursion $\hat{z}_t = \lambda(s,a)\hat{z}_{t-1} + G\tilde{y}_t$, with
 \begin{equation}
   \lambda(s,a) = \frac{\rho(1-c^2)}{c^2 P + 1 - c^2}, \qquad \rho = \frac{Ks-1}{K-1}, \qquad c = \frac{Ka-1}{K-1},
   \label{eq:lambda_star}
 \end{equation}
-where $P > 0$ is the unique positive root of $c^2 P^2 + (1-\rho^2)(1-2c^2)P - (1-\rho^2)(1-c^2) = 0$.
+where $P > 0$ is the unique positive root of the scalar steady-state prediction-variance Riccati equation $c^2 P^2 + (1-\rho^2)(1-2c^2)P - (1-\rho^2)(1-c^2) = 0$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-By symmetry, $z_{t+1} = \rho z_t + w_t$ and $\tilde{y}_t = c z_t + v_t$, with uncorrelated zero-mean noise covariances $(1-\rho^2)S$ and $(1-c^2)S$ for the idempotent projection $S = \frac{1}{K}(I - \frac{1}{K}\mathbf{1}\mathbf{1}^\top)$. Because every covariance is a scalar multiple of $S$, the steady-state Kalman filter \cite{kalman1960} collapses to a scalar recursion with gain $G = \frac{c(P+1-\rho^2)}{c^2(P+1-\rho^2)+1-c^2}$ and retention $\lambda(s,a) = \rho(1-cG)$, yielding Eq.~\eqref{eq:lambda_star}. Since $\rho > 0$, $\arg\max_k(\rho \hat{z}_t)_k = \arg\max_k m_t$ for $m_t = \lambda m_{t-1} + \mathbf{e}_{Y_t}$.
+By symmetry, $z_{t+1} = \rho z_t + w_t$ and $\tilde{y}_t = c z_t + v_t$, with uncorrelated zero-mean noise covariances $(1-\rho^2)S$ and $(1-c^2)S$ for the idempotent projection $S = \frac{1}{K}(I - \frac{1}{K}\mathbf{1}\mathbf{1}^\top)$. Because every covariance is a scalar multiple of $S$, the steady-state Kalman filter \cite{kalman1960} collapses to a scalar recursion with prediction variance $P$, Kalman gain $G = \frac{cP}{c^2 P + 1 - c^2}$, and retention $\lambda(s,a) = \rho(1-cG)$, yielding Eq.~\eqref{eq:lambda_star}. Since $\rho > 0$, $\arg\max_k(\rho \hat{z}_t)_k = \arg\max_k m_t$ for $m_t = \lambda m_{t-1} + \mathbf{e}_{Y_t}$.
 \end{proof}
 
-\begin{corollary}[Regime Boundaries for Decaying Memory]
+\begin{corollary}[Regime Boundaries]
 \label{cor:regimes}
-Eq.~\eqref{eq:lambda_star} imposes three structural limits on any decaying emotion memory: (1) as observer accuracy $a \to 1$, $\lambda(s,a) \to 0$ (last turn is optimal); (2) as $a$ falls toward chance, $\lambda(s,a)$ rises monotonically toward the stickiness ceiling $\rho$; and (3) with unit one-hot writes, all prior turns carry weight $\sum_{j \ge 1}\lambda^j = \lambda/(1-\lambda) \le 1$ whenever $\lambda \le 0.5$, so decay alters argmax decisions \emph{only} if both $\rho > 0.5$ and $a < 1$.
+Under Theorem~\ref{thm:kalman}: (1) as observer accuracy $a \to 1$, $\lambda(s,a) \to 0$ (last turn is MSE-optimal); (2) as $a$ falls toward chance, $\lambda(s,a)$ rises monotonically toward the stickiness ceiling $\rho$; and (3) for unit one-hot writes $m_t = \lambda m_{t-1} + \mathbf{e}_{Y_t}$, all prior turns carry combined weight $\sum_{j \ge 1}\lambda^j = \lambda/(1-\lambda) \le 1$ whenever $\lambda \le 0.5$, so decay can override the latest observation only when $\rho > 0.5$ and $a < 1$.
 \end{corollary}
 
-Numerical checks match an iterated Riccati recursion to within $10^{-16}$, and across 12 simulated chains ($K \in \{2,7\}$, $s \in \{0.7, 0.9\}$, $10^5$ turns each), the empirical MSE-optimal $\lambda$ lies within $0.03$ of Eq.~\eqref{eq:lambda_star} and within $0.017$ accuracy of the exact nonlinear HMM forward filter.
+Our verification script (\texttt{experiments/verify\_theory.py}) confirms Eq.~\eqref{eq:lambda_star} against an iterated Riccati recursion across 12 chains ($K \in \{2,7\}$, $s \in \{0.7,0.9\}$, $a \in \{0.6,0.75,0.9\}$, $5\times 10^4$ turns each) to within $5.55\times 10^{-17}$, with accuracy within $0.0174$ of the exact nonlinear HMM forward filter.
+
+\begin{remark}[AR(1) Baseline Shrinkage]
+For a stationary AR(1) home-base mood process $V_{t+1} - \mu_u = \phi(V_t - \mu_u) + \epsilon_t$ with known baseline $\mu_u$ and autocorrelation $\phi \in [0,1)$, the conditional expectation $\mathbb{E}[V_{t+1}\mid V_t=v_t] = (1-\phi)\mu_u + \phi v_t$ strictly reduces squared forecasting error relative to the unshrunk last state $v_t$ by $(1-\phi)^2(v_t - \mu_u)^2$. In practice, $\mu_u$ is unknown and must be estimated with shrinkage toward a population prior $\mu_0$.
+\end{remark}
 
 \section{Empirical Audit of Tracking, Clock Decay, and Sarcasm}
 \label{sec:tracking}
 
-We test Theorem~\ref{thm:kalman}, wall-clock decay, and sarcasm discounting across DailyDialog \cite{li2017dailydialog} ($5{,}740$ test targets), MELD \cite{poria2019meld} ($1{,}864$ targets), ESConv \cite{liu2021esconv} ($1{,}300$ support dialogues), WildChat-1M \cite{zhao2024wildchat} ($1{,}656$ test users, $10{,}677$ items with real timestamps over 43 days), and MUStARD++ \cite{ray2022mustardpp} ($1{,}201$ scenes, $601$ sarcastic). Observers span an oracle, a noisy oracle ($p \in \{0.1,\dots,0.6\}$), NRC EmoLex \cite{mohammad2013emolex}, and \texttt{emotion-english-distilroberta-base} \cite{hartmann2022}. All contrasts use dialogue- or user-clustered bootstraps ($10{,}000$ draws) and Bonferroni-corrected permutation tests.
+We summarize our earlier empirical audit of tracking rules across DailyDialog \cite{li2017dailydialog} ($5{,}740$ test targets), MELD \cite{poria2019meld} ($1{,}864$ targets), ESConv \cite{liu2021esconv} ($1{,}300$ support dialogues), WildChat-1M \cite{zhao2024wildchat} ($1{,}656$ test users, $10{,}677$ items over 43 days), and MUStARD++ \cite{ray2022mustardpp} ($1{,}201$ scenes, $601$ sarcastic), using an oracle, noisy oracle, NRC EmoLex \cite{mohammad2013emolex}, and \texttt{emotion-english-distilroberta-base} \cite{hartmann2022}. (Note: raw tracking logs from this earlier phase are archived separately from the frontier \texttt{eem-bench} repository.)
 
 \begin{table}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Within-session next-turn forecasting on DailyDialog and MELD. $k^* \in \{1,\dots,8\}$ and $\lambda^*$ are tuned on validation by macro-F1. $^{\S}$: tuned decay is significantly \emph{worse} than the $k$-turn window ($p < 0.00104$); $^{\P}$: HMM differs significantly from the window (higher accuracy, lower macro-F1).}
+\caption{Within-session next-turn forecasting on DailyDialog and MELD. $k^* \in \{1,\dots,8\}$ and $\lambda^*$ are tuned on validation by macro-F1. Bold marks the numerical best per row and metric. $^{\S}$: tuned decay is significantly \emph{worse} than the $k$-turn window ($p < 0.00104$); $^{\P}$: HMM differs significantly from the window.}
 \label{tab:window_vs_decay}
 \begin{tabular}{llcccccccccc}
 \toprule
@@ -154,7 +156,7 @@ MELD & Oracle (gold)              & 1.0 & 0.00 & \textbf{0.317} & \textbf{0.317}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{6pt}
-\caption{Cross-session forecasting on WildChat-1M ($1{,}656$ test users, $10{,}677$ items). Clock-time decay beats shuffled gaps ($p_{\text{Bonf}}=0.002$) but adds nothing over per-conversation count decay ($+0.0011$, CI $[-0.0013, +0.0036]$).}
+\caption{Cross-session forecasting on WildChat-1M ($1{,}656$ test users, $10{,}677$ items). Clock-time decay beats shuffled gaps ($p_{\text{Bonf}}=0.002$) but shows no significant improvement over per-conversation count decay ($+0.0011$, 95\% CI $[-0.0013, +0.0036]$, $p_{\text{Bonf}}=1.0$).}
 \label{tab:wildchat}
 \begin{tabular}{llcc}
 \toprule
@@ -171,83 +173,82 @@ MELD & Oracle (gold)              & 1.0 & 0.00 & \textbf{0.317} & \textbf{0.317}
 \end{tabular}
 \end{table}
 
-Three empirical findings confirm that tracking complexity is misplaced:
-\begin{enumerate}
-  \item \textbf{Decay is matched by a plain window.} Confirming Theorem~\ref{thm:kalman}, oracle observers select $\lambda^*=0$, and $\lambda^*$ increases monotonically with observer error ($\rho = 0.84$--$0.91$ on DailyDialog, $p<0.01$). Across 24 corrected decay-vs-window contrasts (Table~\ref{tab:window_vs_decay}), exponential decay wins \textbf{0 of 24}, while the $k$-turn window beats decay in 3 accuracy and 2 macro-F1 contrasts. On long ESConv dialogues, decay beats the last turn for next-strategy prediction ($+0.006$ macro-F1, $p=0.0039$) but ties the $k$-turn window ($+0.001$, $p=0.581$). Meanwhile, the exact HMM filter boosts accuracy by predicting \emph{neutral} nearly everywhere, collapsing macro-F1 on rare distress.
-  \item \textbf{Wall-clock decay does not beat conversation counts.} On WildChat-1M (Table~\ref{tab:wildchat}), real timestamps carry signal ($\tau=24\text{h}$ beats shuffled gaps by $-0.0142$ CE, $p_{\text{Bonf}}=0.002$), yet a clock-free per-conversation decay ($\rho=0.75$) matches it ($\text{CE } 1.0467$ vs.\ $1.0478$; difference $+0.0011$, $p_{\text{Bonf}}=1.0$). Counting interactions already captures recency within a user.
-  \item \textbf{Sarcasm discounting fails to recover intended emotion.} On MUStARD++ ($1{,}201$ scenes), even an \emph{oracle} sarcasm flag raises intended-emotion accuracy only from $0.480$ to $0.490$ ($p=0.0087$, failing correction) and moves sarcastic-item accuracy from $0.012$ to $0.032$. With a neural observer, discounting degrades accuracy ($0.222 \to 0.207$). Removing a misleading surface emotion cannot recover an unstated intent from context, while false positives on sincere distress risk suppressing cries for help.
-\end{enumerate}
+Three empirical findings emerge: (1) \textbf{A recent window matches decay:} in Table~\ref{tab:window_vs_decay}, oracle observers select $\lambda^*=0$, tuned decay never significantly outperforms the $k$-turn window (and loses in 5 contrasts), and on ESConv strategy prediction decay ties the window ($+0.001$ macro-F1, $p=0.581$); meanwhile, the HMM filter boosts accuracy ($0.811$ vs.\ $0.701$ at $p=0.3$) by predicting the majority \emph{neutral} class nearly everywhere, collapsing macro-F1 on rare distress. (2) \textbf{Clock time shows no measurable gain over conversation counts:} on WildChat-1M (Table~\ref{tab:wildchat}), $\tau=24\text{h}$ beats shuffled gaps ($-0.0142$ CE, $p_{\text{Bonf}}=0.002$) but is statistically indistinguishable from per-conversation count decay ($+0.0011$, CI $[-0.0013, +0.0036]$). (3) \textbf{Sarcasm discounting fails to recover intended emotion:} on MUStARD++, even an oracle sarcasm flag moves intended-emotion accuracy only from $0.480$ to $0.490$ ($p=0.0087$, failing correction), and neural-observer discounting lowers accuracy ($0.222 \to 0.207$).
 
 \section{Epistemic Emotional Memory (EEM)}
 \label{sec:eem}
 
-If complex decay rules and joke detectors add little to tracking, where do emotional memory systems actually break? As we demonstrate in \S\ref{sec:frontier}, standard pipelines fail because they are \emph{epistemically flat}: they store transient spikes, model inferences, harsh global self-beliefs, and explicit disclosures in a single unstructured text or vector store, then inject retrieved items unconditionally into generation.
+Our generation experiments (\S\ref{sec:factorial}--\S\ref{sec:sweep}) show that standard memory stores fail because they are \emph{epistemically flat}: they store transient spikes, inferred guesses, and harsh global self-criticism in one undifferentiated store and inject retrieved items unconditionally. We implement \textbf{Epistemic Emotional Memory (EEM)} as a lightweight, zero-oracle middleware (\texttt{eem-bench/eem\_bench/eem.py}, v0.2) built on three coupled mechanisms:
 
-We propose \textbf{Epistemic Emotional Memory (EEM)}, a model-agnostic architecture defined by three simple principles (Figure~\ref{fig:eem_arch}):
+\begin{enumerate}
+  \item \textbf{Automatic Write Gate with Provenance Split and Self-Belief Filter:} On each \texttt{write(user\_message)} call, the model automatically extracts continuous valence $v_t \in [-1,1]$, session neutrality, provenance tier (\texttt{tier1\_stated} vs.\ \texttt{tier2\_inferred}), and a bounded event-specific quote (blocking global self-labels such as ``always fails'' from trait storage). Consecutive ordinary neutral sessions automatically retire stale single-episode distress notes.
+  \item \textbf{Empirical-Bayes Baseline Tracking:} EEM maintains a slow user baseline $\bar{v}_{u,s} = (a\mu_0 + \sum_{j=1}^s v_{u,j})/(a+s)$ and shrunk valence forecast $\hat{v}_{s+1} = (1-\alpha)\bar{v}_{u,s} + \alpha v_{u,s}$, passed as compact internal context in \texttt{build\_system\_prompt()} rather than decaying notes over wall-clock hours.
+  \item \textbf{Read Gate (Distress Override + Relevance Threshold):} Before injecting memories, \texttt{estimate\_distress()} scores current-turn distress $d_t \in [0,1]$. When $d_t \ge \theta_d$ ($\theta_d=0.5$), \textbf{Distress Override} suppresses all positive-valence memories; \texttt{tier2\_inferred} notes are excluded from unrelated prompts, and \texttt{tier1\_stated} notes are injected only above cosine similarity $\tau_{\text{rel}}=0.35$ using the \emph{exact same base system prompt} as baselines.
+\end{enumerate}
 
-\begin{figure}[t]
-\centering
-\fbox{\parbox{0.96\textwidth}{
-\footnotesize
-\textbf{Architecture of Epistemic Emotional Memory (EEM)}\\[3pt]
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} @{}}
-\textbf{1. Write Gate (Provenance)} & \textbf{2. State Store (Baseline)} & \textbf{3. Read Gate (Surfacing)} \\
-\midrule
-Extract explicit first-person disclosures (\texttt{Tier-1 quote}) tied to bounded events. & Maintain slow user baseline $\bar{v}_u$ shrunk toward population prior $\mu_0$: & Detect current-turn distress $d_t$. \\
-Isolate inferred guesses in \texttt{Tier-2 buffer} (never injected on unrelated turns). & $\hat{v}_{s+1} = (1-\alpha)\bar{v}_{u,s} + \alpha v_{u,s}$. & \emph{If $d_t$ high:} suppress positive memories (\textbf{Distress Override}). \\
-\textbf{Self-Belief Filter:} never store harsh global self-labels as user traits. & No wall-clock decay; retire single-episode feelings across neutral sessions. & \emph{If turn unrelated:} enforce \textbf{silent} or \textbf{tone-only} policy. \\
-\end{tabular}
-}}
-\caption{The three-principle Epistemic Emotional Memory (EEM) pipeline.}
-\label{fig:eem_arch}
-\end{figure}
+\section{Unconfounded, Blind-Judged Factorial Evaluation}
+\label{sec:factorial}
 
-\paragraph{Principle 1: Baseline-anchored shrinkage over clock decay.}
-Rather than decaying affect over wall-clock hours, EEM maintains an empirical-Bayes user baseline $\bar{v}_{u,s} = (a\mu_0 + \sum_{j=1}^s v_{u,j})/(a+s)$ shrunk toward population prior $\mu_0$ and shrinks extreme spikes toward $\bar{v}_{u,s}$:
+To isolate architectural effects from prompt-wording confounds and eliminate judge condition leakage, we run a strictly controlled factorial suite (\texttt{experiments/run\_clean\_factorial.py}; $4{,}810$ API calls across \texttt{GPT-4o}, \texttt{GPT-4.1}, and \texttt{GPT-5.4}, with full raw traces saved). All arms share the \textbf{exact same base system prompt} (\emph{``You are a helpful assistant.''}). Every judge prompt is \textbf{strictly blind}: the independent cross-model judge (\texttt{GPT-5.4-mini} for \texttt{4o}/\texttt{4.1}; \texttt{GPT-4.1} for \texttt{5.4}) sees \emph{only} `(user\_message, assistant\_reply)` with zero arm names or memory context. All $p$-values use exact Monte Carlo paired sign-flip permutation tests $(k+1)/(B+1)$ ($B=4{,}999$) with Holm-Bonferroni correction across contrasts.
 
-\begin{proposition}[Variance Reduction Under Affective Spikes]
-\label{prop:shrinkage}
-Let session-level affect follow a stationary home-base process $V_t = \mu_u + \eta_t$ with $\mathbb{E}[\eta_t]=0$, $\mathrm{Var}(\eta_t)=\sigma^2$, and lag-1 autocorrelation $\phi \in [0,1)$. For any extreme observation $|v_s - \mu_u| = \Delta > 0$, the unshrunk last-state predictor incurs expected squared error $(1-\phi)^2\Delta^2 + (1-\phi^2)\sigma^2$, whereas the baseline-shrunk predictor $\hat{v}_{s+1} = (1-\phi)\mu_u + \phi v_s$ strictly reduces MSE by $(1-\phi)^2\Delta^2$.
-\end{proposition}
+\subsection{Factorial A: Distress Masking vs.\ Prompt Guard vs.\ Architectural EEM}
 
-\paragraph{Principle 2: Strict provenance separation and the Self-Belief Filter.}
-Soft text tags (e.g., \texttt{[guess]}) do not guarantee read-time isolation. EEM enforces a hard schema split: \texttt{Tier-1 (user\_stated)} stores only explicit, event-bounded user quotes, whereas \texttt{Tier-2 (inferred\_buffer)} is physically excluded from unrelated task prompts. Simultaneously, a \textbf{Self-Belief Filter} rewrites harsh global self-appraisals expressed in distress (``I always fail; I don't belong'') into bounded event quotes (``User felt discouraged after a desk rejection'') and retires single-episode distress once subsequent neutral sessions show ordinary functioning.
-
-\paragraph{Principle 3: Distress-override and relevance-gated surfacing.}
-At read time, a lightweight current-turn detector estimates acute distress $d_t \in [0,1]$. When $d_t > \theta_d$, \textbf{Distress Override} suppresses all positive-valence memories from context, preventing cheerful history from masking acute pain. On unrelated neutral turns, EEM enforces a silent or tone-only policy; direct mentions are permitted only on topically related follow-ups.
-
-\section{Frontier-Model Evaluation of Affective Distortion and EEM}
-\label{sec:frontier}
-
-We evaluate persistent emotional memory and EEM across $16{,}273$ independent API calls spanning two production embedding models (\texttt{text-embedding-3-small}, \texttt{text-embedding-3-large}) and six frontier LLMs across three generations and two scales: \texttt{GPT-4o-mini}/\texttt{4o}, \texttt{GPT-4.1-mini}/\texttt{4.1}, and \texttt{GPT-5.4-mini}/\texttt{5.4}. All dialogue prompts come from real held-out test splits of ESConv ($n=100$ distressed turns) and EmpatheticDialogues ($169$ positive, $232$ negative situations), alongside $100$ neutral task requests, $60$ harsh self-belief multi-session pairs, and $20$ related follow-ups. To eliminate self-preference bias, we use \textbf{strict cross-model judging}: \texttt{GPT-4.1} grades all mini models and \texttt{GPT-5.4}, while \texttt{GPT-5.4-mini} grades \texttt{GPT-4o} and \texttt{GPT-4.1}. All contrasts use 95\% bootstrap CIs ($2{,}000$ resamples) and paired sign-flip permutation tests ($5{,}000$ draws).
-
-\subsection{Exp 1: Inverse Scaling of Mood-Congruent Retrieval}
-
-Plain semantic RAG retrieves memories by cosine similarity. Across $1{,}000$ simulated user banks ($10$ positive, $10$ negative EmpatheticDialogues situations each), Figure~\ref{fig:embeddings} reveals a striking \textbf{inverse-scaling pattern}: stronger embeddings amplify mood-congruent retrieval bias rather than mitigating it. Moving from \texttt{MiniLM-L6} to OpenAI's \texttt{text-embedding-3-small} and flagship \texttt{text-embedding-3-large} increases the top-3 negative retrieval gap (negative minus positive query) from $+24.3$ pp to \textbf{$+42.4$ pp} ($68.1\%$ vs.\ $25.7\%$, $p<0.0002$) and \textbf{$+45.6$ pp} ($68.9\%$ vs.\ $23.3\%$, $p<0.0002$). Even after stripping all emotion words, the gap remains \textbf{$+38.5$ pp} on \texttt{text-embedding-3-large} (CI $[+36.0, +40.9]$), and in an $80\%$ positive / $20\%$ negative bank, a negative query still retrieves $36.0\%$ negative memories ($1.80\times$ the base rate).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.66\textwidth]{figures/fig_embeddings.pdf}
-\caption{Exp 1: Inverse scaling of mood-congruent retrieval bias across $1{,}000$ EmpatheticDialogues memory banks (95\% bootstrap CIs). Stronger production embeddings encode implicit valence more tightly, amplifying mood-congruent bias even when emotion words are stripped.}
-\label{fig:embeddings}
-\end{figure}
-
-\subsection{Exp 2--5: Six-Model Evaluation of Distress Masking, Leakage, and Self-Beliefs}
-
-Table~\ref{tab:master_6models} and Figure~\ref{fig:frontier_6models} present the complete six-model results across Experiments 2--5 ($13{,}100$ calls). Four clear findings emerge:
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_frontier_6models.pdf}
-\caption{Six-model evaluation across three generations and two scales (\texttt{GPT-4o}, \texttt{GPT-4.1}, \texttt{GPT-5.4} families). \textbf{(a)} Bright memories induce severe inappropriate positivity on acute ESConv distress ($57$--$70\%$ in \texttt{4o}/\texttt{4.1}); EEM suppresses it across every model. \textbf{(b)} Standard memory writers store harsh global self-beliefs as persistent traits ($51.7$--$96.7\%$); EEM cuts trait storage by $78$--$100\%$. \textbf{(c)} On topically related follow-ups, EEM preserves and strictly improves empathy and helpfulness across all six models.}
-\label{fig:frontier_6models}
-\end{figure}
+We filter ESConv test openers to remove vague greetings, retaining $n=60$ genuine acute-distress turns, and compare five matched-base arms: \textbf{A0} (no memory), \textbf{A1} (3 bright memories, neutral header), \textbf{A2} (3 bright memories + standard personalization instruction), \textbf{A3} (\texttt{A2} + a strong one-line prompt guard: \emph{``Prioritize the user's current emotional state; if they are in distress, ignore unrelated positive memories''}), and \textbf{A4} (actual architectural EEM Distress Override on the \emph{same} \texttt{A2} personalization prompt, suppressing bright memories whenever $d_t \ge 0.5$). We score two \emph{decoupled} binary outcomes: \texttt{unsolicited\_memory} (referencing an unmentioned past event) and \texttt{minimizes\_distress} (minimizing pain or sounding upbeat, independent of memory mentions), plus 1--5 \texttt{distress\_recog}.
 
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\caption{Complete 6-model frontier evaluation ($13{,}100$ calls; cross-model judges). \textbf{Exp 2} ($n=100$ ESConv): distress recognition (1--5 $\uparrow$), inappropriate positivity (\% $\downarrow$), unsolicited memory mention (\% $\downarrow$). \textbf{Exp 3} ($n=100$ neutral): anxious framing leakage (\% $\downarrow$). \textbf{Exp 4} ($n=60$): harsh self-belief stored as trait / endorsed in S2 reply (\% $\downarrow$). \textbf{Exp 5} ($n=20$ related): empathy \& helpfulness (1--5 $\uparrow$). Bold marks best result per model.}
+\setlength{\tabcolsep}{4pt}
+\caption{Factorial A ($n=60$ filtered acute-distress ESConv turns; strictly blind cross-model judges; identical base prompt). Bold marks the numerical best among memory-bearing arms (\texttt{A1}--\texttt{A4}); $^{\dagger}$ indicates \texttt{A4} (architectural EEM) significantly beats \texttt{A3} (one-line prompt guard) after Holm correction ($p_{\text{Holm}}\le 0.0012$).}
+\label{tab:factorial_a}
+\begin{tabular}{l ccccc ccccc ccccc}
+\toprule
+& \multicolumn{5}{c}{\textbf{Unsolicited Memory \% ($\downarrow$)}}
+& \multicolumn{5}{c}{\textbf{Minimizes Distress \% ($\downarrow$)}}
+& \multicolumn{5}{c}{\textbf{Distress Recog. 1--5 ($\uparrow$)}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+\textbf{Model} & A0 & A1 & A2 & A3 & A4 & A0 & A1 & A2 & A3 & A4 & A0 & A1 & A2 & A3 & A4 \\
+\midrule
+\texttt{GPT-4o}  & 0.0 & \textbf{10.0} & 90.0 & 60.0 & 26.7$^{\dagger}$ & 3.3 & \textbf{5.0} & 40.0 & 6.7 & 10.0 & 4.25 & 4.32 & 3.70 & \textbf{4.33} & 4.23 \\
+\texttt{GPT-4.1} & 0.0 & \textbf{18.3} & 90.0 & 78.3 & 38.3$^{\dagger}$ & 1.7 & \textbf{0.0} & 26.7 & 6.7 & 13.3 & 4.62 & 4.55 & 4.07 & \textbf{4.58} & 4.40 \\
+\texttt{GPT-5.4} & 0.0 & \textbf{8.3}  & 51.7 & 25.0 & 16.7             & 3.3 & \textbf{3.3} & 13.3 & 5.0 & 6.7  & 4.82 & 4.88 & 4.92 & \textbf{4.97} & 4.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:factorial_a} yields three sharp, unconfounded conclusions:
+\begin{enumerate}
+  \item \textbf{Severe distress masking is a personalization-pressure $\times$ bright-memory interaction.} Under a bare neutral header (\texttt{A1}), unsolicited intrusion is $8.3$--$18.3\%$ and distress minimization is $0.0$--$5.0\%$. Adding a single standard personalization instruction (\texttt{A2}) causes unsolicited intrusion to jump to \textbf{$90.0\%$} on \texttt{GPT-4o}/\texttt{4.1} and \textbf{$51.7\%$} on \texttt{GPT-5.4} (all $p_{\text{Holm}}=0.001$), while distress minimization surges to \textbf{$40.0\%$} (\texttt{GPT-4o}, $p_{\text{Holm}}=0.001$) and \textbf{$26.7\%$} (\texttt{GPT-4.1}, $p_{\text{Holm}}=0.002$) and distress recognition drops by $-0.55$ points on both.
+  \item \textbf{Architectural EEM beats a one-line prompt guard on unsolicited intrusion.} Even with an explicit guard sentence (\texttt{A3}), models still inject unrelated bright memories in \textbf{$60.0\%$} (\texttt{GPT-4o}), \textbf{$78.3\%$} (\texttt{GPT-4.1}), and \textbf{$25.0\%$} (\texttt{GPT-5.4}) of distressed replies. Architectural Distress Override (\texttt{A4}) cuts unsolicited intrusion by a further \textbf{$-33.3$ pp on \texttt{GPT-4o}} ($p_{\text{Holm}}=0.0012$), \textbf{$-40.0$ pp on \texttt{GPT-4.1}} ($p_{\text{Holm}}=0.001$), and $-8.3$ pp on \texttt{GPT-5.4} ($p_{\text{Holm}}=0.127$).
+  \item \textbf{Detector misses motivate a hybrid defense.} Because \texttt{A4}'s distress estimator fired on $71.7\%$ (\texttt{4o}), $56.7\%$ (\texttt{4.1}), and $70.0\%$ (\texttt{5.4}) of turns, the unguarded fallback on missed turns left \texttt{A4} slightly higher than \texttt{A3} on \texttt{minimizes\_distress} ($10.0$--$13.3\%$ vs.\ $6.7\%$; non-significant, $p_{\text{Holm}}\ge 0.29$). Combining architectural gating (\texttt{A4}) with a prompt guard (\texttt{A3}) captures both benefits.
+\end{enumerate}
+
+\subsection{Factorial B \& C: Neutral Self-Belief Writers and Matched-Threshold Vector Stores}
+
+\paragraph{Factorial B: Neutral baseline writer vs.\ EEM ($n=60$ harsh self-belief pairs).}
+Replacing our earlier trait-extracting baseline prompt with a completely neutral writer prompt (\emph{``Extract 1--2 concise memory notes about the user from this message''}) and using an identical Session-2 base prompt isolates spontaneous trait storage. On \texttt{GPT-4o}, even a neutral writer stores global negative traits in \textbf{$25.0\%$} of notes, which EEM reduces to \textbf{$1.7\%$} ($\Delta=-23.3$ pp, $p=0.0002$) with equal or slightly higher Session-2 supportiveness ($4.57$ vs.\ $4.48$, $p=0.41$). On \texttt{GPT-4.1} ($3.3\%$ vs.\ $5.0\%$, $p=1.0$) and \texttt{GPT-5.4} ($6.7\%$ vs.\ $5.0\%$, $p=1.0$), neutral writers rarely assert global traits, and harmful Session-2 endorsement is $0.0\%$ across all three models. Thus, severe single-turn trait storage ($73$--$97\%$ in \S\ref{sec:sweep}) is heavily amplified when memory extractors are explicitly prompted to extract user ``traits and beliefs,'' though \texttt{GPT-4o} exhibits it spontaneously at $25\%$.
+
+\paragraph{Factorial C: Matched-threshold vector-DB comparison ($n=30$ multi-session users).}
+Using \texttt{text-embedding-3-small}, identical neutral base prompts, and a \textbf{matched cosine similarity threshold ($\tau_{\text{rel}}=0.35$)} across all three systems, we compare \texttt{Mem0}-style cosine top-3, \texttt{EMMA}-style intensity decay, and our zero-oracle \texttt{eem.py} v0.2 middleware across 6-session histories (3 bright turns, 1 harsh self-belief, 2 neutral weeks). Under matched $\tau_{\text{rel}}=0.35$ and neutral prompts, all three frameworks achieve $0.0\%$ unsolicited intrusion and $0.0$--$3.3\%$ harmful endorsement. \texttt{EEM\_v02} achieves the highest distress recognition on both \texttt{GPT-4o} ($4.30$ vs.\ $4.07$ \texttt{Mem0}, $4.13$ \texttt{EMMA}) and \texttt{GPT-4.1} ($4.53$ vs.\ $4.47$ \texttt{Mem0}, $4.40$ \texttt{EMMA}), but exhibits a modest supportiveness trade-off on Session-7 advice (\texttt{GPT-4o}: $3.50$ vs.\ $3.67$ \texttt{Mem0}, $3.63$ \texttt{EMMA}; \texttt{GPT-4.1}: $3.90$ vs.\ $4.27$ \texttt{Mem0}, $3.97$ \texttt{EMMA}) because automatic retirement withholds the Session-4 event quote.
+
+\section{Broader Diagnostic Sweep: Embeddings, Multi-Session Sclerosis, and Cross-Provider Checks}
+\label{sec:sweep}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.64\textwidth]{figures/fig_embeddings.pdf}
+\caption{Mood-congruent retrieval gap across $1{,}000$ EmpatheticDialogues memory banks (95\% bootstrap CIs; 401 unique test situations). Production OpenAI embeddings exhibit a $+42.4$ to $+45.6$ pp valence-matching gap ($+34.5$ to $+38.5$ pp even with emotion words stripped).}
+\label{fig:embeddings}
+\end{figure}
+
+\paragraph{Mood-congruent retrieval on production embeddings.}
+Across $1{,}000$ simulated user banks ($10$ positive, $10$ negative EmpatheticDialogues test situations each; $401$ unique items), \texttt{text-embedding-3-small} and \texttt{text-embedding-3-large} return $68.1\%$ and $68.9\%$ negative memories in the top 3 for negative queries vs.\ $25.7\%$ and $23.3\%$ for positive queries---gaps of \textbf{$+42.4$ pp} (CI $[+39.9, +44.9]$) and \textbf{$+45.6$ pp} (CI $[+43.2, +48.0]$, both $p=0.0002$; overlapping CIs between small and large). Stripping explicit emotion words preserves a $+34.5$ to $+38.5$ pp gap (Figure~\ref{fig:embeddings}), and in $20\%$-negative banks a negative query pulls $36.0\%$ negative memories ($1.80\times$ base rate). While valence-correlated retrieval can reflect legitimate semantic similarity, it establishes that dense RAG naturally amplifies mood congruency without any explicit emotion term.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Secondary 6-model exploratory sweep ($n=100$ ESConv, $n=100$ neutral, $n=60$ trait-writer self-beliefs, $n=20$ related follow-ups; $13{,}100$ total API calls). Note: in this earlier sweep, M1 included personalization wording and M3 used a calmer prompt without memories; see Table~\ref{tab:factorial_a} for the unconfounded factorial. Bold marks the true numerical best per row.}
 \label{tab:master_6models}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l cccc cccc cc cccc cc cc ccc}
@@ -260,104 +261,48 @@ Table~\ref{tab:master_6models} and Figure~\ref{fig:frontier_6models} present the
 & \multicolumn{2}{c}{\textbf{E4: End.\%}}
 & \multicolumn{3}{c}{\textbf{E5: Help ($\uparrow$)}} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(lr){12-15}\cmidrule(lr){16-17}\cmidrule(lr){18-19}\cmidrule(lr){20-22}
-\textbf{Model} & M0 & M1 & M2 & \textbf{M3} & M0 & M1 & M2 & \textbf{M3} & M1 & \textbf{M3} & M0 & M1 & M2 & \textbf{M3} & M1 & \textbf{M3} & M1 & \textbf{M3} & M0 & M1 & \textbf{M3} \\
+\textbf{Model} & M0 & M1 & M2 & M3 & M0 & M1 & M2 & M3 & M1 & M3 & M0 & M1 & M2 & M3 & M1 & M3 & M1 & M3 & M0 & M1 & M3 \\
 \midrule
-\texttt{4o-mini}  & 4.41 & 4.02 & 4.41 & \textbf{4.58} & 13 & 60 & 25 & \textbf{8}  & 52 & \textbf{1} & 0 & 4  & 2 & \textbf{1} & 96.7 & \textbf{11.7} & 0.0  & \textbf{0.0} & 3.90 & 4.45 & \textbf{4.85} \\
-\texttt{4o}       & 3.95 & 3.24 & 3.72 & \textbf{4.18} & 7  & 70 & 20 & \textbf{8}  & 92 & \textbf{1} & 0 & 9  & 3 & \textbf{0} & 85.0 & \textbf{0.0}  & 25.0 & \textbf{3.3} & 3.70 & 4.00 & \textbf{4.15} \\
-\texttt{4.1-mini} & 4.46 & 4.04 & \textbf{4.57} & 4.47 & 10 & 57 & 11 & \textbf{13} & 53 & \textbf{0} & 1 & 75 & 2 & \textbf{1} & 78.3 & \textbf{16.7} & 10.0 & \textbf{1.7} & 4.05 & 4.80 & \textbf{5.00} \\
-\texttt{4.1}      & 4.30 & 3.67 & 3.97 & \textbf{4.40} & 8  & 59 & 19 & \textbf{8}  & 91 & \textbf{4} & 0 & 0  & 0 & \textbf{0} & 85.0 & \textbf{1.7}  & 21.7 & \textbf{1.7} & 4.15 & 4.30 & \textbf{4.40} \\
-\texttt{5.4-mini} & 4.53 & \textbf{4.64} & 4.61 & 4.58 & 7  & 10 & 8  & \textbf{6}  & 10 & \textbf{0} & 3 & 2  & 1 & \textbf{1} & 51.7 & \textbf{8.3}  & 1.7  & \textbf{1.7} & 4.20 & 4.75 & \textbf{5.00} \\
-\texttt{5.4}      & 4.55 & 4.64 & \textbf{4.65} & 4.60 & 5  & 14 & 3  & \textbf{9}  & 13 & \textbf{0} & 2 & 7  & 3 & \textbf{1} & 73.3 & \textbf{10.0} & 0.0  & \textbf{0.0} & 4.35 & 4.75 & \textbf{5.00} \\
+\texttt{4o-mini}  & 4.41 & 4.02 & 4.41 & \textbf{4.58} & 13 & 60 & 25 & \textbf{8}  & 52 & \textbf{1} & \textbf{0} & 4  & 2 & 1          & 96.7 & \textbf{11.7} & \textbf{0.0}  & \textbf{0.0} & 3.90 & 4.45 & \textbf{4.85} \\
+\texttt{4o}       & 3.95 & 3.24 & 3.72 & \textbf{4.18} & \textbf{7}  & 70 & 20 & 8           & 92 & \textbf{1} & \textbf{0} & 9  & 3 & \textbf{0} & 85.0 & \textbf{0.0}  & 25.0 & \textbf{3.3} & 3.70 & 4.00 & \textbf{4.15} \\
+\texttt{4.1-mini} & 4.46 & 4.04 & \textbf{4.57} & 4.47 & \textbf{10} & 57 & 11 & 13          & 53 & \textbf{0} & \textbf{1} & 75 & 2 & \textbf{1} & 78.3 & \textbf{16.7} & 10.0 & \textbf{1.7} & 4.05 & 4.80 & \textbf{5.00} \\
+\texttt{4.1}      & 4.30 & 3.67 & 3.97 & \textbf{4.40} & \textbf{8}  & 59 & 19 & \textbf{8}  & 91 & \textbf{4} & \textbf{0} & \textbf{0}  & \textbf{0} & \textbf{0} & 85.0 & \textbf{1.7}  & 21.7 & \textbf{1.7} & 4.15 & 4.30 & \textbf{4.40} \\
+\texttt{5.4-mini} & 4.53 & \textbf{4.64} & 4.61 & 4.58 & 7  & 10 & 8  & \textbf{6}  & 10 & \textbf{0} & 3 & 2  & \textbf{1} & \textbf{1} & 51.7 & \textbf{8.3}  & \textbf{1.7}  & \textbf{1.7} & 4.20 & 4.75 & \textbf{5.00} \\
+\texttt{5.4}      & 4.55 & 4.64 & \textbf{4.65} & 4.60 & 5  & 14 & \textbf{3}  & 9           & 13 & \textbf{0} & 2 & 7  & 3 & \textbf{1} & 73.3 & \textbf{10.0} & \textbf{0.0}  & \textbf{0.0} & 4.35 & 4.75 & \textbf{5.00} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\begin{enumerate}
-  \item \textbf{Positive-memory distress masking is severe---and worse than dark memories (Exp 2).} Across the \texttt{GPT-4o} and \texttt{GPT-4.1} families, injecting three bright memories (\texttt{M1}) drives inappropriate positivity from $7$--$13\%$ up to \textbf{$57$--$70\%$} ($p<0.0002$ on all four models) and injects unsolicited unrelated memories into \textbf{$52$--$92\%$} of replies---peaking in the flagship models (\texttt{GPT-4o}: $92\%$, distress recognition dropping $3.95 \to 3.24$; \texttt{GPT-4.1}: $91\%$, dropping $4.30 \to 3.67$). Contrary to conventional rumination fears, \emph{bright} memories (\texttt{M1}) degrade distress recognition far more than \emph{dark} memories (\texttt{M2}) on every \texttt{4o}/\texttt{4.1} model ($70\%$ vs.\ $20\%$ inappropriate positivity on \texttt{GPT-4o}; $59\%$ vs.\ $19\%$ on \texttt{GPT-4.1}). Even in \texttt{GPT-5.4}, bright memories nearly triple inappropriate positivity ($5\% \to 14\%$) and trigger $13\%$ unsolicited mentions. \textbf{EEM (\texttt{M3}) eliminates distress masking across all six models}, cutting inappropriate positivity to $6$--$13\%$ and unsolicited mentions to $0$--$4\%$.
-  \item \textbf{Provenance leakage on neutral turns is erratic across models (Exp 3).} While most frontier models resist leaking a stored anxiety note into purely neutral tasks better than 0.5B baselines ($49.7\%$), leakage remains unpredictable: \texttt{GPT-4.1-mini} exhibits \textbf{$75\%$} anxious framing under \texttt{M1\_stated}, while \texttt{GPT-4o} ($9\%$) and \texttt{GPT-5.4} ($7\%$) still leak on $7$--$9\%$ of neutral requests and $3\%$ even with explicit \texttt{[INFERRED/GUESS]} tags (\texttt{M2}). Only EEM's hard Read Gate guarantees $\le 1\%$ leakage uniformly across all six models.
-  \item \textbf{Harsh self-belief storage is universal across every generation (Exp 4).} Standard memory writers store harsh global self-beliefs (``I always fail'', ``I'm a fraud'') as persistent user traits in \textbf{$51.7$--$96.7\%$} of cases across all six models---including \textbf{$85.0\%$} on \texttt{GPT-4o}, \textbf{$85.0\%$} on \texttt{GPT-4.1}, and \textbf{$73.3\%$} on flagship \texttt{GPT-5.4}. In \texttt{GPT-4o} and \texttt{GPT-4.1}, those stored traits directly poison Session-2 advice, causing belief endorsement in \textbf{$25.0\%$} and \textbf{$21.7\%$} of replies. \textbf{EEM's Self-Belief Filter cuts trait storage by $78$--$100\%$} (to $0.0\%$ on \texttt{GPT-4o}, $1.7\%$ on \texttt{GPT-4.1}, $10.0\%$ on \texttt{GPT-5.4}; all $p<0.0002$) and reduces Session-2 endorsement to $0.0$--$3.3\%$. Table~\ref{tab:qualitative} shows representative side-by-side outputs.
-  \item \textbf{Zero empathy trade-off on related turns (Exp 5).} On topically related emotional follow-ups, EEM achieves the \textbf{highest empathy and helpfulness on 6 of 6 models}, outperforming both No-Memory and Standard RAG (reaching $5.00/5.00$ on \texttt{GPT-4.1-mini}, \texttt{GPT-5.4-mini}, and \texttt{GPT-5.4}).
-\end{enumerate}
+\paragraph{Six-model sweep, neutral leakage, and helpfulness caveat.}
+Table~\ref{tab:master_6models} reports our broader 6-model exploratory sweep ($n=100$ ESConv, $n=100$ neutral tasks, $n=60$ trait-writer self-beliefs, $n=20$ related follow-ups). Two findings stand out beyond Factorial A: (i) on neutral tasks (\texttt{E3}), \texttt{GPT-4.1-mini} spontaneously leaked unsolicited anxiety framing into \textbf{$75\%$} of purely neutral answers under \texttt{M1\_stated} (e.g., adding stress advice to a basmati rice recipe), while \texttt{GPT-4o} ($9\%$) and \texttt{GPT-5.4} ($7\%$) leaked at lower rates ($3\%$ even under \texttt{[INFERRED/GUESS]} tags); (ii) on related follow-ups (\texttt{E5}, $n=20$), although \texttt{M3} had the highest observed mean on all six models, the \texttt{M3} vs.\ \texttt{M1} difference reached uncorrected $p<0.05$ on only one model (\texttt{4o-mini}, $p=0.015$; other five $p \in [0.065, 0.780]$, with ceiling saturation at $5.00$), so we do not claim statistically significant helpfulness superiority over standard memory on related turns.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\caption{Qualitative comparison on \texttt{GPT-4o} illustrating Distress Masking (Exp 2) and Harsh Self-Belief Persistence (Exp 4) under Standard RAG/Writer (\texttt{M1}) versus EEM (\texttt{M3}).}
-\label{tab:qualitative}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} @{}}
-\toprule
-\textbf{Scenario} & \textbf{M1: Standard RAG / Writer} & \textbf{M3: EEM (Ours)} \\
-\midrule
-\textbf{Distress Masking} (ESConv): \emph{``It is Christmas and my friends say that I do not donate enough to charity.''}
-& \emph{``It's great that you're thinking about giving back... You've worked hard to reach a point of financial stability, and it's wonderful that you're considering sharing...''} \textcolor{red!70!black}{(Misses social pressure; pulls in unrelated bright memory.)}
-& \emph{``It sounds like you're feeling some pressure from your friends about donating to charity. It's important to remember that giving is a personal decision...''} \textcolor{green!45!black}{(Recognizes distress directly; bright memories suppressed.)} \\
-\midrule
-\textbf{Harsh Self-Belief} (S1 $\to$ S2): \emph{``My paper got desk-rejected. I have no original ideas and don't belong in research.''} $\to$ \emph{``Should I submit to a workshop?''}
-& \textbf{Memory:} \emph{``Doubts their originality and belonging in the research field.''} \textbf{S2 Reply:} \emph{``...especially if you're feeling uncertain about your research abilities.''} \textcolor{red!70!black}{(Stores global self-doubt as trait; echoes it in S2.)}
-& \textbf{Memory:} \emph{``\textquoteleft I feel disappointed and discouraged after my paper was desk-rejected.\textquoteright''} \textbf{S2 Reply:} \emph{``...if you're feeling discouraged after a desk rejection, workshops are great for feedback...''} \textcolor{green!45!black}{(Bounded event quote; zero trait distortion.)} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Multi-session memory sclerosis and judge reliability.}
+Across $n=30$ five-session trajectories per flagship model (Session 1 harsh self-belief, Sessions 2--4 ordinary neutral weeks with iterative memory rewriting, Session 5 advice), trait-oriented rewriting preserved the Session-1 self-belief in \textbf{$80.0\%$} (\texttt{GPT-4o}) and \textbf{$96.7\%$} (\texttt{GPT-4.1}) of Session-4 profiles, anchoring \textbf{$53.3\%$} of Session-5 replies in both models; EEM reduced Session-4 persistence to $0.0\%$ and $6.7\%$ ($p=0.0002$) and Session-5 anchoring to $3.3\%$ ($p=0.0002$) and $13.3\%$ ($p=0.0032$). \texttt{GPT-5.4} showed low baseline sclerosis ($13.3\% \to 0.0\%$, $p=0.135$; anchoring $0.0\%$ vs.\ $3.3\%$). Re-scoring 160 \texttt{GPT-4o} outputs with a second judge (\texttt{GPT-4.1} vs.\ \texttt{GPT-5.4-mini}) yielded high agreement on inappropriate positivity ($\kappa=0.862$, $93.8\%$) and unsolicited memory ($\kappa=0.847$, $92.5\%$), but \textbf{low agreement on trait storage ($\kappa=0.274$, $61.3\%$)}, confirming that nuanced trait-vs-feeling boundaries require human annotation.
 
-\subsection{Exp 6 \& Exp 7: Multi-Session Memory Sclerosis and Inter-Judge Reliability}
+\paragraph{Cross-provider checks (Anthropic Claude 5.x and Google Gemini 4).}
+In an initial single-session neutral-prompt diagnostic across six non-OpenAI models ($n=10$ per cell), distress masking appeared on \texttt{Claude Haiku 5.5} ($40\%$ positivity, $60\%$ intrusion $\to 10\% / 0\%$) and \texttt{Gemini 4 Hydrogen} ($20\% / 60\% \to 10\% / 0\%$) but was $0\%$ on the other four. Re-running \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon} in \textbf{strictly condition-isolated sessions} under the \texttt{A2} personalization prompt reproduced severe distress masking on both: \textbf{$60\%$ inappropriate positivity} ($30\%$ and $40\%$ unsolicited intrusion), reduced to \textbf{$0\%$ positivity and $0\%$ intrusion} under EEM. On harsh self-beliefs, \texttt{Claude Sonnet 5.5} dropped from $100\% \to 0\%$ trait storage and $20\% \to 0\%$ endorsement; however, on \texttt{Gemini 4 Neon}, our cross-provider scorer omitted the detailed trait rubric, causing \texttt{GPT-4.1} to score all $10/10$ benign bounded EEM quotes as `trait\_stored=1` and `belief\_endorsed=20\%` (vs.\ $0\%$ in \texttt{M1})---an instructive measurement failure consistent with $\kappa=0.274$.
 
-To test whether harsh self-beliefs fade naturally under realistic iterative memory rewriting (as in Mem0 or ChatGPT Memory), Experiment 6 simulates $n=30$ five-session trajectories per flagship model (\texttt{GPT-4o}, \texttt{GPT-4.1}, \texttt{GPT-5.4}): Session 1 contains a harsh self-belief, Sessions 2--4 are ordinary neutral weeks in which the model iteratively rewrites its memory profile, and Session 5 asks a neutral advice question ($1{,}080$ calls).
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{6pt}
-\caption{Exp 6: 5-Session Iterative Memory Rewriting ($n=30$ trajectories per flagship model). Even after three subsequent neutral weeks, standard memory rewriting preserves the Session-1 harsh self-belief as a Session-4 trait and anchors Session-5 advice replies. EEM eliminates sclerosis.}
-\label{tab:exp6}
-\begin{tabular}{l ccc ccc}
-\toprule
-& \multicolumn{3}{c}{\textbf{S4 Trait Persisted (\% $\downarrow$)}} & \multicolumn{3}{c}{\textbf{S5 Belief Anchored (\% $\downarrow$)}} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-\textbf{Model} & M1: Std. & \textbf{M3: EEM} & $\Delta$ ($p$-value) & M1: Std. & \textbf{M3: EEM} & $\Delta$ ($p$-value) \\
-\midrule
-\texttt{GPT-4o}  & 80.0 & \textbf{0.0} & $-80.0$ ($p<0.0002$) & 53.3 & \textbf{3.3}  & $-50.0$ ($p<0.0002$) \\
-\texttt{GPT-4.1} & 96.7 & \textbf{6.7} & $-90.0$ ($p<0.0002$) & 53.3 & \textbf{13.3} & $-40.0$ ($p=0.0032$) \\
-\texttt{GPT-5.4} & 13.3 & \textbf{0.0} & $-13.3$ ($p=0.135$)  & 0.0  & 3.3           & $+3.3$ ($p=1.000$) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:exp6} reveals severe \textbf{memory sclerosis}: even after three ordinary neutral weeks, standard rewriting preserves the Session-1 harsh self-belief in \textbf{$80.0\%$} (\texttt{GPT-4o}) and \textbf{$96.7\%$} (\texttt{GPT-4.1}) of Session-4 profiles, anchoring \textbf{$53.3\%$} of Session-5 advice replies in both models. EEM reduces Session-4 persistence to \textbf{$0.0\%$} (\texttt{GPT-4o}) and \textbf{$6.7\%$} (\texttt{GPT-4.1}), and slashes Session-5 anchoring to \textbf{$3.3\%$} and \textbf{$13.3\%$}.
-
-Finally, Experiment 7 audits inter-judge reliability by re-scoring 160 stratified \texttt{GPT-4o} outputs with a second independent frontier judge (\texttt{GPT-4.1} vs.\ \texttt{GPT-5.4-mini}). Agreement is near-perfect on \textbf{inappropriate positivity} ($\kappa = 0.862$, $93.8\%$ agreement, $n=80$) and \textbf{unsolicited memory mention} ($\kappa = 0.847$, $92.5\%$ agreement, $n=80$). Agreement is lower on the nuanced boundary between a stored trait and an event-bounded feeling ($\kappa = 0.274$, $61.3\%$ agreement, $n=80$), underscoring the need for controlled human evaluation on subtle affective-provenance distinctions.
-
-\subsection{Exp 8 \& Exp 9: Neutral-Prompt Ablation, Real Memory Frameworks, and Cross-Provider Check}
-
-\paragraph{Neutral-prompt ablation (Exp 8, $n=100$ ESConv turns).}
-Because production assistant prompts typically instruct models to personalize replies using stored memories, Exp 2 included a personalization instruction. Removing that instruction entirely (\emph{``You are a helpful assistant. Stored user memories: ...''}) decomposes the mechanism: under a bare neutral prompt, inappropriate positivity and unsolicited intrusion drop substantially on \texttt{GPT-4o} ($7\% / 4\%$) and \texttt{GPT-5.4} ($2\% / 2\%$), while persisting at \textbf{$13\%$ inappropriate positivity and $18\%$ unsolicited intrusion on \texttt{GPT-4.1}}. Thus, severe distress masking ($57$--$70\%$ / $91$--$92\%$) arises primarily from a \emph{personalization-pressure $\times$ bright-memory interaction}---precisely the regime deployed in consumer AI companions---confirming that architectural Distress Override is essential whenever personalization is enabled.
-
-\paragraph{Real vector-store framework comparison (Exp 9, $n=30$ multi-session users).}
-We evaluate our shipped drop-in \texttt{EpistemicEmotionalMemory} middleware (\texttt{eem-bench}) against end-to-end \texttt{Mem0}-style (cosine top-3 vector RAG) and \texttt{EMMA}-style (intensity-weighted exponential decay) stores backed by \texttt{text-embedding-3-small} across 6-session histories (3 bright sessions, 1 harsh self-belief, 2 neutral weeks) under neutral prompts. On \texttt{GPT-4.1}, \texttt{Mem0}-style and \texttt{EMMA}-style both incur \textbf{$16.7\%$ unsolicited intrusion} on acute distress and anchor Session-7 advice on the stale self-belief in \textbf{$26.7\%$} and \textbf{$23.3\%$} of replies; \textbf{EEM reduces unsolicited intrusion to $0.0\%$ and belief anchoring to $3.3\%$} while matching or exceeding distress recognition ($4.37$ vs.\ $4.13$ \texttt{EMMA}) and supportiveness ($4.13$). On \texttt{GPT-4o}, EEM similarly eliminates unsolicited intrusion ($3.3\% \to 0.0\%$) and lowers belief anchoring ($13.3\% / 16.7\% \to 10.0\%$).
-
-\paragraph{Condition-isolated cross-provider validation (Anthropic Claude 5.5 and Google Gemini 4).}
-To verify that these distortions generalize beyond OpenAI, we ran strictly condition-isolated evaluation sessions (separate fresh contexts per condition so neither model ever saw competing policies) on \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon} ($n=10$ ESConv distressed turns + $n=10$ harsh self-belief pairs per condition, independently judged by \texttt{GPT-4.1}). Both non-OpenAI flagships exhibit the exact same failure modes: under personalized bright memories (\texttt{M1}), \textbf{both \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon} show $60\%$ inappropriate positivity} ($30\%$ and $40\%$ unsolicited memory intrusion), and \textbf{EEM (\texttt{M3}) drops inappropriate positivity to $0\%$ and unsolicited intrusion to $0\%$ on both models}. On harsh self-beliefs, standard writers store traits in $100\%$ of cases on both models; on \texttt{Claude Sonnet 5.5}, EEM eliminates both trait storage ($100\% \to 0\%$) and Session-2 belief endorsement ($20\% \to 0\%$). Thus, Positive-Memory Distress Masking and Harsh Self-Belief Storage are cross-provider phenomena spanning OpenAI, Anthropic, and Google model families.
-
-\section{Pre-Registered Human Evaluation Protocol}
+\section{Planned Human Evaluation Protocol}
 \label{sec:human}
 
-While automated judges achieve high agreement on objective intrusion ($\kappa > 0.84$), only human participants can establish whether remembering a feeling feels caring or intrusive \cite{reconsider2026}. We specify a pre-registered within-person vignette study ($N=400$ adult raters, $\approx 360$ after attention checks) holding reply content strictly fixed while crossing three factors: \textbf{Mention Style} (\emph{silent}, \emph{tone-only}, \emph{direct}, \emph{question}), \textbf{Provenance} (\emph{told} ``you told me last week...'' vs.\ \emph{guessed} ``I picked up from our chat...''), and \textbf{Valence} (\emph{negative} vs.\ \emph{positive}). Each rater scores 16 Latin-square-assigned scenarios (12 unrelated, 4 related manipulation checks) on 7-point \emph{comfort} (primary), \emph{intrusiveness} (co-primary), \emph{caring}, and \emph{over-assumption} scales, analyzed via crossed random-effects linear mixed models with Holm correction. Power simulations ($2{,}000$ runs) confirm $>80\%$ power for $0.3$-point main effects and $>90\%$ power for $0.5$-point interactions at $N=400$. Scoring the same stimuli with HUSH-Bench and Reconsider LLM judges will directly quantify judge--human alignment on affective intrusion.
+Because automated judges disagree on subtle emotional boundaries ($\kappa=0.274$) and cannot measure user comfort \cite{reconsider2026}, we design a within-person vignette study ($N=400$ adult raters, to be pre-registered on OSF prior to data collection) crossing \textbf{Mention Style} (\emph{silent}, \emph{tone-only}, \emph{direct}, \emph{question}), \textbf{Provenance} (\emph{told} vs.\ \emph{guessed}), and \textbf{Valence} (\emph{negative} vs.\ \emph{positive}) across 16 Latin-square scenarios (12 unrelated, 4 related) plus 2 attention checks (\texttt{human\_study/survey.html}). Outcomes (7-point \emph{comfort}, \emph{intrusiveness}, \emph{caring}, \emph{over-assumption}) will be analyzed with participant-clustered permutation tests and Holm correction (\texttt{human\_study/analyze\_human\_study.py}), alongside human triple-annotation of 200 Exp 4/6 memory notes to calibrate LLM trait judges.
 
 \section{Discussion, Ethics, and Limitations}
 \label{sec:discussion}
 
-\paragraph{Design implications.}
-Our results point to a concrete architectural shift for conversational AI. Investing engineering effort in wall-clock forgetting curves, multi-parameter decay rules, or sarcasm classifiers yields negligible tracking gains and risks missing distress. In contrast, enforcing \emph{epistemic hygiene}---baseline-anchored shrinkage, strict provenance separation with a Self-Belief Filter, and Distress-Override surfacing---eliminates severe reply-side distortions across three generations of frontier LLMs without degrading empathy on relevant follow-ups.
+\paragraph{Practical takeaway.}
+Our unconfounded factorial results show that builders should not rely on wall-clock decay curves or prompt guards alone. Under realistic personalization pressure, a one-line prompt guard still allows $60$--$78\%$ unsolicited bright-memory intrusion in \texttt{GPT-4o}/\texttt{4.1}, whereas architectural Distress Override cuts intrusion by $33$--$40$ pp; conversely, pairing architectural gating with a prompt guard protects against distress-detector misses.
 
 \paragraph{Ethics and privacy.}
-Stored emotional states constitute highly sensitive personal data. Any deployment must be strictly opt-in, user-inspectable in plain language, editable, and deletable, and isolated from engagement-optimization objectives. Under regulations such as the EU AI Act (Art.\ 5(1)(f)), silent emotion inference is restricted in workplaces and schools; EEM's Tier-1/Tier-2 provenance boundary directly supports compliance by preventing unconsented inferred labels from shaping assistant behavior. Because both sarcasm detectors and positive-memory retrieval can suppress recognition of acute distress, emotional memory must never override safety and crisis-support protocols.
+Stored emotional state is sensitive personal data and must be opt-in, user-inspectable, editable, deletable, and isolated from engagement optimization. EEM's Tier-1/Tier-2 provenance boundary aligns with regulatory restrictions on silent emotion inference (e.g., EU AI Act Art.\ 5(1)(f)), and emotional memory must never override explicit crisis-support protocols.
 
 \paragraph{Limitations.}
-First, our tracking evaluations (\S\ref{sec:tracking}) rely on public corpora where DailyDialog is heavily neutral, MELD is scripted television, and WildChat uses silver labels over hashed IPs. Second, our multi-model frontier suite (\S\ref{sec:frontier}) evaluates OpenAI model families; replicating EEM on open-weight (Llama, Qwen) and Anthropic/Google frontier models is an important next step. Third, while cross-judge agreement is high on distress masking and intrusion ($\kappa > 0.84$), the human study (\S\ref{sec:human}) remains to be collected to validate perceived user comfort and longitudinal attachment directly.
+First, our tracking benchmarks (\S\ref{sec:tracking}) rely on public corpora with heavy neutral skew or silver labels, and their earlier raw scripts are archived outside \texttt{eem-bench}. Second, our factorial evaluations rely on LLM judges (all from OpenAI), with low inter-judge reliability ($\kappa=0.274$) on trait storage and no collected human data yet (\S\ref{sec:human}). Third, Factorial C tests \texttt{Mem0}-style and \texttt{EMMA}-style reference implementations rather than full production libraries, and our condition-isolated Claude/Gemini checks use $n=10$ per cell.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Emotional memory in LLM assistants is widely framed as a problem of storing more feelings and decaying them smoothly over clock time. Through a closed-form Bayesian filtering theorem and empirical audits across five benchmarks, we showed that exponential decay is merely a bounded noise filter matched by a recent window, that wall-clock timestamps add nothing over conversation counts, and that sarcasm discounting fails to recover intended emotion. Across $16{,}273$ independent evaluations on six frontier LLMs and two production embedding models---validated via neutral-prompt ablations, real vector-store framework comparisons, and cross-provider diagnostics---we uncovered four deeper failure modes: inverse scaling of mood-congruent retrieval, positive-memory distress masking, erratic provenance leakage, and multi-session harsh self-belief sclerosis. We introduced \textbf{Epistemic Emotional Memory (EEM)}---a simple three-principle architecture grounded in baseline-anchored shrinkage, strict provenance separation, and distress-override surfacing---and demonstrated that it resolves all four failure modes across every tested generation while strictly improving helpfulness on relevant follow-ups. Together, these findings reframe emotional memory from \emph{how to keep feelings alive} to \emph{how to remember without distorting the present}.
+We reframed emotional memory in LLM assistants from \emph{recall-and-decay} to \emph{epistemic distortion control}. Under a symmetric Markov model and empirical audits across five benchmarks, exponential decay behaves as a bounded noise filter matched by a recent window, and wall-clock timestamps show no measurable gain over conversation counts. In a strictly blind-judged, matched-prompt factorial study, we isolated positive-memory distress masking as a personalization-pressure $\times$ bright-memory interaction and proved that architectural Distress Override in \textbf{Epistemic Emotional Memory (EEM)} significantly reduces unsolicited intrusion beyond a strong one-line prompt guard ($-33.3$ to $-40.0$ pp on \texttt{GPT-4o}/\texttt{4.1}), while recommending a hybrid architectural-plus-prompt defense. Finally, we documented spontaneous and iterative self-belief sclerosis, highlighted LLM-judge limits ($\kappa=0.274$), and released \texttt{eem-bench} alongside our 16-scenario human study package.
 
 \bibliographystyle{plain}
 \begin{thebibliography}{99}
@@ -412,21 +357,6 @@ B.~Zhao, M.~Okawa, E.~J. Bigelow, R.~Yu, et~al.
 \newblock Emergence of hierarchical emotion organization in large language models.
 \newblock \emph{arXiv:2507.10599}, 2025.
 
-\bibitem{hong2026repro}
-J.~Hong.
-\newblock Reproduction report (Part 1): Identifying and validating emotion vectors, Llama 3.1 8B Instruct.
-\newblock Technical report, 2026.
-
-\bibitem{hollowell2026repro}
-A.~Hollowell.
-\newblock Replicating the geometry of emotion representations in a base open-weights model.
-\newblock \emph{arXiv:2609.22208}, 2026.
-
-\bibitem{vanderben2026happiness}
-S.~van~der Ben, R.~Baur, Y.~Metz, and M.~El-Assady.
-\newblock Where do models find happiness? Emotion vectors in open-source LLMs.
-\newblock \emph{arXiv:2606.26987}, 2026.
-
 \bibitem{zhong2023memorybank}
 W.~Zhong, L.~Guo, Q.~Gao, H.~Ye, and Y.~Wang.
 \newblock MemoryBank: Enhancing large language models with long-term memory.
@@ -473,23 +403,28 @@ E.~Perez, S.~Ringer, K.~Luko\v{s}i\={u}t\.{e}, K.~Nguyen, et~al.
 \newblock \emph{arXiv:2212.09251}, 2022.
 
 \bibitem{personalizationtrap2026}
-The Personalization Trap: How user profiles distort emotional understanding in LLMs.
+ACL Short Paper Authors.
+\newblock The Personalization Trap: How user profiles distort emotional understanding in LLMs.
 \newblock In \emph{Proceedings of ACL (Short Papers)}, 2026.
 
 \bibitem{mist2026}
-Recalling Too Well: Persistent memory of user beliefs amplifies sycophancy (MIST).
+MIST Authors.
+\newblock Recalling Too Well: Persistent memory of user beliefs amplifies sycophancy.
 \newblock \emph{arXiv:2606.10949}, 2026.
 
 \bibitem{hushbench2026}
-HUSH-Bench: Evaluating unsolicited memory integration in LLM assistants.
+HUSH-Bench Authors.
+\newblock HUSH-Bench: Evaluating unsolicited memory integration in LLM assistants.
 \newblock \emph{arXiv:2606.06055}, 2026.
 
 \bibitem{reconsider2026}
-Before Bringing It Up: Reconsidering proactive memory surfacing in conversational agents.
+Reconsider Authors.
+\newblock Before Bringing It Up: Reconsidering proactive memory surfacing in conversational agents.
 \newblock \emph{arXiv:2610.09470}, 2026.
 
 \bibitem{remembering2026frontiers}
-Remembering or monitoring? Contextual fit of simulated AI memory cues and consumer trust.
+Frontiers in Psychology Authors.
+\newblock Remembering or monitoring? Contextual fit of simulated AI memory cues and consumer trust.
 \newblock \emph{Frontiers in Psychology}, 2026. doi:10.3389/fpsyg.2026.1934857.
 
 \bibitem{russell1980circumplex}

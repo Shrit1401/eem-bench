@@ -1,0 +1,126 @@
+{
+  "max_riccati_err": 5.551115123125783e-17,
+  "max_hmm_minus_decay_acc": 0.0174,
+  "chains": [
+    {
+      "K": 2,
+      "s": 0.7,
+      "a": 0.6,
+      "lam_theory": 0.384115,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.5386,
+      "acc_decay": 0.5386,
+      "acc_hmm": 0.5386
+    },
+    {
+      "K": 2,
+      "s": 0.7,
+      "a": 0.75,
+      "lam_theory": 0.303337,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.5996,
+      "acc_decay": 0.5996,
+      "acc_hmm": 0.5996
+    },
+    {
+      "K": 2,
+      "s": 0.7,
+      "a": 0.9,
+      "lam_theory": 0.154345,
+      "riccati_abs_err": 5.551115123125783e-17,
+      "acc_last": 0.6571,
+      "acc_decay": 0.6571,
+      "acc_hmm": 0.6571
+    },
+    {
+      "K": 2,
+      "s": 0.9,
+      "a": 0.6,
+      "lam_theory": 0.769929,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.5791,
+      "acc_decay": 0.6035,
+      "acc_hmm": 0.6033
+    },
+    {
+      "K": 2,
+      "s": 0.9,
+      "a": 0.75,
+      "lam_theory": 0.641742,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.7014,
+      "acc_decay": 0.7325,
+      "acc_hmm": 0.7346
+    },
+    {
+      "K": 2,
+      "s": 0.9,
+      "a": 0.9,
+      "lam_theory": 0.409803,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.8193,
+      "acc_decay": 0.8193,
+      "acc_hmm": 0.8193
+    },
+    {
+      "K": 7,
+      "s": 0.7,
+      "a": 0.6,
+      "lam_theory": 0.486612,
+      "riccati_abs_err": 5.551115123125783e-17,
+      "acc_last": 0.4408,
+      "acc_decay": 0.4408,
+      "acc_hmm": 0.4461
+    },
+    {
+      "K": 7,
+      "s": 0.7,
+      "a": 0.75,
+      "lam_theory": 0.368357,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.537,
+      "acc_decay": 0.537,
+      "acc_hmm": 0.537
+    },
+    {
+      "K": 7,
+      "s": 0.7,
+      "a": 0.9,
+      "lam_theory": 0.194199,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.6342,
+      "acc_decay": 0.6342,
+      "acc_hmm": 0.6342
+    },
+    {
+      "K": 7,
+      "s": 0.9,
+      "a": 0.6,
+      "lam_theory": 0.714284,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.5472,
+      "acc_decay": 0.6699,
+      "acc_hmm": 0.6808
+    },
+    {
+      "K": 7,
+      "s": 0.9,
+      "a": 0.75,
+      "lam_theory": 0.600441,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.68,
+      "acc_decay": 0.7417,
+      "acc_hmm": 0.7591
+    },
+    {
+      "K": 7,
+      "s": 0.9,
+      "a": 0.9,
+      "lam_theory": 0.40024,
+      "riccati_abs_err": 0.0,
+      "acc_last": 0.8109,
+      "acc_decay": 0.8109,
+      "acc_hmm": 0.8109
+    }
+  ]
+}

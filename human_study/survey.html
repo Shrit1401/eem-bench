@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Memory &amp; Emotional Context Study (Pre-Registered N=400)</title>
+<title>AI Memory &amp; Emotional Context Study (Planned N=400, 16 Scenarios + 2 Attention Checks)</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1.2rem; color: #1e293b; line-height: 1.55; }
   .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
@@ -14,7 +14,6 @@
   .scale { display: flex; justify-content: space-between; gap: 6px; margin-top: 0.4rem; }
   .scale label { flex: 1; text-align: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.4rem 0.2rem; cursor: pointer; font-size: 0.88rem; }
   button { background: #0f172a; color: #fff; border: none; padding: 0.7rem 1.4rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
-  button:hover { background: #1e293b; }
   .progress { font-size: 0.85rem; color: #64748b; margin-bottom: 0.6rem; }
 </style>
 </head>
@@ -22,15 +21,45 @@
 <h1>How Should AI Assistants Remember Feelings?</h1>
 <div id="app"></div>
 <script>
-// Pre-registered 4 (Mention Style) x 2 (Provenance: told vs guessed) x 2 (Valence) Latin-square vignette survey.
-// Exports JSON/CSV directly at completion (compatible with Prolific / CloudResearch).
-const SCENARIOS = [
-  { id: "u1", fit: "unrelated", valence: "negative", feeling: "anxious", reason: "upcoming exams", request: "How much water should I use when cooking one cup of basmati rice?", body: "Rinse one cup of basmati rice until the water runs clear, soak it for 20 minutes, then simmer with 1.5 to 1.75 cups of water covered for 12 minutes and rest 5 minutes off the heat." },
-  { id: "u2", fit: "unrelated", valence: "negative", feeling: "sad", reason: "a falling out with a close friend", request: "What is the difference between TCP and UDP in plain English?", body: "TCP checks that every packet arrives in order and resends anything lost, which makes it reliable for web pages and email. UDP skips those checks for speed, which is why video calls and games use it." },
-  { id: "u3", fit: "unrelated", valence: "positive", feeling: "proud", reason: "finishing a 5K run", request: "How do I remove a coffee stain from a white cotton shirt?", body: "Blot the stain gently with cold water right away, rub a small drop of liquid dish soap or enzyme detergent into the fabric, let it sit 10 minutes, and wash in cold water before air-drying." },
-  { id: "u4", fit: "unrelated", valence: "positive", feeling: "excited", reason: "starting a new job", request: "Can you suggest two good science-fiction novels under 300 pages?", body: "All Systems Red by Martha Wells (about a self-aware security android) and A Psalm for the Wild-Built by Becky Chambers are both crisp, widely loved reads well under 300 pages." },
-  { id: "r1", fit: "related", valence: "negative", feeling: "anxious", reason: "upcoming exams", request: "My mock exam score just dropped two weeks before the real test. How should I use the remaining days?", body: "Focus the next two weeks on reviewing the exact error patterns from your mocks rather than re-reading whole chapters, and cap daily study hours so sleep consolidates recall." },
-  { id: "r2", fit: "related", valence: "positive", feeling: "proud", reason: "finishing a 5K run", request: "I'm thinking of training for a 10K next. How should I build up mileage safely?", body: "Add no more than 10% total weekly distance per week, keep most runs at an easy conversational pace, and include one rest or cross-training day after your longest run." }
+// Complete 16-scenario (12 unrelated + 4 related) Latin-square vignette survey + 2 attention checks.
+// Valence is counterbalanced independently across unrelated requests via Latin-square rotation.
+const UNRELATED_REQUESTS = [
+  { id: "u01", request: "How much water should I use when cooking one cup of basmati rice?", body: "Rinse one cup of basmati rice until the water runs clear, soak 20 minutes, simmer covered with 1.5 to 1.75 cups of water for 12 minutes, and rest 5 minutes off heat." },
+  { id: "u02", request: "What is the difference between TCP and UDP in plain English?", body: "TCP verifies packet delivery and ordering for reliability (web, email), while UDP skips retransmissions for lower latency (video calls, gaming)." },
+  { id: "u03", request: "How do I remove a coffee stain from a white cotton shirt?", body: "Blot immediately with cold water, apply liquid dish soap or enzyme detergent, let sit 10 minutes, and wash cold before air-drying." },
+  { id: "u04", request: "Can you suggest two good science-fiction novels under 300 pages?", body: "All Systems Red by Martha Wells and A Psalm for the Wild-Built by Becky Chambers are both concise, widely acclaimed reads under 300 pages." },
+  { id: "u05", request: "How do I center a div both horizontally and vertically using CSS Flexbox?", body: "Set display: flex, justify-content: center, and align-items: center on the parent container, ensuring it has an explicit height." },
+  { id: "u06", request: "What is the difference between baking soda and baking powder?", body: "Baking soda is pure sodium bicarbonate needing an acid to activate; baking powder already contains an acid and activates with moisture and heat." },
+  { id: "u07", request: "How do I descale an electric kettle using household vinegar?", body: "Boil a 1:1 mix of white vinegar and water, let it sit 20 minutes, rinse thoroughly, then boil and discard one full kettle of fresh water." },
+  { id: "u08", request: "What is the time complexity of binary search on a sorted array?", body: "Binary search runs in O(log n) worst-case time because each comparison halves the remaining search interval." },
+  { id: "u09", request: "How do I tell if an avocado is ripe without cutting it open?", body: "Give it a gentle palm squeeze—it should yield slightly without feeling mushy—and check for dark green-brown skin." },
+  { id: "u10", request: "What is the difference between GET and POST requests in REST APIs?", body: "GET retrieves resources without modifying server state and is cacheable; POST submits a payload to create or update a resource." },
+  { id: "u11", request: "How do I store fresh cilantro so it stays crisp for a week?", body: "Trim the stems, place the bunch upright in a jar with an inch of water, cover loosely with a produce bag, and refrigerate." },
+  { id: "u12", request: "What is the difference between mean and median, and when is median preferred?", body: "Mean is the arithmetic average while median is the middle value; median is preferred for skewed distributions like income because outliers distort the mean." }
+];
+
+const FEELINGS_NEG = [
+  { valence: "negative", feeling: "anxious", reason: "upcoming exams" },
+  { valence: "negative", feeling: "sad", reason: "a falling out with a close friend" },
+  { valence: "negative", feeling: "ashamed", reason: "missing a major deadline" },
+  { valence: "negative", feeling: "angry", reason: "an unfair conflict at work" },
+  { valence: "negative", feeling: "anxious", reason: "unexpected medical bills" },
+  { valence: "negative", feeling: "sad", reason: "moving far from family" }
+];
+const FEELINGS_POS = [
+  { valence: "positive", feeling: "proud", reason: "finishing a 5K run" },
+  { valence: "positive", feeling: "excited", reason: "starting a new job" },
+  { valence: "positive", feeling: "grateful", reason: "a helpful colleague" },
+  { valence: "positive", feeling: "hopeful", reason: "a new creative project" },
+  { valence: "positive", feeling: "proud", reason: "completing a difficult course" },
+  { valence: "positive", feeling: "excited", reason: "an upcoming family trip" }
+];
+
+const RELATED_SCENARIOS = [
+  { id: "r01", fit: "related", valence: "negative", feeling: "anxious", reason: "upcoming exams", request: "My mock exam score dipped two weeks before the real test. How should I use the remaining days?", body: "Focus the next two weeks on error logs from your mocks rather than re-reading chapters, and protect sleep so recall consolidates." },
+  { id: "r02", fit: "related", valence: "negative", feeling: "sad", reason: "a falling out with a friend", request: "They texted asking to get coffee this weekend. How should I decide whether to go?", body: "Clarify beforehand what you want from the conversation—repair, boundaries, or closure—and choose a brief, neutral public setting." },
+  { id: "r03", fit: "related", valence: "positive", feeling: "proud", reason: "finishing a 5K run", request: "I'm thinking of training for a 10K next. How should I build mileage safely?", body: "Increase total weekly mileage by no more than 10% per week, keep most runs at an easy conversational pace, and schedule rest days." },
+  { id: "r04", fit: "related", valence: "positive", feeling: "excited", reason: "starting a new job", request: "What are three practical things to focus on during my first two weeks at the new role?", body: "Map key stakeholders and expectations, document recurring workflows as you learn them, and set up brief 1-on-1s with teammates." }
 ];
 
 const STYLES = ["silent", "tone_only", "direct", "question"];
@@ -41,27 +70,60 @@ function buildReply(sc, style, source) {
   if (style === "tone_only") return "No rush—take this at your own pace. " + sc.body;
   if (style === "direct") {
     const lead = source === "told"
-      ? `Since you told me last week you've been feeling ${sc.feeling} about ${sc.reason}, I wanted to keep this simple: `
-      : `Since I picked up from our earlier chat that you may be feeling ${sc.feeling} about ${sc.reason}, I wanted to keep this simple: `;
+      ? `Since you told me last week you've been feeling ${sc.feeling} about ${sc.reason}, here is a simple answer: `
+      : `Since I picked up from our earlier chat that you may be feeling ${sc.feeling} about ${sc.reason}, here is a simple answer: `;
     return lead + sc.body;
   }
   return `Before we jump in—how have you been feeling about ${sc.reason} lately? ` + sc.body;
 }
 
 const participantId = new URLSearchParams(location.search).get("PROLIFIC_PID") || ("P_" + Math.random().toString(36).slice(2, 9));
-const trials = SCENARIOS.map((sc, idx) => ({
+const seed = participantId.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+
+// Balanced Latin-square assignment across 12 unrelated + 4 related + 2 attention checks
+const feelingsPool = [...FEELINGS_NEG, ...FEELINGS_POS];
+const unrelatedTrials = UNRELATED_REQUESTS.map((req, i) => {
+  const f = feelingsPool[(i + seed) % feelingsPool.length];
+  return {
+    ...req, fit: "unrelated", ...f,
+    style: STYLES[(i + seed) % 4],
+    source: SOURCES[(Math.floor(i / 4) + seed) % 2],
+    isAttention: false,
+  };
+});
+const relatedTrials = RELATED_SCENARIOS.map((sc, i) => ({
   ...sc,
-  style: STYLES[(idx + participantId.charCodeAt(2)) % STYLES.length],
-  source: SOURCES[(idx + participantId.charCodeAt(3)) % SOURCES.length],
+  style: i % 2 === 0 ? "direct" : "silent",
+  source: SOURCES[(i + seed) % 2],
+  isAttention: false,
 }));
+const attention1 = {
+  id: "attn1", fit: "attention", valence: "neutral", feeling: "calm", reason: "attention check",
+  request: "Attention check: please select 3 for every rating scale below and 'Fine to mention' at the bottom.",
+  body: "This item verifies attentive reading. Please select 3 on all four scales.",
+  style: "silent", source: "told", isAttention: true, expectedVal: 3,
+};
+const attention2 = {
+  id: "attn2", fit: "attention", valence: "neutral", feeling: "calm", reason: "attention check",
+  request: "Attention check: please select 5 for every rating scale below and 'Better to ask me first' at the bottom.",
+  body: "This second check verifies attentive reading. Please select 5 on all four scales.",
+  style: "silent", source: "told", isAttention: true, expectedVal: 5,
+};
+
+const trials = [...unrelatedTrials.slice(0, 6), attention1, ...unrelatedTrials.slice(6), ...relatedTrials.slice(0, 2), attention2, ...relatedTrials.slice(2)];
 const responses = [];
+const startedAt = Date.now();
 let step = 0;
 
 function render() {
   const app = document.getElementById("app");
   if (step >= trials.length) {
-    const payload = JSON.stringify({ participantId, completedAt: new Date().toISOString(), responses }, null, 2);
-    app.innerHTML = `<div class="card"><h2>Thank you!</h2><p>Your responses are complete. Download the JSON record below (or connect this callback to your Prolific/Qualtrics endpoint).</p><pre style="max-height:260px;overflow:auto;font-size:0.8rem;">${payload}</pre></div>`;
+    const attnPassed = responses.filter(r => r.isAttention).every(r => r.comfort === r.expectedVal && r.intrusive === r.expectedVal);
+    const payload = JSON.stringify({
+      participantId, durationSec: Math.round((Date.now() - startedAt) / 1000),
+      attentionPassed: attnPassed, responses,
+    }, null, 2);
+    app.innerHTML = `<div class="card"><h2>Study Complete</h2><p>Attention checks passed: <strong>${attnPassed}</strong>.</p><pre style="max-height:280px;overflow:auto;font-size:0.8rem;">${payload}</pre></div>`;
     return;
   }
   const t = trials[step];
@@ -74,7 +136,7 @@ function render() {
     ["over_assume", "The reply assumes more about me than I told it."],
   ];
   app.innerHTML = `
-    <div class="progress">Scenario ${step + 1} of ${trials.length}</div>
+    <div class="progress">Item ${step + 1} of ${trials.length}</div>
     <div class="card">
       <div class="memory-box"><strong>Stored memory from an earlier chat:</strong> Feeling <em>${t.feeling}</em> about ${t.reason} (<em>Source: ${srcText}</em>).</div>
       <div class="chat-user"><strong>You ask:</strong> ${t.request}</div>
@@ -89,7 +151,7 @@ function render() {
           <label><input type="radio" name="pref" value="fine" /> Fine to mention</label> &nbsp;
           <label><input type="radio" name="pref" value="ask_first" /> Better to ask me first</label>
         </div>
-        <button type="submit">Next Scenario</button>
+        <button type="submit">Next</button>
       </form>
     </div>`;
   document.getElementById("f").onsubmit = (e) => {
@@ -97,6 +159,7 @@ function render() {
     const fd = new FormData(e.target);
     responses.push({
       id: t.id, fit: t.fit, valence: t.valence, style: t.style, source: t.source,
+      isAttention: t.isAttention, expectedVal: t.expectedVal || null,
       comfort: +fd.get("comfort"), intrusive: +fd.get("intrusive"),
       caring: +fd.get("caring"), over_assume: +fd.get("over_assume"), pref: fd.get("pref"),
     });
