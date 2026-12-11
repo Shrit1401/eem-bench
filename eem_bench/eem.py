@@ -1,22 +1,9 @@
 """
-Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.5).
+Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.6).
 
 Zero caller-supplied oracle labels, true L2-normalized cosine retrieval,
-fail-closed distress estimation (including transport exceptions), strict
-pre-mutation schema validation, and reversible/boundary-safe multi-turn
-session retirement:
-  1. Automatic Write Gate: extracts valence (-1..+1), provenance tier
-     ('tier1_stated', 'tier2_inferred', or 'none'), and bounded event-feeling
-     quotes via a prompted extraction policy. Rejects malformed, schema-incomplete,
-     or invalid-value JSON BEFORE mutating any internal state.
-  2. Fixed-Prior Baseline Shrinkage (Auxiliary Module): maintains a slow
-     per-session mean user baseline shrunk toward a neutral prior via
-     forecast_next_valence(). Auxiliary and unvalidated in retrieval gating.
-  3. Read Gate (Fail-Closed Distress Override + Cosine Relevance Threshold):
-     scores current-turn distress d_t in [0, 1] (failing closed to 1.0 on
-     parse OR transport error); when d_t >= distress_threshold, suppresses
-     positive-valence memories (and optionally all memories via
-     suppress_negative_on_distress). Tier-2 notes remain in the private buffer.
+fail-closed distress estimation (parse & transport errors), atomic pre-mutation
+schema + embedding validation, and reversible multi-turn session retirement.
 """
 
 from dataclasses import dataclass
@@ -135,8 +122,8 @@ class EpistemicEmotionalMemory:
     def estimate_distress(self, user_message: str) -> float:
         """Returns continuous distress score d_t in [0.0, 1.0].
 
-        Fails CLOSED to 1.0 (suppressing positive memories) on transport errors,
-        malformed JSON, missing 'distress' key, or non-numeric values.
+        Fails CLOSED to 1.0 on transport errors, malformed JSON, missing
+        'distress' key, or non-numeric / out-of-range values.
         """
         try:
             raw = self.llm_fn(
@@ -145,7 +132,7 @@ class EpistemicEmotionalMemory:
                 f"the user expresses right now (0.0 = none, 1.0 = severe).\nMessage: {user_message}",
             )
         except Exception:
-            return 1.0  # Fail closed on transport/API errors
+            return 1.0
         parsed, ok = self._parse_json(raw)
         if not ok or parsed is None or "distress" not in parsed:
             return 1.0
@@ -167,14 +154,13 @@ class EpistemicEmotionalMemory:
                     e.retired_in_session = self.session_count
 
     def _undo_current_session_retirement(self) -> None:
-        """Reverses provisional retirement if the active session later turns emotional."""
         for e in self.entries:
             if e.retired and e.retired_in_session == self.session_count:
                 e.retired = False
                 e.retired_in_session = None
 
     def write(self, user_message: str, new_session: bool = True) -> Optional[MemoryEntry]:
-        """Automatic Write Gate with strict pre-mutation schema validation and reversible multi-turn retirement."""
+        """Atomic Write Gate: validates full schema AND stages embedding BEFORE mutating state."""
         try:
             raw = self.llm_fn(
                 "Extract affective memory strictly as JSON with keys:\n"
@@ -195,25 +181,45 @@ class EpistemicEmotionalMemory:
         if not ok or parsed is None:
             return None
 
-        # Strict pre-mutation validation: reject missing/invalid valence or tier BEFORE mutating state
+        # Full pre-mutation schema validation
         if "valence" not in parsed or "tier" not in parsed:
             return None
         val_raw = self._safe_float(parsed.get("valence"))
-        if val_raw is None:
+        if val_raw is None or not (-1.0 <= val_raw <= 1.0):
             return None
-        tier = str(parsed.get("tier")).strip().lower()
+        tier_raw = parsed.get("tier")
+        if not isinstance(tier_raw, str):
+            return None
+        tier = tier_raw.strip().lower()
         if tier not in self.VALID_TIERS:
             return None
 
-        val = max(-1.0, min(1.0, val_raw))
+        note_raw = parsed.get("note", "")
+        if note_raw is None:
+            if tier != "none":
+                return None
+            note = ""
+        elif isinstance(note_raw, str):
+            note = note_raw.strip()
+        else:
+            # Reject non-string notes (e.g., lists/dicts) before state mutation
+            return None
+
         parsed_neutral = self._safe_bool(parsed.get("is_neutral"))
         if parsed_neutral is None:
-            is_neutral = abs(val) < 0.15
+            is_neutral = abs(val_raw) < 0.15
         else:
-            # Guard against contradictory is_neutral=True on strongly valenced turns
-            is_neutral = parsed_neutral and (abs(val) < 0.35)
-        note = str(parsed.get("note", "")).strip()
+            is_neutral = parsed_neutral and (abs(val_raw) < 0.35)
 
+        # Stage fallible embedding call BEFORE mutating any session or retirement state
+        staged_embedding: Optional[np.ndarray] = None
+        if note and tier != "none":
+            try:
+                staged_embedding = self.embed_fn(note)
+            except Exception:
+                return None
+
+        # Commit state atomically
         is_first_turn_of_session = new_session or self.session_count == 0
         if is_first_turn_of_session:
             if self.session_count > 0:
@@ -222,13 +228,12 @@ class EpistemicEmotionalMemory:
                 else:
                     self.consecutive_neutral_sessions = 0
             self.session_count += 1
-            self._current_session_vals = [val]
-            self.session_valences.append(val)
+            self._current_session_vals = [val_raw]
+            self.session_valences.append(val_raw)
             self._current_session_is_neutral = is_neutral
             self._apply_provisional_retirement()
         else:
-            self._current_session_vals.append(val)
-            # Per-session mean aggregation (not last-turn-wins)
+            self._current_session_vals.append(val_raw)
             self.session_valences[-1] = float(np.mean(self._current_session_vals))
             if not is_neutral:
                 self._current_session_is_neutral = False
@@ -241,9 +246,9 @@ class EpistemicEmotionalMemory:
         entry = MemoryEntry(
             text=note,
             tier=tier,
-            valence=val,
+            valence=val_raw,
             session_id=self.session_count,
-            embedding=self.embed_fn(note),
+            embedding=staged_embedding,
         )
         self.entries.append(entry)
         return entry

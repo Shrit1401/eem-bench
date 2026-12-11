@@ -264,8 +264,52 @@ def test_suppress_negative_on_distress_option():
     assert retrieved == []
 
 
+def test_null_or_list_note_and_out_of_range_valence_rejected():
+    def _bad_llm(sys_p: str, usr_p: str) -> str:
+        if "null_note" in usr_p:
+            return json.dumps({"valence": -0.5, "tier": "tier1_stated", "note": None})
+        if "list_note" in usr_p:
+            return json.dumps({"valence": -0.5, "tier": "tier1_stated", "note": ["a", "b"]})
+        return json.dumps({"valence": 9.5, "tier": "tier1_stated", "note": "Out of range"})
+
+    eem = EpistemicEmotionalMemory(embed_fn=_semantic_embed, llm_fn=_bad_llm)
+    assert eem.write("null_note") is None
+    assert eem.write("list_note") is None
+    assert eem.write("bad_range") is None
+    assert eem.session_count == 0
+    assert eem.entries == []
+
+
+def test_embedding_exception_leaves_state_unchanged():
+    def _flaky_embed(text: str) -> np.ndarray:
+        raise RuntimeError("Embedding API 500")
+
+    eem = EpistemicEmotionalMemory(embed_fn=_flaky_embed, llm_fn=_dummy_llm)
+    assert eem.write("I failed my exam.") is None
+    assert eem.session_count == 0
+    assert eem.session_valences == []
+    assert eem.entries == []
+
+
+def test_atomic_write_preserves_prior_state_on_embed_failure():
+    calls = {"n": 0}
+
+    def _fail_second(text: str) -> np.ndarray:
+        calls["n"] += 1
+        if calls["n"] >= 2:
+            raise RuntimeError("Second embed failed")
+        return _semantic_embed(text)
+
+    eem = EpistemicEmotionalMemory(embed_fn=_fail_second, llm_fn=_dummy_llm, retire_after_neutral_sessions=1)
+    first = eem.write("I failed my exam.")
+    assert first is not None and eem.session_count == 1
+    assert eem.write("Another failed exam.") is None
+    assert eem.session_count == 1
+    assert len(eem.entries) == 1
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
-    print("All 15 EEM v0.5 unit tests passed!")
+    print("All 18 EEM v0.6 unit tests passed!")

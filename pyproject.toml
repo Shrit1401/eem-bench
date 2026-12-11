@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eem-bench"
-version = "0.5.0"
+version = "0.6.0"
 description = "Epistemic Emotional Memory (EEM) drop-in middleware and affective distortion benchmark suite."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Shrit Shrivastava"}]
 dependencies = ["numpy>=1.24"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.setuptools.packages.find]
 where = ["."]

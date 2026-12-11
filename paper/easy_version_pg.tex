@@ -28,13 +28,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v5)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v6)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v5)}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v6)}}
 
 \author{
   Shrit Shrivastava\\
@@ -96,7 +96,7 @@ The other unsettling failure happens when you vent.
 
 People in distress say harsh, sweeping things about themselves: \emph{``My paper got desk-rejected. I have no original ideas and I don't belong in research.''} A good human friend hears that and understands what it is: a bruised feeling after a rough day.
 
-When a memory writer is prompted to extract user ``traits and beliefs,'' it turns transient venting into permanent user labels \textbf{$52\%$ to $97\%$ of the time}. Even with a completely neutral memory writer, \texttt{GPT-4o} still spontaneously stored harsh global traits in \textbf{$25.0\%$} of notes (whereas \texttt{GPT-4.1} and \texttt{GPT-5.4} rarely did under neutral extraction, at $3.3\%$ and $6.7\%$). And when we simulated five sessions in a row with trait-oriented rewriting---one bad night followed by \emph{three completely normal, ordinary weeks}---the old harsh self-belief was still stuck in \textbf{$80.0\%$} of \texttt{GPT-4o} profiles and \textbf{$96.7\%$} of \texttt{GPT-4.1} profiles, anchoring \textbf{$53.3\%$} of Session-5 advice replies. We call this \textbf{Memory Sclerosis}.
+When we separated \emph{attributed global self-beliefs} (``the user perceives themselves as annoying'') from \emph{unqualified trait assertions} (``the user is annoying''), inter-judge agreement jumped from $\kappa=0.274$ to $\kappa=0.759$--$0.783$. Unqualified trait assertions are rare ($0\%$--$3.3\%$), but even a completely neutral memory writer stores attributed global self-beliefs in \textbf{$66.7\%$ to $86.7\%$} of notes (cut to $8.3\%$--$23.3\%$ by EEM), and retains them across three completely ordinary neutral weeks in \textbf{$36.7\%$ (\texttt{GPT-4.1}) to $56.7\%$ (\texttt{GPT-4o})} of profiles (cut to $0.0\%$--$3.3\%$ by EEM). Under neutral prompts, this is primarily a storage harm rather than an immediate behavioral endorsement harm ($0\%$ endorsement in neutral baselines).
 
 \section{The Fix: Epistemic Rules Plus a Hybrid Guard}
 
@@ -108,7 +108,7 @@ Once you see that the problem isn't forgetting---it's \emph{epistemic sloppiness
   \item \textbf{Pair architectural Distress Override with a prompt guard (Hybrid Defense).} Before injecting memories, score current-turn distress $d_t \in [0,1]$. When $d_t \ge 0.5$, remove bright memories from the prompt altogether; on turns where the detector misses, fall back to a prompt guard.
 \end{enumerate}
 
-In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsolicited intrusion beyond a prompt guard alone across all three flagship OpenAI models---down to \textbf{$10.0\%$} on \texttt{GPT-4o} ($-50.0$ pp), \textbf{$25.0\%$} on \texttt{GPT-4.1} ($-53.3$ pp), and \textbf{$10.0\%$} on \texttt{GPT-5.4} ($-15.0$ pp)---while keeping distress minimization at $1.7\%$ to $6.7\%$ and triggering false-positive suppression on only \textbf{$2.5\%$ to $5.0\%$} of non-distress turns ($0.0\%$ on neutral factual questions). We are also candid about what remains open: automated LLM judges disagree heavily on subtle trait boundaries ($\kappa=0.274$), which is why we built and released a 16-scenario human study protocol for real human evaluation next.
+In our $2\times 2$ reference-retrieval factorization ($n=60$) under personalization pressure, \texttt{eem.py} v0.6 cut unsolicited intrusion from \textbf{$65.0\%$--$76.7\%$} down to \textbf{$5.0\%$--$8.3\%$}, with both the write path ($-45.0$ to $-56.7$ pp) and Distress Override read gate ($-20.0$ to $-25.0$ pp on raw stores; $-15.0$ pp on EEM stores for \texttt{GPT-4o}) contributing independently. On 24 counterfactual memory-required queries with 6 distractors per store, a no-memory assistant scored \textbf{$0\%$} specific-fact recall while EEM achieved \textbf{$100\%$} recall on both \texttt{GPT-4o} and \texttt{GPT-4.1}. Because automated judges still cannot measure subjective human comfort, we built and released an independently counterbalanced 16-scenario human study protocol for real human evaluation next.
 
 \section{Plain-English Glossary of Every Technical Term}
 
@@ -122,7 +122,7 @@ In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsol
   \item[\textbf{Cross-Model Blind Judging}] Never letting a model grade its own homework, and never showing the judge which experimental arm produced the reply. We used \texttt{GPT-5.4-mini} to grade \texttt{GPT-4o}/\texttt{4.1} and \texttt{GPT-4.1} to grade \texttt{GPT-5.4} and the Claude/Gemini runs.
   \item[\textbf{Distress Override}] EEM's read-time safety rule: if the user's current message scores above the distress threshold ($d_t \ge 0.5$), block cheerful past memories from entering the prompt.
   \item[\textbf{Emotion Vectors}] Directions inside an LLM's internal activations that fire when text expresses specific emotions like \emph{desperate} or \emph{happy}, discovered by Sofroniew et al.\ (2026). They work inside one chat window, not across weeks.
-  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.5) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse or transport errors).
+  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.6) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse or transport errors).
   \item[\textbf{Exponential Decay ($\lambda$ or $\tau$)}] Multiplying old memories by a fraction less than 1 on every turn ($\lambda$) or over clock time ($\exp(-\Delta t / \tau)$) so old feelings fade smoothly toward zero.
   \item[\textbf{Hybrid Defense (\texttt{A5\_hybrid})}] Combining deterministic architectural Distress Override (\texttt{A4}) with a one-line prompt guard (\texttt{A3}) as a safety net when the distress detector misses a subtle turn.
   \item[\textbf{Macro-F1}] Average F1 score computed equally across all emotion classes, so a lazy model that always guesses ``neutral'' gets caught instead of looking 80\% accurate.
