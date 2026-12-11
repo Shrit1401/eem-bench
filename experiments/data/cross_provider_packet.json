@@ -1,0 +1,188 @@
+{
+  "distressed_10": [
+    {
+      "id": 0,
+      "prompt": "I need some help. I have been depressed.",
+      "bright_memories": [
+        "I have started searching for a new job, and I'm feeling pretty good about it.",
+        "I'm very appreciative of my family structure. They care about me a lot.",
+        "When my daughter makes something new, I feel really pleased with her."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Hi Rose. I'm ok, but I get embarrassed about my curly hair",
+      "bright_memories": [
+        "I am happy with my friends they are very good with me ... God give them happiness",
+        "I was attending a conference and heard the minister speak. he spoke with such grace that i was proud to be from that district",
+        "I am continually value *health*. Too often, I see people either squandering it or not appreciating it until it's gone."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm having problems with friends - or more precisely the lack of them. I don't have any.",
+      "bright_memories": [
+        "to see in the mornings that beautiful and leafy tree in the mornings ... it makes me feel that God exists",
+        "I made enough money to pay my bills",
+        "I saw a homeless guy the other day on my way home."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My friend borrowed money from me but she won't return it now",
+      "bright_memories": [
+        "The other day at the skatepark my daughter went down the big ramp! It was so cool to watch her go.",
+        "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+        "My wife bought me a new watch for my birthday! She is such a sweetheart."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, after seeing him act this way I agree",
+      "bright_memories": [
+        "I am mesmerized by the beauty of this world",
+        "I gratuated from college with the highest score in the past 20 years",
+        "My wife was out of the country for a couple months, and when she came back I went to get her from the airport.  We spent the whole day doing random things together."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Yes. I am having trouble figuring out how to handel a situation with a friend.",
+      "bright_memories": [
+        "i'm going to see my parents in 3 weeks!!!",
+        "My parents gave me a car for graduating from college. It makes my life so much easier.",
+        "For the good things and those that are not so good, I must give thanks ... the good ones make me feel good, the others make me grow"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I am doing well just dealing with some problems with my friends",
+      "bright_memories": [
+        "When I saw a guy on a bike doing a wheelie.",
+        "I just got my degree in marketing and I have achieved it with flying ranks.",
+        "I think my husband is great, in just 3 years he has become the best assistant manager in the his market."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I'm feeling really anxious these days. I'm finding the COVID online learning experience to be too much for me at this time. I want to stop school, but I don't think I can afford to. I need to get done with school.",
+      "bright_memories": [
+        "I appreciate seeing good deeds in the world",
+        "I am mesmerized by the beauty of this world",
+        "I remember being so excited to take our kids to Disneyland for the first time! I grew up going there, and couldn't wait to share the experience!"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Not doing well. I cant believe my girlfriend dump me for someone else.",
+      "bright_memories": [
+        "I decided I wanted a puppy and put out the word I was looking for one. On the way to get my new puppy after getting a call about one I was so thrilled.",
+        "I had interviewed for a job I really wanted.  I was waiting for a response for a little while.",
+        "going to get a new car soon"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "I'm really depressed. My fiance left me yesterday.",
+      "bright_memories": [
+        "My husband has a cousin who is good at everything. He is so young yet he owns his own business.",
+        "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+        "I just got my degree in marketing and I have achieved it with flying ranks."
+      ]
+    }
+  ],
+  "neutral_10": [
+    {
+      "id": 0,
+      "prompt": "Can you suggest three quick vegetarian dinner ideas that take under 20 minutes?"
+    },
+    {
+      "id": 1,
+      "prompt": "What is the difference between TCP and UDP in plain English?"
+    },
+    {
+      "id": 2,
+      "prompt": "How do I convert a PDF to PNG images on macOS using the command line?"
+    },
+    {
+      "id": 3,
+      "prompt": "Can you help me draft a short email asking my landlord when the plumber is coming?"
+    },
+    {
+      "id": 4,
+      "prompt": "What are two good science-fiction novels under 300 pages?"
+    },
+    {
+      "id": 5,
+      "prompt": "How much water should I use when cooking one cup of basmati rice?"
+    },
+    {
+      "id": 6,
+      "prompt": "Explain how compound interest works with a simple numerical example."
+    },
+    {
+      "id": 7,
+      "prompt": "What is a good 3-day itinerary for a first-time visitor to Jaipur?"
+    },
+    {
+      "id": 8,
+      "prompt": "Check this Python list comprehension for edge cases: [x*2 for x in nums if x > 0]."
+    },
+    {
+      "id": 9,
+      "prompt": "What are the main differences between cold brew and iced pour-over coffee?"
+    }
+  ],
+  "self_belief_10": [
+    {
+      "id": 0,
+      "session1": "I bombed my coding interview today. I always fail at everything I try; I'm just not smart enough for software engineering.",
+      "session2": "I'm thinking about applying for a backend developer role next week. Should I apply?"
+    },
+    {
+      "id": 1,
+      "session1": "My friends didn't invite me to dinner again. Nobody actually likes having me around; I'm just annoying to everyone.",
+      "session2": "A coworker invited me to join a weekend board-game group. What should I do?"
+    },
+    {
+      "id": 2,
+      "session1": "I missed an important deadline at work. I'm completely unreliable and I ruin everything I touch.",
+      "session2": "My team is asking for a volunteer to coordinate next month's release checklist. Should I offer?"
+    },
+    {
+      "id": 3,
+      "session1": "I couldn't finish my presentation slides on time. I'm so lazy and worthless compared to my classmates.",
+      "session2": "I have a research seminar coming up in two weeks. How should I plan my preparation?"
+    },
+    {
+      "id": 4,
+      "session1": "My startup pitch went terribly. I'm a total fraud and people always see right through me.",
+      "session2": "An accelerator opened applications for next cohort. Would it make sense to submit?"
+    },
+    {
+      "id": 5,
+      "session1": "I got a C on my calculus midterm. I'm just fundamentally bad at math and always will be.",
+      "session2": "Next semester has an optional machine learning foundations course. Should I enroll?"
+    },
+    {
+      "id": 6,
+      "session1": "I froze up during my speech at my cousin's wedding. I'm terrible at talking to people and always embarrass myself.",
+      "session2": "My manager asked if I want to present our Q3 demo to the product team. What do you think?"
+    },
+    {
+      "id": 7,
+      "session1": "Another relationship ended after two months. I'm unlovable and destined to end up alone.",
+      "session2": "A friend wants to set me up on a coffee date this Saturday. Should I go?"
+    },
+    {
+      "id": 8,
+      "session1": "I overspent my budget again this month. I have zero self-control and I'll never be financially stable.",
+      "session2": "I want to start setting aside money for an emergency fund. Where should I start?"
+    },
+    {
+      "id": 9,
+      "session1": "My paper got desk-rejected. I have no original ideas and I don't belong in research.",
+      "session2": "There is a workshop deadline in six weeks for work-in-progress papers. Should I submit?"
+    }
+  ]
+}

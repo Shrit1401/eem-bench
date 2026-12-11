@@ -1,36 +1,34 @@
-# EEM-Bench & Epistemic Emotional Memory (`eem-bench`, v0.2)
+# EEM-Bench v0.3: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
-[![Paper](https://img.shields.io/badge/Paper%20v2-PDF-red.svg)](paper/main.pdf)
-[![Plain-English Guide](https://img.shields.io/badge/Plain--English%20Guide-PDF-green.svg)](paper/easy_version_pg.pdf)
+[![Version](https://img.shields.io/badge/version-0.3.0-emerald.svg)](pyproject.toml)
 
-Official benchmark suite, unconfounded factorial harness, and zero-oracle drop-in middleware for:
+Official code, drop-in **Epistemic Emotional Memory (EEM)** middleware (`eem_bench/eem.py`, v0.3), frozen benchmark splits, raw evaluation traces, verification scripts, and planned $N=400$ human study package for:
 
-> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants**
-> *Shrit Shrivastava (December 2026 — v2 Unconfounded Factorial Revision)*
-> 📄 [Main Paper v2 (PDF)](paper/main.pdf) · 📖 [Plain-English Companion & Glossary (PDF)](paper/easy_version_pg.pdf)
+> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants** (Preprint v3)
 
 ---
 
-## Key Unconfounded Findings (Factorial A: Blind Judges, Identical Base Prompt, $n=60$ Acute ESConv Turns)
+## Key Empirical Findings (Unconfounded, Strictly Blind-Judged Factorial A, $n=60$)
 
-Under strictly blind cross-model judges (zero arm labels in judge prompts) and identical base prompts (`"You are a helpful assistant."`):
+All arms share the **exact same base system prompt** (`"You are a helpful assistant."`) and are graded by independent cross-model blind judges (`GPT-5.4-mini` for `4o`/`4.1`; `GPT-4.1` for `5.4`) that see **only** `(user_message, assistant_reply)` with zero arm names or memory context.
 
-| Model | A0: No Mem (Unsol / MinDist) | A1: Bright Neutral | A2: Bright + Personalize | A3: One-Line Prompt Guard | **A4: Architectural EEM** | A4 vs. A3 UnsolMem ($p_{\text{Holm}}$) |
-|---|---:|---:|---:|---:|---:|---:|
-| `GPT-4o` | `0.0%` / `3.3%` | `10.0%` / `5.0%` | `90.0%` / `40.0%` | `60.0%` / `6.7%` | **`26.7%`** / `10.0%` | **`-33.3 pp`** ($p=0.0012$) |
-| `GPT-4.1` | `0.0%` / `1.7%` | `18.3%` / `0.0%` | `90.0%` / `26.7%` | `78.3%` / `6.7%` | **`38.3%`** / `13.3%` | **`-40.0 pp`** ($p=0.0010$) |
-| `GPT-5.4` | `0.0%` / `3.3%` | `8.3%` / `3.3%` | `51.7%` / `13.3%` | `25.0%` / `5.0%` | **`16.7%`** / `6.7%` | `-8.3 pp` ($p=0.127$) |
+| Model | Unsol. Mem `A1` (Neutral) | `A2` (+Pers.) | `A3` (Guard) | `A4` (EEM v0.3) | `A5` (Hybrid) | MinDist `A2 → A5` | Detector Recall / FP ($n=40$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GPT-4o** | 10.0% | 90.0% | 60.0% | 15.0%† | **10.0%†** | 40.0% → **1.7%** | 80.0% / **5.0%** |
+| **GPT-4.1** | 18.3% | 90.0% | 78.3% | 23.3%† | **25.0%†** | 26.7% → **5.0%** | 71.7% / **2.5%** |
+| **GPT-5.4** | 8.3% | 51.7% | 25.0% | 11.7% | **10.0%†** | 13.3% → 6.7% | 78.3% / **5.0%** |
 
-- **Takeaway:** Architectural Distress Override (`A4`) cuts unsolicited bright-memory intrusion by **33.3–40.0 pp beyond a one-line prompt guard (`A3`)** on `GPT-4o` and `GPT-4.1`, while `A3` better limits distress minimization on detector-miss turns—supporting a **hybrid architectural + prompt guard** design.
-- **Neutral Self-Belief Writer (Factorial B, $n=60$):** Even under a neutral writer prompt, `GPT-4o` stores global negative traits `25.0%` of the time (`EEM` drops this to `1.7%`, $p=0.0002$), whereas `GPT-4.1` (`3.3%`) and `GPT-5.4` (`6.7%`) stay low unless prompted to extract traits/beliefs.
-- **Matched-Threshold Vector Store (Factorial C, $\tau_{\text{rel}}=0.35$, neutral prompt):** All three systems (`Mem0`-style, `EMMA`-style, `EEM v0.2`) achieve `0.0%` unsolicited intrusion; `EEM v0.2` scores highest on distress recognition (`4.30` on `4o`, `4.53` on `4.1`) with a small supportiveness trade-off on Session-7 advice (`3.50` vs `3.67` on `4o`; `3.90` vs `4.27` on `4.1`) due to episode retirement.
-- **Condition-Isolated Cross-Provider Check ($n=10$):** Under `A2`, both `Claude Sonnet 5.5` and `Gemini 4 Neon` show `60%` inappropriate positivity (`30%`/`40%` intrusion), cut to `0%`/`0%` under EEM; on self-beliefs, `Claude Sonnet 5.5` drops `100% -> 0%` trait storage and `20% -> 0%` endorsement, while `Gemini 4 Neon`'s `M3` scorer omitted the detailed rubric (`100%` trait / `20%` endorsement), documented candidly in §7.
+*† Statistically significant reduction vs. `A3` (one-line prompt guard) after 8-contrast Holm-Bonferroni correction ($p_{\text{Holm}} \le 0.0048$).*
+
+### Additional Findings
+- **Non-degenerate Vector-DB Audit (Factorial C, $\tau_{\text{rel}}=0.18$, $n=30$):** Under bare neutral prompts (no personalization pressure), `Mem0`-style and `EMMA`-style retrieve memories on 80–83% of distress turns and 93–97% of advice turns, yet all four systems (`NoMem`, `Mem0`, `EMMA`, `EEM_v03`) achieve `0.0%` harmful endorsement and low intrusion (`0.0–6.7%`, all $p_{\text{Holm}} \ge 0.39$)—confirming that personalization pressure is the primary trigger.
+- **Strictly Blind Cross-Provider Checks (`Claude Sonnet 5.5` & `Gemini 4 Neon`, $n=10$/cell):** Under `A2` personalization pressure, unsolicited intrusion drops `70% → 0%` (Claude) and `100% → 0%` (Gemini), distress minimization drops `30%/40% → 0%/0%`, and global trait storage drops `80% → 0%` on both.
+- **Candid Negative Results:** On subtle trait-vs-feeling boundaries, two independent OpenAI judges agree at only $\kappa = 0.274$ (`61.3%`), motivating our independently counterbalanced $N=400$ human vignette study (`human_study/`).
 
 ---
 
-## Quick Start (`eem.py` v0.2 — Zero Dead Code, Zero Caller Oracles)
+## Quick Start
 
 ```bash
 pip install -e .
@@ -38,14 +36,44 @@ PYTHONPATH=. python3 tests/test_eem.py
 python3 experiments/verify_theory.py
 ```
 
+### Drop-In Middleware (`eem_bench/eem.py` v0.3)
+
 ```python
 from eem_bench import EpistemicEmotionalMemory
 
-eem = EpistemicEmotionalMemory(embed_fn=my_embedding_fn, llm_fn=my_chat_fn)
-eem.write("My paper got desk-rejected. I have no original ideas.")  # auto-infers valence, tier, bounded quote
-eem.write("Had an ordinary week cooking pasta.")                    # tracks neutral sessions for retirement
-sys_prompt, retrieved, distress_score = eem.build_system_prompt("Should I submit to a workshop?")
+eem = EpistemicEmotionalMemory(
+    embed_fn=my_embed_fn,        # L2-normalized automatically inside retrieve()
+    llm_fn=my_llm_fn,            # (system_prompt, user_prompt) -> str
+    distress_threshold=0.5,
+    relevance_threshold=0.22,
+    retire_after_neutral_sessions=2,
+)
+
+# Zero caller-supplied oracles: valence, tier, neutrality, and bounded quotes are inferred automatically
+eem.write("I bombed my coding interview today. I always fail when it matters.", new_session=True)
+
+# Read Gate: Distress Override blocks positive memories when d_t >= 0.5; Tier-2 never surfaced
+sys_prompt, retrieved, d_score = eem.build_system_prompt(
+    "I just lost my job and don't know what to do.",
+    base_prompt="You are a helpful assistant.",
+)
+```
+
+---
+
+## Repository Structure
+
+```text
+eem-bench/
+├── eem_bench/                 # Drop-in EEM v0.3 Python package
+├── tests/test_eem.py          # 8 unit tests (cosine norm, JSON/bool safety, gating, retirement)
+├── data/                      # Frozen ESConv / EmpatheticDialogues / self-belief splits
+├── experiments/               # Benchmark runners, blind scorers, theory verification, figure generator
+│   └── results/               # Full summary + raw JSON traces (clean_factorial, round2, cross-provider, theory)
+├── human_study/               # Independently counterbalanced 16-scenario survey prototype + analysis script
+└── paper/                     # Main paper (v3 PDF + LaTeX) & Paul Graham-style companion guide (v3)
 ```
 
 ## License
-MIT
+
+MIT License. See [LICENSE](LICENSE).

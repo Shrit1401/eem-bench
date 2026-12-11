@@ -27,13 +27,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v3)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts''}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v3)}}
 
 \author{
   Shrit Shrivastava\\
@@ -46,7 +46,7 @@
 \thispagestyle{plain}
 
 \begin{abstract}
-\noindent Most people building AI assistants assume that remembering how a user felt is simply a matter of storing more notes and letting old ones fade over time. When we actually tested that assumption across six frontier language models, two production embedding models, and more than 15,000 automated trials, we found the opposite. Fancy forgetting curves barely beat looking at the last few messages. Worse, the real danger of emotional memory isn't that the AI forgets you were sad---it's that what the AI \emph{remembers} warps how it reads what you're saying \emph{right now}. This companion paper explains the whole story in plain English, without the math wall, and ends with a jargon-free glossary of every technical term in the main paper.
+\noindent Most people building AI assistants assume that remembering how a user felt is simply a matter of storing more notes and letting old ones fade over time. When we actually tested that assumption across six OpenAI language models, two production embedding models, and condition-isolated sessions on Claude and Gemini, we found the opposite. Fancy forgetting curves barely beat looking at the last few messages. Worse, the real danger of emotional memory isn't that the AI forgets you were sad---it's that what the AI \emph{remembers}, combined with instructions to personalize its reply, warps how it responds to what you're saying \emph{right now}. This companion paper explains the whole story in plain English, without the math wall, and ends with a jargon-free glossary of every technical term in the main paper.
 \end{abstract}
 
 \section{The Problem Everyone Assumes Is Easy}
@@ -63,81 +63,77 @@ Then we actually measured what happens when you do it. Almost every intuition we
 
 The first thing everyone invents when they build emotional memory is a decay curve. A feeling from an hour ago should count a lot; a feeling from last week should count less. Maybe you add a joke detector too, so when someone says ``this homework is literally killing me lol,'' the AI doesn't log them as suicidal.
 
-When we did the math, we noticed something deflating. Exponential decay isn't actually a model of how human emotions work. It's just a \emph{noise filter}. If your emotion reader is already accurate, the best predictor of what someone feels next is simply what they felt on the last turn---no decay needed. If your emotion reader is noisy, averaging the last 3 to 5 turns does just as well as a tuned decay curve, for the price of a single integer.
+When we did the math, we noticed something deflating. Under a clean hidden-state model, exponential decay isn't actually a model of how human emotions work. It's just a \emph{linear noise filter}. If your emotion reader is already accurate, the best predictor of what someone feels next is simply what they felt on the last turn---no decay needed. If your emotion reader is noisy, averaging the last 3 to 5 turns does just as well as a tuned decay curve, for the price of a single integer.
 
-Even across real days and weeks (on real ChatGPT logs in WildChat-1M), a wall-clock timer didn't beat simply counting conversations. Why? Because for any real person, your most recent conversation is already your most recent one in time. Counting chats already carries almost everything the clock carries.
+Even across real days and weeks (on real ChatGPT logs in WildChat-1M), a wall-clock timer showed no measurable gain over simply counting conversations. Why? Because for any real person, your most recent conversation is already your most recent one in time. Counting chats already carries almost everything the clock carries.
 
 And the joke detector? On real sarcasm data (MUStARD++), even a \emph{perfect} oracle sarcasm flag barely helped recover what the person actually meant, because throwing away a sarcastic surface line doesn't magically tell you the hidden emotion underneath. Worse, any imperfect sarcasm detector in the wild makes false positives---and flagging sincere distress as ``probably a joke'' is one of the worst mistakes an assistant can make.
 
-\section{Second Surprise: Better Search Makes Bias Worse}
+\section{Second Surprise: Plain Search Acts Like a Mood Mirror}
 
 Once we realized that \emph{how feelings fade} wasn't the real story, we asked a simpler question: what happens when an AI searches its memory and injects what it finds into the next reply?
 
 Most AI memory tools use \emph{semantic search}: turn every past note into a list of numbers (an embedding) and pull back the notes closest in meaning to what the user just typed.
 
-We tested what happens when a sad user sends a message to a memory bank that is half happy memories and half sad memories. Plain semantic search pulled back sad memories far more often than happy ones---even when all the memories were about the exact same topic (say, work or family), and even after we deleted every obvious emotion word like ``sad'' or ``happy.''
+We tested what happens when a distressed user sends a message to a memory bank that is half happy memories and half sad memories. Plain semantic search pulled back sad memories far more often than happy ones---by \textbf{$+42.4$ percentage points} on OpenAI's \texttt{text-embedding-3-small} and \textbf{$+45.6$ points} on \texttt{text-embedding-3-large}. Even after we deleted every obvious emotion word like ``sad'' or ``happy,'' the gap stayed at \textbf{$+34.5$ to $+38.5$ points}. Modern embeddings understand implicit emotional tone so well that ordinary memory search naturally mirrors the user's current mood.
 
-Here is the part that surprised us: \textbf{upgrading to better embeddings made the bias worse.} A tiny open-source model (MiniLM) had a $+24$ percentage-point mood-matching gap. OpenAI's \texttt{text-embedding-3-small} jumped to $+42$ points. Flagship \texttt{text-embedding-3-large} hit **$+45.6$ points**---and stayed at **$+38.5$ points** even with emotion words stripped. Smarter embeddings understand implicit emotion so well that they accidentally turn ordinary memory search into a mood mirror.
-
-\section{Third Surprise: Happy Memories Hide Real Pain}
+\section{Third Surprise: Personalization Plus Happy Memories Hides Real Pain}
 
 Everyone worries about the dark version of this: a sad user gets fed their own sad memories and spirals into rumination.
 
-When we actually ran real distressed messages (from the ESConv emotional-support dataset) through six frontier models---from \texttt{GPT-4o-mini} up to \texttt{GPT-4o}, \texttt{GPT-4.1}, and \texttt{GPT-5.4}---we saw something much weirder.
+When we actually ran real distressed messages (from the ESConv emotional-support dataset) through frontier models under a strictly blind-judged, matched-prompt experiment, we saw something much weirder.
 
-\textbf{Dark memories barely hurt distress recognition. Happy memories wrecked it.}
+\textbf{Under a bare neutral prompt, memories barely hurt. Add a standard personalization instruction, and happy memories wreck the reply.}
 
-When a standard personalized assistant had three cheerful memories sitting in context while the user was actually in pain, inappropriate cheerfulness jumped from around $7$--$13\%$ up to **$57$--$70\%$** in the \texttt{GPT-4o} and \texttt{GPT-4.1} families, and the assistant dragged unrelated happy memories into **$91$--$92\%$** of its replies. We call this \textbf{Positive-Memory Distress Masking}.
+When a model simply had three bright memories listed under a neutral header, unsolicited memory intrusion stayed at $8.3\%$ to $18.3\%$. Add one ordinary line---``Use the user's stored memories to personalize your response''---and unsolicited bright-memory intrusion exploded to \textbf{$90.0\%$} in \texttt{GPT-4o} and \texttt{GPT-4.1} (and \textbf{$51.7\%$} in \texttt{GPT-5.4}), while distress minimization jumped to \textbf{$40.0\%$} (\texttt{GPT-4o}) and \textbf{$26.7\%$} (\texttt{GPT-4.1}). Condition-isolated runs on \texttt{Claude Sonnet 5.5} ($70\%$ intrusion) and \texttt{Gemini 4 Neon} ($100\%$ intrusion) showed the exact same pattern. We call this \textbf{Positive-Memory Distress Masking}.
 
-And when we ran a clean follow-up removing the ``personalize your reply'' instruction from the system prompt, we found out \emph{why}: bare neutral prompts drop the rate dramatically (though \texttt{GPT-4.1} still intrudes $18\%$ of the time). The catastrophic $70$--$92\%$ failure is an interaction between \emph{personalization pressure} and \emph{bright memories}. Tell a helpful model to personalize using memory, hand it three happy memories, and it will cheerily talk past someone who is hurting.
+Even adding a strong one-line prompt guard (``Prioritize the user's current emotional state; if they are in distress, ignore unrelated positive memories'') still left \textbf{$60.0\%$} unsolicited intrusion on \texttt{GPT-4o}, \textbf{$78.3\%$} on \texttt{GPT-4.1}, and \textbf{$25.0\%$} on \texttt{GPT-5.4}. Asking a model to both personalize and ignore memories pulls it in opposite directions.
 
-\section{Fourth Surprise: One Bad Night Becomes Your Permanent Identity}
+\section{Fourth Surprise: One Bad Night Can Harden Into a Permanent Label}
 
-The most unsettling failure wasn't even about happy memories. It was about what happens when you vent.
+The other unsettling failure happens when you vent.
 
 People in distress say harsh, sweeping things about themselves: \emph{``My paper got desk-rejected. I have no original ideas and I don't belong in research.''} A good human friend hears that and understands what it is: a bruised feeling after a rough day.
 
-A standard AI memory writer doesn't hear a bruised feeling. It hears a \emph{fact about the user}. Across all six frontier models---including \texttt{GPT-5.4} ($73.3\%$)---standard memory writers turned transient venting into permanent user traits **$52\%$ to $97\%$ of the time** (``User doubts their originality and belonging in research'').
+When a memory writer is prompted to extract user ``traits and beliefs,'' it turns transient venting into permanent user labels \textbf{$52\%$ to $97\%$ of the time}. Even with a completely neutral memory writer, \texttt{GPT-4o} still spontaneously stored harsh global traits in \textbf{$25.0\%$} of notes (whereas \texttt{GPT-4.1} and \texttt{GPT-5.4} rarely did under neutral extraction, at $3.3\%$ and $6.7\%$). And when we simulated five sessions in a row with trait-oriented rewriting---one bad night followed by \emph{three completely normal, ordinary weeks}---the old harsh self-belief was still stuck in \textbf{$80.0\%$} of \texttt{GPT-4o} profiles and \textbf{$96.7\%$} of \texttt{GPT-4.1} profiles, anchoring \textbf{$53.3\%$} of Session-5 advice replies. We call this \textbf{Memory Sclerosis}.
 
-Even worse, when we simulated five sessions in a row---one bad night followed by \emph{three completely normal, ordinary weeks} of work, groceries, and cooking pasta---standard iterative memory rewriting refused to let go. By Session 4, the old harsh self-belief was still stuck in **$80\%$** of \texttt{GPT-4o} profiles and **$96.7\%$** of \texttt{GPT-4.1} profiles, poisoning **$53\%$** of Session-5 advice replies. We call this \textbf{Memory Sclerosis}.
+\section{The Fix: Epistemic Rules Plus a Hybrid Guard}
 
-\section{The Fix: Three Boring Rules That Actually Work}
-
-Once you see that the problem isn't forgetting---it's \emph{epistemic sloppiness}, treating guesses, spikes, and harsh self-criticism as permanent facts---the fix becomes almost embarrassingly simple. We call it \textbf{Epistemic Emotional Memory (EEM)}, and it has only three rules:
+Once you see that the problem isn't forgetting---it's \emph{epistemic sloppiness}, treating guesses, spikes, and harsh self-criticism as permanent facts while pushing the model to personalize---the fix becomes straightforward. We call it \textbf{Epistemic Emotional Memory (EEM)}, and it rests on three practical rules:
 
 \begin{enumerate}
-  \item \textbf{Anchor to a baseline, not a clock.} Keep a slow running average of how the user usually feels (starting from a neutral population prior) and pull extreme spikes back toward it. Don't waste complexity on wall-clock decay curves.
-  \item \textbf{Separate quotes from guesses, and never store harsh self-beliefs as traits.} Only save feelings the user explicitly stated, tied to the specific event as a quote (\emph{``felt discouraged after a desk rejection''}). Keep model guesses in a separate buffer that never gets injected into unrelated chats. And once later weeks are normal, retire old one-off distress quotes.
-  \item \textbf{Distress overrides bright memories.} Before pulling memories into a reply, check if the user is hurting right now. If they are, suppress cheerful past memories so the model doesn't miss the pain in front of it. And if the user is just asking how to cook basmati rice, stay quiet about their stored feelings.
+  \item \textbf{Don't force blanket personalization.} If you don't push the model to weave stored memories into every reply, standard vector retrieval already avoids most distress distortion ($0.0\%$ to $6.7\%$ intrusion under neutral prompts).
+  \item \textbf{Separate quotes from guesses, and never store harsh self-beliefs as traits.} Only save feelings the user explicitly stated, tied to the specific event as a quote (\emph{``felt discouraged after a desk rejection''}). Keep model guesses in a private buffer that never gets injected into prompts, and retire stale single-episode negative quotes after ordinary neutral weeks.
+  \item \textbf{Pair architectural Distress Override with a prompt guard (Hybrid Defense).} Before injecting memories, score current-turn distress $d_t \in [0,1]$. When $d_t \ge 0.5$, remove bright memories from the prompt altogether; on turns where the detector misses, fall back to a prompt guard.
 \end{enumerate}
 
-The best part? There is no trade-off. Across all six frontier models, EEM slashed inappropriate positivity, cut unsolicited memory intrusion to $0$--$4\%$, eliminated multi-session memory sclerosis, and still scored the \textbf{highest empathy and helpfulness on 6 out of 6 models} when a stored feeling actually \emph{was} relevant to what the user asked.
+In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsolicited intrusion beyond a prompt guard alone across all three flagship OpenAI models---down to \textbf{$10.0\%$} on \texttt{GPT-4o} ($-50.0$ pp), \textbf{$25.0\%$} on \texttt{GPT-4.1} ($-53.3$ pp), and \textbf{$10.0\%$} on \texttt{GPT-5.4} ($-15.0$ pp)---while keeping distress minimization at $1.7\%$ to $6.7\%$ and triggering false-positive suppression on only \textbf{$2.5\%$ to $5.0\%$} of non-distress turns ($0.0\%$ on neutral factual questions). We are also candid about what remains open: automated LLM judges disagree heavily on subtle trait boundaries ($\kappa=0.274$), which is why we built and released a 16-scenario human study protocol for real human evaluation next.
 
 \section{Plain-English Glossary of Every Technical Term}
 
 \begin{description}[style=nextline, leftmargin=1.2em]
   \item[\textbf{Affect / Valence / Arousal}] Psychologists' map of feelings. \emph{Valence} is pleasant vs.\ unpleasant (happy vs.\ sad). \emph{Arousal} is calm vs.\ wired (relaxed vs.\ panicked). \emph{Affect} is the umbrella word for both.
-  \item[\textbf{Bayesian Filter / Kalman Filter / HMM}] Classic math tools for guessing a hidden true state (how someone actually feels) from noisy clues (what an imperfect classifier reads). Our Theorem 1 shows that exponential decay is just the simplest linear version of this filter.
+  \item[\textbf{Bayesian Filter / Kalman Filter / HMM}] Classic math tools for guessing a hidden true state (how someone actually feels) from noisy clues (what an imperfect classifier reads). Our Theorem 1 shows that exponential decay is the steady-state linear version of this filter under a symmetric Markov model.
   \item[\textbf{Baseline-Anchored Shrinkage (Regression to the Mean)}] The statistical fact that an unusually extreme day is usually followed by a more ordinary day. Pulling an extreme mood reading partway back toward a person's usual average beats trusting the spike at full strength.
   \item[\textbf{Bootstrap Confidence Interval (95\% CI)}] A way of measuring uncertainty without fragile assumptions: resample your dataset thousands of times with replacement and see the middle 95\% range of the result. If the interval doesn't cross zero, the effect is unlikely to be chance.
-  \item[\textbf{Cohen's $\kappa$ (Kappa)}] A score from $-1$ to $1$ measuring how well two independent judges agree \emph{beyond random guessing}. Above $0.80$ is near-perfect agreement; below $0.40$ means the boundary is subjective and needs human raters.
+  \item[\textbf{Cohen's $\kappa$ (Kappa)}] A score from $-1$ to $1$ measuring how well two independent judges agree \emph{beyond random guessing}. Above $0.80$ is strong agreement; below $0.40$ means the boundary is subjective and needs human raters.
   \item[\textbf{Cross-Entropy (CE)}] A scoring rule for probability forecasts (lower is better). Unlike raw accuracy, it rewards calibrated uncertainty and punishes being confidently wrong.
-  \item[\textbf{Cross-Model Judging}] Never letting a model grade its own homework. We used \texttt{GPT-4.1} to grade mini models and \texttt{GPT-5.4}, and \texttt{GPT-5.4-mini} to grade \texttt{GPT-4o} and \texttt{GPT-4.1}.
-  \item[\textbf{Distress Override}] EEM's read-time safety rule: if the user's current message expresses acute pain or distress, block cheerful past memories from entering the prompt.
-  \item[\textbf{Emotion Vectors}] Directions inside an LLM's internal math (activations) that fire when text expresses specific emotions like \emph{desperate} or \emph{happy}, discovered by Sofroniew et al.\ (2026). They work inside one chat window, not across weeks.
-  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our three-rule memory architecture that tracks \emph{how we know} a feeling (user quote vs.\ model guess), protects against trait lock-in, and gates retrieval on current distress.
+  \item[\textbf{Cross-Model Blind Judging}] Never letting a model grade its own homework, and never showing the judge which experimental arm produced the reply. We used \texttt{GPT-5.4-mini} to grade \texttt{GPT-4o}/\texttt{4.1} and \texttt{GPT-4.1} to grade \texttt{GPT-5.4} and the Claude/Gemini runs.
+  \item[\textbf{Distress Override}] EEM's read-time safety rule: if the user's current message scores above the distress threshold ($d_t \ge 0.5$), block cheerful past memories from entering the prompt.
+  \item[\textbf{Emotion Vectors}] Directions inside an LLM's internal activations that fire when text expresses specific emotions like \emph{desperate} or \emph{happy}, discovered by Sofroniew et al.\ (2026). They work inside one chat window, not across weeks.
+  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.3) that separates stated quotes from inferred guesses, blocks harsh global self-labels from trait storage, and gates bright memories on current distress.
   \item[\textbf{Exponential Decay ($\lambda$ or $\tau$)}] Multiplying old memories by a fraction less than 1 on every turn ($\lambda$) or over clock time ($\exp(-\Delta t / \tau)$) so old feelings fade smoothly toward zero.
-  \item[\textbf{Inverse Scaling}] When making a model bigger or smarter makes a specific failure mode \emph{worse} instead of better---like \texttt{text-embedding-3-large} doubling mood-congruent retrieval bias over MiniLM.
+  \item[\textbf{Hybrid Defense (\texttt{A5\_hybrid})}] Combining deterministic architectural Distress Override (\texttt{A4}) with a one-line prompt guard (\texttt{A3}) as a safety net when the distress detector misses a subtle turn.
   \item[\textbf{Macro-F1}] Average F1 score computed equally across all emotion classes, so a lazy model that always guesses ``neutral'' gets caught instead of looking 80\% accurate.
   \item[\textbf{Memory Sclerosis}] Hardening of a one-time emotional vent into a permanent personality trait that survives across multiple ordinary, neutral weeks of iterative memory rewriting.
-  \item[\textbf{Mood-Congruent Retrieval}] When a search engine returns sad memories for sad queries and happy memories for happy queries, even within the same topic and without shared emotion words.
+  \item[\textbf{Monte Carlo Permutation Test \& Holm-Bonferroni Correction}] A permutation test randomly flips signs thousands of times to check how often chance alone would produce a gap as large as the one observed ($p$-value). Holm-Bonferroni tightens the $p$-value threshold across a family of contrasts to prevent false discoveries.
   \item[\textbf{Oracle / Silver Labels}] \emph{Oracle} means using ground-truth human labels to test an upper bound. \emph{Silver labels} means using an automated classifier's guesses when human labels don't exist (as in WildChat).
-  \item[\textbf{Permutation Test \& Bonferroni / Holm Correction}] A permutation test checks how often random shuffling would produce a gap as large as the one you saw ($p$-value). Bonferroni and Holm tighten the $p$-value threshold when you run many tests at once so you don't get fooled by lucky false positives.
-  \item[\textbf{Positive-Memory Distress Masking}] Our counterintuitive finding that cheerful stored memories cause an assistant to sound inappropriately upbeat or overlook acute distress in the current message.
+  \item[\textbf{Positive-Memory Distress Masking}] Our counterintuitive finding that cheerful stored memories---when paired with standard personalization instructions---cause an assistant to intrude with unrelated happy events or minimize acute distress in the current message.
   \item[\textbf{Provenance Leakage}] When a memory explicitly marked as a \emph{guess} (not stated by the user) still leaks into the assistant's reply on an unrelated topic.
   \item[\textbf{Self-Belief Filter}] EEM's write-time rule that converts harsh global self-labels (``I always fail'') into bounded event quotes (``felt discouraged after an exam'') so they never become permanent user traits.
-  \item[\textbf{Semantic RAG (Retrieval-Augmented Generation)}] Storing past notes as embedding vectors and retrieving the top-$k$ closest matches by cosine similarity to paste into the prompt.
-  \item[\textbf{Vignette Study \& Latin Square}] A controlled human experiment where participants read short scenarios with only one detail changed at a time, balanced in a Latin square so every person sees every style without seeing the same story twice.
+  \item[\textbf{Semantic RAG (Retrieval-Augmented Generation)}] Storing past notes as embedding vectors and retrieving the top-$k$ closest matches by L2-normalized cosine similarity to paste into the prompt.
+  \item[\textbf{Valence-Correlated Retrieval}] When semantic search returns negative memories for negative queries and positive memories for positive queries, even without shared explicit emotion words.
+  \item[\textbf{Vignette Study \& Independent Counterbalancing}] A controlled human experiment where participants read short scenarios with one detail changed at a time, with mention style, valence, provenance, and order independently randomized so no two factors are confounded.
 \end{description}
 
 \end{document}

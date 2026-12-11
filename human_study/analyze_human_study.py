@@ -3,9 +3,11 @@
 Analysis script for the planned N=400 Human Study (16 scenarios + 2 attention checks).
 
 Implements:
-  - Pre-specified exclusions (failed attention checks, straight-lining, <1/3 median time)
-  - Participant-clustered bootstrap 95% CIs (2,000 resamples)
-  - Exact paired sign-flip permutation tests with Holm-Bonferroni correction across H1-H4
+  - Pre-specified exclusions: failed attention checks (all 4 scales + preference),
+    straight-lining across all 4 scales, and completion time < 1/3 median duration.
+  - Participant-clustered bootstrap 95% CIs (2,000 resamples).
+  - Monte Carlo paired sign-flip permutation tests ((k+1)/(B+1), B=4,999) with
+    Holm-Bonferroni correction across H1-H4.
 """
 
 import json
@@ -53,6 +55,31 @@ def holm_adjust(res: dict) -> dict:
     return res
 
 
+def passed_attention(responses: list) -> bool:
+    attn = [x for x in responses if x.get("isAttention")]
+    if not attn:
+        return False
+    for x in attn:
+        ev = x.get("expectedVal")
+        ep = x.get("expectedPref")
+        if any(x.get(k) != ev for k in ("comfort", "intrusive", "caring", "over_assume")):
+            return False
+        if ep is not None and x.get("pref") != ep:
+            return False
+    return True
+
+
+def is_straight_liner(responses: list) -> bool:
+    substantive = [x for x in responses if not x.get("isAttention")]
+    if not substantive:
+        return True
+    # Exclude if participant gives identical rating across all items on any of the 4 scales
+    for scale in ("comfort", "intrusive", "caring", "over_assume"):
+        if len({x.get(scale) for x in substantive}) <= 1:
+            return True
+    return False
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python3 human_study/analyze_human_study.py <responses.jsonl>")
@@ -62,13 +89,12 @@ def main():
 
     by_pid = defaultdict(list)
     for r in raw_recs:
-        if not r.get("attentionPassed", True):
+        if not passed_attention(r.get("responses", [])):
             continue
         if r.get("durationSec", med_dur) < med_dur / 3.0:
             continue
-        comforts = {x["comfort"] for x in r["responses"] if not x.get("isAttention")}
-        if len(comforts) <= 1:
-            continue  # straight-lining exclusion
+        if is_straight_liner(r.get("responses", [])):
+            continue
         by_pid[r["participantId"]].extend(r["responses"])
 
     out = holm_adjust({

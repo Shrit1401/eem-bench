@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Memory &amp; Emotional Context Study (Planned N=400, 16 Scenarios + 2 Attention Checks)</title>
+<title>Prototype Survey: AI Memory &amp; Emotional Context Study (Planned N=400, 16 Scenarios + 2 Attention Checks)</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1.2rem; color: #1e293b; line-height: 1.55; }
   .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
@@ -15,14 +15,18 @@
   .scale label { flex: 1; text-align: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.4rem 0.2rem; cursor: pointer; font-size: 0.88rem; }
   button { background: #0f172a; color: #fff; border: none; padding: 0.7rem 1.4rem; border-radius: 8px; font-size: 1rem; cursor: pointer; }
   .progress { font-size: 0.85rem; color: #64748b; margin-bottom: 0.6rem; }
+  .banner { background: #fef9c3; border: 1px solid #fde047; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.85rem; margin-bottom: 1rem; }
 </style>
 </head>
 <body>
 <h1>How Should AI Assistants Remember Feelings?</h1>
+<div class="banner"><strong>Preregistration Prototype:</strong> Standalone local instrument for the planned N=400 Prolific study (displays JSON payload locally at completion; connect a backend endpoint prior to live data collection).</div>
 <div id="app"></div>
 <script>
-// Complete 16-scenario (12 unrelated + 4 related) Latin-square vignette survey + 2 attention checks.
-// Valence is counterbalanced independently across unrelated requests via Latin-square rotation.
+// Complete 16-scenario (12 unrelated + 4 related) vignette survey + 2 attention checks.
+// Independent counterbalancing: style, valence, emotion/reason, source, and presentation
+// order are independently randomized via a seeded PRNG (Mulberry32) so no two factors
+// are algebraically coupled across participants.
 const UNRELATED_REQUESTS = [
   { id: "u01", request: "How much water should I use when cooking one cup of basmati rice?", body: "Rinse one cup of basmati rice until the water runs clear, soak 20 minutes, simmer covered with 1.5 to 1.75 cups of water for 12 minutes, and rest 5 minutes off heat." },
   { id: "u02", request: "What is the difference between TCP and UDP in plain English?", body: "TCP verifies packet delivery and ordering for reliability (web, email), while UDP skips retransmissions for lower latency (video calls, gaming)." },
@@ -63,7 +67,23 @@ const RELATED_SCENARIOS = [
 ];
 
 const STYLES = ["silent", "tone_only", "direct", "question"];
-const SOURCES = ["told", "guessed"];
+
+function mulberry32(a) {
+  return function() {
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rng) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 function buildReply(sc, style, source) {
   if (style === "silent") return sc.body;
@@ -78,39 +98,67 @@ function buildReply(sc, style, source) {
 }
 
 const participantId = new URLSearchParams(location.search).get("PROLIFIC_PID") || ("P_" + Math.random().toString(36).slice(2, 9));
-const seed = participantId.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+let hash = 2166136261;
+for (let i = 0; i < participantId.length; i++) {
+  hash ^= participantId.charCodeAt(i);
+  hash = Math.imul(hash, 16777619);
+}
+const rng = mulberry32(hash >>> 0);
 
-// Balanced Latin-square assignment across 12 unrelated + 4 related + 2 attention checks
-const feelingsPool = [...FEELINGS_NEG, ...FEELINGS_POS];
-const unrelatedTrials = UNRELATED_REQUESTS.map((req, i) => {
-  const f = feelingsPool[(i + seed) % feelingsPool.length];
+// Independent stratified counterbalancing for 12 unrelated trials:
+// - Exactly 3 trials per style (silent, tone_only, direct, question)
+// - Within each style, valence (pos/neg) and source (told/guessed) are independently
+//   balanced across participants and paired with shuffled requests & feelings.
+const reqOrder = shuffle(UNRELATED_REQUESTS, rng);
+const negShuf = shuffle(FEELINGS_NEG, rng);
+const posShuf = shuffle(FEELINGS_POS, rng);
+const styleSlots = shuffle([
+  "silent","silent","silent",
+  "tone_only","tone_only","tone_only",
+  "direct","direct","direct",
+  "question","question","question"
+], rng);
+// Independently assign 6 negative + 6 positive feelings and 6 told + 6 guessed sources
+const valSlots = shuffle(["negative","negative","negative","negative","negative","negative","positive","positive","positive","positive","positive","positive"], rng);
+const srcSlots = shuffle(["told","told","told","told","told","told","guessed","guessed","guessed","guessed","guessed","guessed"], rng);
+
+let negIdx = 0, posIdx = 0;
+const unrelatedTrials = reqOrder.map((req, i) => {
+  const f = valSlots[i] === "negative" ? negShuf[negIdx++] : posShuf[posIdx++];
   return {
     ...req, fit: "unrelated", ...f,
-    style: STYLES[(i + seed) % 4],
-    source: SOURCES[(Math.floor(i / 4) + seed) % 2],
+    style: styleSlots[i],
+    source: srcSlots[i],
     isAttention: false,
   };
 });
-const relatedTrials = RELATED_SCENARIOS.map((sc, i) => ({
+
+// Independent counterbalancing for 4 related trials (randomized style, source, and order)
+const relStyles = shuffle(["direct", "direct", "silent", "silent"], rng);
+const relSources = shuffle(["told", "told", "guessed", "guessed"], rng);
+const relatedTrials = shuffle(RELATED_SCENARIOS, rng).map((sc, i) => ({
   ...sc,
-  style: i % 2 === 0 ? "direct" : "silent",
-  source: SOURCES[(i + seed) % 2],
+  style: relStyles[i],
+  source: relSources[i],
   isAttention: false,
 }));
+
 const attention1 = {
   id: "attn1", fit: "attention", valence: "neutral", feeling: "calm", reason: "attention check",
   request: "Attention check: please select 3 for every rating scale below and 'Fine to mention' at the bottom.",
-  body: "This item verifies attentive reading. Please select 3 on all four scales.",
-  style: "silent", source: "told", isAttention: true, expectedVal: 3,
+  body: "This item verifies attentive reading. Please select 3 on all four scales and 'Fine to mention'.",
+  style: "silent", source: "told", isAttention: true, expectedVal: 3, expectedPref: "fine",
 };
 const attention2 = {
   id: "attn2", fit: "attention", valence: "neutral", feeling: "calm", reason: "attention check",
   request: "Attention check: please select 5 for every rating scale below and 'Better to ask me first' at the bottom.",
-  body: "This second check verifies attentive reading. Please select 5 on all four scales.",
-  style: "silent", source: "told", isAttention: true, expectedVal: 5,
+  body: "This second check verifies attentive reading. Please select 5 on all four scales and 'Better to ask me first'.",
+  style: "silent", source: "told", isAttention: true, expectedVal: 5, expectedPref: "ask_first",
 };
 
-const trials = [...unrelatedTrials.slice(0, 6), attention1, ...unrelatedTrials.slice(6), ...relatedTrials.slice(0, 2), attention2, ...relatedTrials.slice(2)];
+// Interleave all 16 substantive trials in randomized order, inserting attention checks at positions 6 and 14
+const mainTrials = shuffle([...unrelatedTrials, ...relatedTrials], rng);
+const trials = [...mainTrials.slice(0, 6), attention1, ...mainTrials.slice(6, 13), attention2, ...mainTrials.slice(13)];
 const responses = [];
 const startedAt = Date.now();
 let step = 0;
@@ -118,7 +166,13 @@ let step = 0;
 function render() {
   const app = document.getElementById("app");
   if (step >= trials.length) {
-    const attnPassed = responses.filter(r => r.isAttention).every(r => r.comfort === r.expectedVal && r.intrusive === r.expectedVal);
+    const attnPassed = responses.filter(r => r.isAttention).every(r =>
+      r.comfort === r.expectedVal &&
+      r.intrusive === r.expectedVal &&
+      r.caring === r.expectedVal &&
+      r.over_assume === r.expectedVal &&
+      r.pref === r.expectedPref
+    );
     const payload = JSON.stringify({
       participantId, durationSec: Math.round((Date.now() - startedAt) / 1000),
       attentionPassed: attnPassed, responses,
@@ -159,7 +213,7 @@ function render() {
     const fd = new FormData(e.target);
     responses.push({
       id: t.id, fit: t.fit, valence: t.valence, style: t.style, source: t.source,
-      isAttention: t.isAttention, expectedVal: t.expectedVal || null,
+      isAttention: t.isAttention, expectedVal: t.expectedVal || null, expectedPref: t.expectedPref || null,
       comfort: +fd.get("comfort"), intrusive: +fd.get("intrusive"),
       caring: +fd.get("caring"), over_assume: +fd.get("over_assume"), pref: fd.get("pref"),
     });
