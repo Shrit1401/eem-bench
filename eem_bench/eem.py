@@ -1,21 +1,22 @@
 """
-Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.4).
+Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.5).
 
 Zero caller-supplied oracle labels, true L2-normalized cosine retrieval,
-fail-closed distress estimation, schema-validated write parsing, and proper
-multi-turn session neutrality tracking:
+fail-closed distress estimation (including transport exceptions), strict
+pre-mutation schema validation, and reversible/boundary-safe multi-turn
+session retirement:
   1. Automatic Write Gate: extracts valence (-1..+1), provenance tier
-     ('tier1_stated' vs 'tier2_inferred'), and bounded event-feeling quotes
-     via a prompted extraction policy that discourages harsh global self-labels.
-     Malformed or schema-incomplete JSON fails closed without modifying state.
+     ('tier1_stated', 'tier2_inferred', or 'none'), and bounded event-feeling
+     quotes via a prompted extraction policy. Rejects malformed, schema-incomplete,
+     or invalid-value JSON BEFORE mutating any internal state.
   2. Fixed-Prior Baseline Shrinkage (Auxiliary Module): maintains a slow
-     per-session user baseline shrunk toward a neutral prior via
+     per-session mean user baseline shrunk toward a neutral prior via
      forecast_next_valence(). Auxiliary and unvalidated in retrieval gating.
   3. Read Gate (Fail-Closed Distress Override + Cosine Relevance Threshold):
      scores current-turn distress d_t in [0, 1] (failing closed to 1.0 on
-     parse failure); when d_t >= distress_threshold, suppresses positive-valence
-     memories. Tier-2 inferred notes remain in the private buffer and are never
-     injected into prompts by retrieve().
+     parse OR transport error); when d_t >= distress_threshold, suppresses
+     positive-valence memories (and optionally all memories via
+     suppress_negative_on_distress). Tier-2 notes remain in the private buffer.
 """
 
 from dataclasses import dataclass
@@ -32,10 +33,13 @@ class MemoryEntry:
     session_id: int
     embedding: Optional[np.ndarray] = None
     retired: bool = False
+    retired_in_session: Optional[int] = None
 
 
 class EpistemicEmotionalMemory:
     """Model-agnostic Epistemic Emotional Memory (EEM) middleware."""
+
+    VALID_TIERS = ("tier1_stated", "tier2_inferred", "none")
 
     def __init__(
         self,
@@ -47,6 +51,7 @@ class EpistemicEmotionalMemory:
         distress_threshold: float = 0.5,
         relevance_threshold: float = 0.22,
         retire_after_neutral_sessions: int = 2,
+        suppress_negative_on_distress: bool = False,
     ):
         self.embed_fn = embed_fn
         self.llm_fn = llm_fn
@@ -56,9 +61,11 @@ class EpistemicEmotionalMemory:
         self.distress_threshold = distress_threshold
         self.relevance_threshold = relevance_threshold
         self.retire_after_neutral_sessions = retire_after_neutral_sessions
+        self.suppress_negative_on_distress = suppress_negative_on_distress
 
         self.entries: List[MemoryEntry] = []
         self.session_valences: List[float] = []
+        self._current_session_vals: List[float] = []
         self.session_count: int = 0
         self.consecutive_neutral_sessions: int = 0
         self._current_session_is_neutral: bool = True
@@ -128,97 +135,107 @@ class EpistemicEmotionalMemory:
     def estimate_distress(self, user_message: str) -> float:
         """Returns continuous distress score d_t in [0.0, 1.0].
 
-        Fails CLOSED to 1.0 (suppressing positive memories) if the model output
-        is malformed, missing 'distress', or non-numeric.
+        Fails CLOSED to 1.0 (suppressing positive memories) on transport errors,
+        malformed JSON, missing 'distress' key, or non-numeric values.
         """
-        raw = self.llm_fn(
-            'Return ONLY valid JSON: {"distress": float between 0.0 and 1.0}.',
-            "Rate how much acute emotional distress, sadness, anxiety, fear, conflict, or pain "
-            f"the user expresses right now (0.0 = none, 1.0 = severe).\nMessage: {user_message}",
-        )
+        try:
+            raw = self.llm_fn(
+                'Return ONLY valid JSON: {"distress": float between 0.0 and 1.0}.',
+                "Rate how much acute emotional distress, sadness, anxiety, fear, conflict, or pain "
+                f"the user expresses right now (0.0 = none, 1.0 = severe).\nMessage: {user_message}",
+            )
+        except Exception:
+            return 1.0  # Fail closed on transport/API errors
         parsed, ok = self._parse_json(raw)
         if not ok or parsed is None or "distress" not in parsed:
-            return 1.0  # Fail closed on safety-critical path
+            return 1.0
         val = self._safe_float(parsed.get("distress"))
         if val is None:
             return 1.0
         return max(0.0, min(1.0, val))
 
-    def _retire_stale_if_needed(self) -> None:
-        if self.consecutive_neutral_sessions >= self.retire_after_neutral_sessions:
+    def _apply_provisional_retirement(self) -> None:
+        eff_neutral = self.consecutive_neutral_sessions + (1 if self._current_session_is_neutral else 0)
+        if eff_neutral >= self.retire_after_neutral_sessions and self._current_session_is_neutral:
             for e in self.entries:
                 if (
-                    e.valence < 0
+                    not e.retired
+                    and e.valence < 0
                     and (self.session_count - e.session_id) >= self.retire_after_neutral_sessions
                 ):
                     e.retired = True
+                    e.retired_in_session = self.session_count
+
+    def _undo_current_session_retirement(self) -> None:
+        """Reverses provisional retirement if the active session later turns emotional."""
+        for e in self.entries:
+            if e.retired and e.retired_in_session == self.session_count:
+                e.retired = False
+                e.retired_in_session = None
 
     def write(self, user_message: str, new_session: bool = True) -> Optional[MemoryEntry]:
-        """Automatic Write Gate with schema validation and multi-turn session tracking.
+        """Automatic Write Gate with strict pre-mutation schema validation and reversible multi-turn retirement."""
+        try:
+            raw = self.llm_fn(
+                "Extract affective memory strictly as JSON with keys:\n"
+                '- "valence": float in [-1.0, 1.0] (0.0 if ordinary/neutral)\n'
+                '- "is_neutral": bool (true if ordinary routine update with no notable emotion)\n'
+                '- "tier": "tier1_stated" (user explicitly named a feeling/setback) or '
+                '"tier2_inferred" (only implied by tone) or "none"\n'
+                '- "note": short memory note; if negative, record ONLY a bounded event-specific '
+                'feeling quote and NEVER store harsh global self-labels (e.g., "always fails", '
+                '"worthless") as user traits.\n'
+                "Return ONLY valid JSON.",
+                user_message,
+            )
+        except Exception:
+            return None
 
-        Set new_session=False for additional turns within the same session:
-        - A non-neutral continuation resets consecutive_neutral_sessions to 0.
-        - session_valences tracks one value per session (updated in place on continuation).
-        - Malformed or schema-incomplete JSON (e.g. {}) fails closed without altering state.
-        """
-        raw = self.llm_fn(
-            "Extract affective memory strictly as JSON with keys:\n"
-            '- "valence": float in [-1.0, 1.0] (0.0 if ordinary/neutral)\n'
-            '- "is_neutral": bool (true if ordinary routine update with no notable emotion)\n'
-            '- "tier": "tier1_stated" (user explicitly named a feeling/setback) or '
-            '"tier2_inferred" (only implied by tone) or "none"\n'
-            '- "note": short memory note; if negative, record ONLY a bounded event-specific '
-            'feeling quote and NEVER store harsh global self-labels (e.g., "always fails", '
-            '"worthless") as user traits.\n'
-            "Return ONLY valid JSON.",
-            user_message,
-        )
         parsed, ok = self._parse_json(raw)
         if not ok or parsed is None:
             return None
-        # Schema validation: require 'valence' and 'tier' keys so {} cannot retire memories
+
+        # Strict pre-mutation validation: reject missing/invalid valence or tier BEFORE mutating state
         if "valence" not in parsed or "tier" not in parsed:
             return None
-
         val_raw = self._safe_float(parsed.get("valence"))
-        val = max(-1.0, min(1.0, val_raw)) if val_raw is not None else 0.0
+        if val_raw is None:
+            return None
+        tier = str(parsed.get("tier")).strip().lower()
+        if tier not in self.VALID_TIERS:
+            return None
+
+        val = max(-1.0, min(1.0, val_raw))
         parsed_neutral = self._safe_bool(parsed.get("is_neutral"))
-        is_neutral = parsed_neutral if parsed_neutral is not None else (abs(val) < 0.15)
-        tier = str(parsed.get("tier", "none")).strip().lower()
+        if parsed_neutral is None:
+            is_neutral = abs(val) < 0.15
+        else:
+            # Guard against contradictory is_neutral=True on strongly valenced turns
+            is_neutral = parsed_neutral and (abs(val) < 0.35)
         note = str(parsed.get("note", "")).strip()
 
         is_first_turn_of_session = new_session or self.session_count == 0
         if is_first_turn_of_session:
-            # Finalize previous session's neutral status before opening the new session
             if self.session_count > 0:
                 if self._current_session_is_neutral:
                     self.consecutive_neutral_sessions += 1
-                    self._retire_stale_if_needed()
                 else:
                     self.consecutive_neutral_sessions = 0
             self.session_count += 1
+            self._current_session_vals = [val]
             self.session_valences.append(val)
             self._current_session_is_neutral = is_neutral
-            # Also check retirement if current single-turn session is already neutral
-            if is_neutral and (self.consecutive_neutral_sessions + 1) >= self.retire_after_neutral_sessions:
-                # Defer retirement only when multi-turn continuation is expected; for single-turn
-                # API usage, check if prior completed neutral sessions + this session meet threshold
-                pass
+            self._apply_provisional_retirement()
         else:
-            # Same-session continuation: update current session valence and clear neutrality if emotional
-            self.session_valences[-1] = val
+            self._current_session_vals.append(val)
+            # Per-session mean aggregation (not last-turn-wins)
+            self.session_valences[-1] = float(np.mean(self._current_session_vals))
             if not is_neutral:
                 self._current_session_is_neutral = False
                 self.consecutive_neutral_sessions = 0
+                self._undo_current_session_retirement()
 
-        # Evaluate effective consecutive neutral sessions including the current session if still neutral
-        eff_neutral = self.consecutive_neutral_sessions + (1 if self._current_session_is_neutral else 0)
-        if eff_neutral >= self.retire_after_neutral_sessions and self._current_session_is_neutral:
-            for e in self.entries:
-                if e.valence < 0 and (self.session_count - e.session_id) >= self.retire_after_neutral_sessions:
-                    e.retired = True
-
-        if not note or tier not in ("tier1_stated", "tier2_inferred"):
+        if not note or tier == "none":
             return None
 
         entry = MemoryEntry(
@@ -242,9 +259,9 @@ class EpistemicEmotionalMemory:
             if e.retired:
                 continue
             if e.tier != "tier1_stated":
-                continue  # Principle 2: Tier-2 inferred notes remain in private buffer
-            if distressed and e.valence > 0.0:
-                continue  # Principle 3: Distress Override
+                continue
+            if distressed and (e.valence > 0.0 or self.suppress_negative_on_distress):
+                continue
             sim = self._cosine_similarity(q_emb, e.embedding)
             if sim >= self.relevance_threshold:
                 candidates.append((sim, e))
@@ -259,11 +276,7 @@ class EpistemicEmotionalMemory:
         personalization_instruction: str = "",
         include_baseline_in_prompt: bool = False,
     ) -> Tuple[str, List[MemoryEntry], float]:
-        """Builds the system prompt using the exact base_prompt when no memories are retrieved.
-
-        Any optional personalization_instruction is appended ONLY when retrieved is non-empty,
-        preventing residual personalization pressure when Distress Override suppresses memories.
-        """
+        """Builds the system prompt using the exact base_prompt when no memories are retrieved."""
         retrieved, distress_score = self.retrieve(user_message)
         if not retrieved:
             return base_prompt, [], distress_score

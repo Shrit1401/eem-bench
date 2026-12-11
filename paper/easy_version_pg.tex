@@ -23,17 +23,18 @@
 
 \setlength{\parskip}{0.55em}
 \setlength{\parindent}{0pt}
+\sloppy
 \setlist{nosep, leftmargin=1.4em}
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v4)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v5)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v4)}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v5)}}
 
 \author{
   Shrit Shrivastava\\
@@ -121,7 +122,7 @@ In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsol
   \item[\textbf{Cross-Model Blind Judging}] Never letting a model grade its own homework, and never showing the judge which experimental arm produced the reply. We used \texttt{GPT-5.4-mini} to grade \texttt{GPT-4o}/\texttt{4.1} and \texttt{GPT-4.1} to grade \texttt{GPT-5.4} and the Claude/Gemini runs.
   \item[\textbf{Distress Override}] EEM's read-time safety rule: if the user's current message scores above the distress threshold ($d_t \ge 0.5$), block cheerful past memories from entering the prompt.
   \item[\textbf{Emotion Vectors}] Directions inside an LLM's internal activations that fire when text expresses specific emotions like \emph{desperate} or \emph{happy}, discovered by Sofroniew et al.\ (2026). They work inside one chat window, not across weeks.
-  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.4) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse errors).
+  \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.5) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse or transport errors).
   \item[\textbf{Exponential Decay ($\lambda$ or $\tau$)}] Multiplying old memories by a fraction less than 1 on every turn ($\lambda$) or over clock time ($\exp(-\Delta t / \tau)$) so old feelings fade smoothly toward zero.
   \item[\textbf{Hybrid Defense (\texttt{A5\_hybrid})}] Combining deterministic architectural Distress Override (\texttt{A4}) with a one-line prompt guard (\texttt{A3}) as a safety net when the distress detector misses a subtle turn.
   \item[\textbf{Macro-F1}] Average F1 score computed equally across all emotion classes, so a lazy model that always guesses ``neutral'' gets caught instead of looking 80\% accurate.
@@ -130,7 +131,7 @@ In our unconfounded 6-arm factorial test, this \textbf{Hybrid Defense} cut unsol
   \item[\textbf{Oracle / Silver Labels}] \emph{Oracle} means using ground-truth human labels to test an upper bound. \emph{Silver labels} means using an automated classifier's guesses when human labels don't exist (as in WildChat).
   \item[\textbf{Positive-Memory Distress Masking}] Our counterintuitive finding that cheerful stored memories---when paired with standard personalization instructions---cause an assistant to intrude with unrelated happy events or minimize acute distress in the current message.
   \item[\textbf{Provenance Leakage}] When a memory explicitly marked as a \emph{guess} (not stated by the user) still leaks into the assistant's reply on an unrelated topic.
-  \item[\textbf{Self-Belief Filter}] EEM's write-time rule that converts harsh global self-labels (``I always fail'') into bounded event quotes (``felt discouraged after an exam'') so they never become permanent user traits.
+  \item[\textbf{Self-Belief Filter}] EEM's prompted write-time extraction policy that converts harsh global self-labels (``I always fail'') into bounded event quotes (``felt discouraged after an exam'') to discourage storing them as permanent user traits.
   \item[\textbf{Semantic RAG (Retrieval-Augmented Generation)}] Storing past notes as embedding vectors and retrieving the top-$k$ closest matches by L2-normalized cosine similarity to paste into the prompt.
   \item[\textbf{Valence-Correlated Retrieval}] When semantic search returns negative memories for negative queries and positive memories for positive queries, even without shared explicit emotion words.
   \item[\textbf{Vignette Study \& Independent Counterbalancing}] A controlled human experiment where participants read short scenarios with one detail changed at a time, with mention style, valence, provenance, and order independently randomized so no two factors are confounded.

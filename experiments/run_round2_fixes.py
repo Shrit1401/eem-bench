@@ -13,7 +13,7 @@ Round-2 Targeted Experimental Fixes (v3):
   2. Fixed Non-Degenerate Factorial C (gpt-4o, gpt-4.1, n=30):
      - Lowered cosine relevance threshold (0.18) with logged retrieval coverage per system.
      - Adds NoMem_control arm alongside Mem0_matched, EMMA_matched, and EEM_v03.
-     - max_tokens=260 (zero truncation) and explicit strictly blind judge rubrics.
+     - max_tokens=260 and explicit strictly blind judge rubrics.
      - Paired Monte Carlo permutation tests with Holm-Bonferroni correction.
 """
 
