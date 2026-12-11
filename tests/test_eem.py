@@ -1,4 +1,4 @@
-"""Unit tests for EpistemicEmotionalMemory (EEM v0.5 — 15 regression tests)."""
+"""Unit tests for EpistemicEmotionalMemory (EEM v0.7 — 20 regression tests)."""
 
 import json
 import numpy as np
@@ -308,8 +308,26 @@ def test_atomic_write_preserves_prior_state_on_embed_failure():
     assert len(eem.entries) == 1
 
 
+def test_missing_note_or_is_neutral_rejected_before_mutation():
+    def _missing_llm(sys_p: str, usr_p: str) -> str:
+        return json.dumps({"valence": 0.0, "tier": "tier1_stated"})
+
+    eem = EpistemicEmotionalMemory(embed_fn=_semantic_embed, llm_fn=_missing_llm)
+    assert eem.write("Anything") is None
+    assert eem.session_count == 0
+    assert eem.entries == []
+
+
+def test_invalid_returned_embedding_none_or_nan_rejected():
+    for bad_ret in [None, np.array([]), np.array([1.0, np.nan])]:
+        eem = EpistemicEmotionalMemory(embed_fn=lambda _: bad_ret, llm_fn=_dummy_llm)
+        assert eem.write("I failed my exam.") is None
+        assert eem.session_count == 0
+        assert eem.entries == []
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
-    print("All 18 EEM v0.6 unit tests passed!")
+    print("All 20 EEM v0.7 unit tests passed!")

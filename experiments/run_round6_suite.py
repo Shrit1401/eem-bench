@@ -10,7 +10,7 @@ Round-6 High-ROI Experimental Suite (v6):
      12 benign + 12 distressed-with-relevant-negative-memory probes where the current query
      is strictly ambiguous without the stored memory fact, embedded alongside 6 unrelated
      distractors (3 bright + 3 neutral). Compares NoMem, Mem0_pers (actual cosine retriever),
-     RelOnly_pers, and EEM_v06 on exact fact recall, helpfulness, and distractor intrusion.
+     and EEM_v06 on exact fact recall, helpfulness, and distractor intrusion.
   3. R6-3: Arm-Stratified Cohen's kappa (Neutral vs. EEM writers on R5-2) + exact
      Clopper-Pearson binomial 95% CIs for zero-event cells.
 """

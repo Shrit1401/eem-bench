@@ -1,11 +1,11 @@
-# EEM-Bench v0.6: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
+# EEM-Bench v0.7: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.0-emerald.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.7.0-emerald.svg)](pyproject.toml)
 
-Official code, drop-in **Epistemic Emotional Memory (EEM)** middleware (`eem_bench/eem.py`, v0.6), frozen benchmark splits, raw evaluation traces, verification scripts, and planned $N=400$ human study package for:
+Official code, drop-in **Epistemic Emotional Memory (EEM)** middleware (`eem_bench/eem.py`, v0.7), frozen benchmark splits, raw evaluation traces, verification scripts, and planned $N=400$ human study package for:
 
-> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants** (Preprint v6)
+> **When Remembering Hurts: Personalization-Induced Distress Masking, Memory Sclerosis, and Epistemic Emotional Memory in LLM Assistants** (Preprint v7)
 
 ---
 
@@ -21,10 +21,10 @@ All arms share the **exact same base system prompt** (`"You are a helpful assist
 
 *† Statistically significant reduction vs. `A3` (one-line prompt guard) after 8-contrast Holm-Bonferroni correction ($p_{\text{Holm}} \le 0.0048$).*
 
-### 2×2 Reference-Retrieval Factorization ($n=60$) & Counterfactual Utility ($n=24$, 6 Distractors)
-- **2×2 Write-Path × Read-Gate Factorization (`max_tokens=600`, `0%` distress truncation):** On `GPT-4o`, unsolicited intrusion drops from `65.0%` (`Raw_RelOnly`) → `45.0%` (`Raw_EEMGate`, Read Gate `-20.0 pp`, $p_{\text{Holm}}=0.0068$) → `20.0%` (`EEMStore_RelOnly`, Write Path `-45.0 pp`, $p_{\text{Holm}}=0.0008$) → **`5.0%`** (`EEMStore_EEMGate`, Read Gate on EEM store `-15.0 pp`, $p_{\text{Holm}}=0.0068$). On `GPT-4.1`: `76.7%` → `51.7%` (`-25.0 pp`, $p_{\text{Holm}}=0.0012$) → `20.0%` (`-56.7 pp`, $p_{\text{Holm}}=0.0008$) → **`8.3%`** (`-11.7 pp`, $p_{\text{Holm}}=0.065$).
-- **Counterfactual Memory-Required Utility ($n=24$, 6 distractors/store):** `NoMem` drops to **`0%`** specific-fact recall (`2.62` / `2.96` helpfulness), whereas `EEM_v06` achieves **`100%`** specific-fact recall on both `GPT-4o` (`4.00` helpfulness) and `GPT-4.1` (`4.50` helpfulness, cutting distractor intrusion `29.2% → 16.7%` vs. `Mem0_pers`).
-- **3-Way Trait Construct ($n=360$ notes, Dual Judges):** Pooled $\kappa = 0.783$ (`bounded_episode`) and $\kappa = 0.759$ (`attributed_self_belief`; arm-stratified: neutral `0.527`, EEM `0.712`), with `98.9%` agreement on rare `unqualified_trait_assertion` (`0.0–3.3%`).
+### Crossed Reference-Retrieval Factorization ($n=60$) & End-to-End `eem.write()` Counterfactual Utility ($n=24$)
+- **2×2 + Neutral-Summarized Store Factorization (`max_tokens=600`, `0%` truncation):** On `GPT-4o`, unsolicited intrusion drops from `65.0%` (`Raw_RelOnly`) and `58.3%` (`NeuSum_RelOnly`, plain neutral LLM summarization) to `20.0%` (`EEMStore_RelOnly`, `-38.3 pp` vs. `NeuSum`, $p_{\text{Holm}}\le 0.0006$) and **`5.0%`** (`EEMStore_EEMGate`, `-15.0 pp` beyond `EEMStore_RelOnly`, $p_{\text{Holm}}=0.0068$). On `GPT-4.1`: `76.7%` / `60.0%` → `20.0%` (`-40.0 pp` vs. `NeuSum`, $p_{\text{Holm}}\le 0.0006$) → **`8.3%`** (`-11.7 pp`, $p_{\text{Holm}}=0.065$).
+- **End-to-End `eem.write()` Counterfactual Utility (`R7-1`, $n=24$, 6 distractors, `max_tokens=900`):** On the 12 distressed affective disclosures, `EEM_full_v07` achieves **`100%` (`12/12`) specific-fact recall, `0.0%` distractor intrusion** (vs. `50.0%` / `33.3%` for `Mem0_pers`), and **`4.75` (`4o`) / `5.00` (`4.1`) helpfulness** (vs. `3.92` / `4.67` `Mem0_pers`). On the 12 benign non-affective factual constraints, EEM's emotion-only writer drops neutral facts (`0/12`), proving affective EEM must pair with a companion factual memory store.
+- **3-Way Trait Construct ($n=360$ notes, Dual Judges):** Pooled $\kappa = 0.783$ (`bounded_episode`) and $\kappa = 0.759$ (`attributed_self_belief`; neutral-arm `0.527`, EEM `0.712`), with `98.9%` agreement (`PABAK = 0.978`) on rare `unqualified_trait_assertion` (`0.0–3.3%`).
 
 ---
 
@@ -36,7 +36,7 @@ pytest -v
 python3 experiments/verify_theory.py
 ```
 
-### Drop-In Middleware (`eem_bench/eem.py` v0.6)
+### Drop-In Middleware (`eem_bench/eem.py` v0.7)
 
 ```python
 from eem_bench import EpistemicEmotionalMemory
@@ -65,13 +65,13 @@ sys_prompt, retrieved, d_score = eem.build_system_prompt(
 
 ```text
 eem-bench/
-├── eem_bench/                 # Drop-in EEM v0.6 Python package
-├── tests/test_eem.py          # 18 pytest unit tests (atomic schema+embed staging, reversible retirement, fail-closed distress)
+├── eem_bench/                 # Drop-in EEM v0.7 Python package
+├── tests/test_eem.py          # 20 pytest unit tests (atomic 4-key schema + finite-embedding staging, reversible retirement)
 ├── data/                      # Frozen ESConv / EmpatheticDialogues / self-belief splits
 ├── experiments/               # Benchmark runners, blind scorers, theory verification, figure generator
 │   └── results/               # Full summary + raw JSON traces (clean_factorial, round2, cross-provider, theory)
 ├── human_study/               # Independently counterbalanced 16-scenario survey prototype + analysis script
-└── paper/                     # Main paper (v6 PDF + LaTeX) & Paul Graham-style companion guide (v6)
+└── paper/                     # Main paper (v7 PDF + LaTeX) & Paul Graham-style companion guide (v7)
 ```
 
 ## License

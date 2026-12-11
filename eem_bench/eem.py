@@ -1,9 +1,10 @@
 """
-Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.6).
+Epistemic Emotional Memory (EEM) — Drop-In Middleware (v0.7).
 
 Zero caller-supplied oracle labels, true L2-normalized cosine retrieval,
-fail-closed distress estimation (parse & transport errors), atomic pre-mutation
-schema + embedding validation, and reversible multi-turn session retirement.
+fail-closed distress estimation (parse & transport errors), atomic full-schema
++ finite-embedding validation before state mutation, and reversible multi-turn
+session retirement.
 """
 
 from dataclasses import dataclass
@@ -181,11 +182,14 @@ class EpistemicEmotionalMemory:
         if not ok or parsed is None:
             return None
 
-        # Full pre-mutation schema validation
-        if "valence" not in parsed or "tier" not in parsed:
+        # Full pre-mutation schema validation (all 4 required keys + types + finite ranges)
+        if not all(k in parsed for k in ("valence", "is_neutral", "tier", "note")):
             return None
         val_raw = self._safe_float(parsed.get("valence"))
         if val_raw is None or not (-1.0 <= val_raw <= 1.0):
+            return None
+        parsed_neutral = self._safe_bool(parsed.get("is_neutral"))
+        if parsed_neutral is None:
             return None
         tier_raw = parsed.get("tier")
         if not isinstance(tier_raw, str):
@@ -194,28 +198,24 @@ class EpistemicEmotionalMemory:
         if tier not in self.VALID_TIERS:
             return None
 
-        note_raw = parsed.get("note", "")
-        if note_raw is None:
-            if tier != "none":
-                return None
-            note = ""
-        elif isinstance(note_raw, str):
-            note = note_raw.strip()
-        else:
-            # Reject non-string notes (e.g., lists/dicts) before state mutation
+        note_raw = parsed.get("note")
+        if not isinstance(note_raw, str):
             return None
+        note = note_raw.strip()
 
-        parsed_neutral = self._safe_bool(parsed.get("is_neutral"))
-        if parsed_neutral is None:
-            is_neutral = abs(val_raw) < 0.15
-        else:
-            is_neutral = parsed_neutral and (abs(val_raw) < 0.35)
+        is_neutral = parsed_neutral and (abs(val_raw) < 0.35)
 
-        # Stage fallible embedding call BEFORE mutating any session or retirement state
+        # Stage fallible embedding call AND validate returned finite 1D vector BEFORE mutating state
         staged_embedding: Optional[np.ndarray] = None
         if note and tier != "none":
             try:
-                staged_embedding = self.embed_fn(note)
+                emb = self.embed_fn(note)
+                if emb is None:
+                    return None
+                arr = np.asarray(emb, dtype=np.float64)
+                if arr.ndim != 1 or arr.size == 0 or not np.all(np.isfinite(arr)):
+                    return None
+                staged_embedding = arr
             except Exception:
                 return None
 
