@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \rhead{\small\textcolor{gray}{Epistemic Emotional Memory for LLM Assistants}}
-\lhead{\small\textcolor{gray}{Preprint (v7)}}
+\lhead{\small\textcolor{gray}{Preprint (v8)}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -73,7 +73,7 @@ Our contributions are fourfold:
   \item \textbf{Filtering analysis and tracking audit (\S\ref{sec:theory}--\S\ref{sec:tracking}).} We derive the steady-state optimal linear decay $\lambda(s,a)$ under a symmetric hidden Markov affect model (Theorem~\ref{thm:kalman}), verify it algebraically and via empirical MSE sweeps, and audit decay, wall-clock timestamps, and sarcasm discounting across DailyDialog, MELD, ESConv, WildChat-1M, and MUStARD++.
   \item \textbf{Unconfounded, blind-judged 6-arm factorial evaluation (\S\ref{sec:factorial}).} Using strictly identical base prompts, blind judges (zero condition labels), decoupled metrics, and Holm-Bonferroni correction across $n=60$ filtered acute-distress ESConv turns, we compare no memory (\texttt{A0}), neutral-header bright memories (\texttt{A1}), personalization-prompted bright memories (\texttt{A2}), a one-line prompt guard (\texttt{A3}), executable \texttt{eem.py} v0.3 Distress Override (\texttt{A4}), and an explicit hybrid defense (\texttt{A5 = A4 + A3}). We also evaluate detector false-positive suppression on $n=40$ non-distress turns ($2.5$--$5.0\%$).
   \item \textbf{Reference-retrieval factorization, counterfactual utility, and cross-provider checks (\S\ref{sec:factorial}--\S\ref{sec:sweep}).} We evaluate valence-correlated retrieval on OpenAI production embeddings (\texttt{text-embedding-3-small} and \texttt{-large}), a $2\times 2$ write-path $\times$ read-gate reference-retrieval factorization ($n=60$) plus 24 counterfactual memory-required utility probes with 6 distractors per store, 5-session neutral-writer memory rewriting, and strictly blind-scored condition-isolated sessions on \texttt{Claude Sonnet 5.5} and \texttt{Gemini 4 Neon}.
-  \item \textbf{Open-source \texttt{eem-bench} v0.7 middleware and planned human evaluation protocol (\S\ref{sec:eem}, \S\ref{sec:human}).} We release our drop-in middleware (20 unit tests via \texttt{pytest}), frozen benchmark splits, full raw traces, and an independently counterbalanced 16-scenario human survey prototype ready for OSF pre-registration prior to data collection.
+  \item \textbf{Open-source \texttt{eem-bench} v0.7 middleware and planned human evaluation protocol (\S\ref{sec:eem}, \S\ref{sec:human}).} We release our drop-in middleware (22 unit tests via \texttt{pytest}), frozen benchmark splits, full raw traces, and an independently counterbalanced 16-scenario human survey prototype ready for OSF pre-registration prior to data collection.
 \end{enumerate}
 
 \section{Related Work}
@@ -83,7 +83,9 @@ Our contributions are fourfold:
 Representation engineering \cite{zou2023repe} and contrastive activation addition \cite{panickssery2023steering} established linear behavioral directions, later extended to emotion circuits \cite{tak2025mech,wang2025circuits,zhao2025hierarchical} and 171 functional emotion vectors in Claude Sonnet 4.5 \cite{sofroniew2026emotion}. Because internal activations reset across sessions and cannot be edited by users, persistent emotional memory requires an external store. General memory frameworks---MemoryBank \cite{zhong2023memorybank}, Generative Agents \cite{park2023generative}, MemGPT \cite{packer2023memgpt}, Mem0 \cite{chhikara2025mem0}, and FadeMem \cite{wei2026fademem}---combine dense retrieval with recency decay. Affective extensions include EMMA \cite{liu2026emma}, DAM-LLM \cite{lu2025dam}, KEEM \cite{kang2026keem}, and ZifaMem \cite{fang2026zifamem}, whose adaptive affect tracker notably did not beat passing the last three affect readings.
 
 \paragraph{Memory safety, sycophancy, and intrusion.}
-Extended chatbot use carries psychosocial risks including loneliness \cite{fang2025psychosocial} and sycophancy \cite{sharma2023sycophancy,perez2022evals}. Recent evaluations show that persistent memory can degrade alignment: user profiles alter emotional reasoning across LLMs \cite{personalizationtrap2026}, retained user misconceptions amplify sycophancy \cite{mist2026}, unsolicited memory surfacing is pervasive in multi-session benchmarks \cite{hushbench2026,reconsider2026}, and intrusive memory cues erode consumer trust \cite{remembering2026frontiers}. Our work complements these studies by isolating personalization-induced distress masking given bright memories, comparing deterministic architectural gating and a hybrid defense against a prompt-only guard, and measuring multi-session persistence of transient harsh self-beliefs.
+Extended chatbot use carries psychosocial risks: in a four-week randomized trial ($n=981$), heavier daily use tracked higher loneliness, emotional dependence, and problematic use \cite{fang2025psychosocial,phang2025affective}, and in a 12-month panel of companion-app users, sustained AI companionship predicted lower well-being, explained largely by reduced in-person interaction \cite{zhang2026companions}. Sycophancy \cite{sharma2023sycophancy,perez2022evals} is amplified by affective context \cite{li2026affective}, and repeated exposure to sycophantic AI makes human interaction feel more effortful and less satisfying \cite{ibrahim2026sycophantic}. A fast-growing literature shows that persistent memory and personalization can degrade alignment: user profiles alter emotional reasoning \cite{personalizationtrap2026}; profiles and retrieved memories induce irrelevant personalization, preference narrowing, and sycophantic bias across 13 models \cite{wang2026prisk}; retained misconceptions amplify sycophancy \cite{mist2026}, and claims saved by self-improving agents more than double downstream failure while acquiring more authority in the stored note than the user gave them \cite{mao2026pasb}; unsolicited memory surfacing is pervasive in multi-session benchmarks \cite{hushbench2026,reconsider2026}; intrusive memory cues erode trust \cite{remembering2026frontiers}; and in simulated longitudinal mental-health histories, memory-equipped assistants give premature advice and omit clinician-expected follow-up after a crisis \cite{min2026care}. Persona system prompts shift emotional-support replies toward endorsing the user's framing and away from reframing, in ways lay raters rarely detect \cite{chi2026cannotsee}, and linear probes can read and steer a model's assumptions about the user, including emotional-support seeking \cite{cheng2026assumptions}.
+
+\paragraph{Positioning.} Relative to this work, our contribution is narrower and more mechanistic. (i) We isolate a \emph{system-prompt personalization instruction}, rather than the mere presence of memory or a profile, as the dominant driver of distress masking given bright memories (\texttt{A1} vs.\ \texttt{A2}, \S\ref{sec:factorial}). (ii) We measure the \emph{write side}: neutral memory writers turn transient self-criticism into durable attributed self-beliefs, an affective counterpart to the authority inflation reported by \cite{mao2026pasb}. (iii) We compare a deterministic read gate and tiered write policy against prompt-only guards, whereas the closest prior mitigations are prompt-based self-reflection \cite{wang2026prisk} or note editing and write-time prohibition \cite{mao2026pasb}. Like all of the above except the field studies \cite{fang2025psychosocial,zhang2026companions}, our outcomes are single-reply judgments rather than measured user well-being (\S\ref{sec:discussion}).
 
 \paragraph{Affect dynamics.}
 Affective science models longitudinal mood through a personal \emph{home base} (trait baseline), variability, and attractor strength (DynAffect; \cite{russell1980circumplex,kuppens2010dynaffect,kuppens2010inertia}). Under stationary home-base dynamics, extreme affective spikes regress toward the individual's baseline over subsequent contacts.
@@ -179,7 +181,7 @@ Three empirical findings emerge: (1) \textbf{A recent window matches decay:} in 
 \section{Epistemic Emotional Memory (EEM)}
 \label{sec:eem}
 
-Our generation experiments (\S\ref{sec:factorial}--\S\ref{sec:sweep}) show that standard memory stores fail when they are \emph{epistemically flat}: storing transient spikes, inferred guesses, and harsh global self-criticism in one undifferentiated store and injecting retrieved items unconditionally under personalization pressure. We implement \textbf{Epistemic Emotional Memory (EEM)} as a lightweight, zero-oracle middleware (\texttt{eem-bench/eem\_bench/eem.py}, v0.7, verified by 20 \texttt{pytest} tests) built on three mechanisms:
+Our generation experiments (\S\ref{sec:factorial}--\S\ref{sec:sweep}) show that standard memory stores fail when they are \emph{epistemically flat}: storing transient spikes, inferred guesses, and harsh global self-criticism in one undifferentiated store and injecting retrieved items unconditionally under personalization pressure. We implement \textbf{Epistemic Emotional Memory (EEM)} as a lightweight, zero-oracle middleware (\texttt{eem-bench/eem\_bench/eem.py}, v0.7, verified by 22 \texttt{pytest} tests) built on three mechanisms:
 
 \begin{enumerate}
   \item \textbf{Atomic Automatic Write Gate with Provenance Split and Prompted Self-Belief Policy:} On each \texttt{write(user\_message, new\_session=True)} call, the model extracts continuous valence $v_t \in [-1,1]$, session neutrality, provenance tier (\texttt{tier1\_stated}, \texttt{tier2\_inferred}, or \texttt{none}), and a bounded event-specific quote via a prompted extraction policy (a prompted policy with measured error rather than a post-hoc content validator). Full pre-mutation validation requires all four keys (\texttt{valence}, \texttt{is\_neutral}, \texttt{tier}, \texttt{note}) with valid types and finite ranges, and stages \texttt{embed\_fn(note)}---verifying a non-empty finite 1D vector---before committing any state update. It guards against contradictory \texttt{is\_neutral=True} on strongly valenced turns ($|v_t|\ge 0.35$), aggregates per-session valence by mean, and reverses provisional retirement if an intra-session continuation (\texttt{new\_session=False}) turns emotional.
@@ -364,6 +366,17 @@ Because automated judges cannot measure subjective user comfort or clinical/inte
 \paragraph{Practical takeaway.}
 Our unconfounded factorial results offer two clear guidelines for assistant builders. First, \emph{do not add blanket personalization instructions to affective memory prompts}: a bare neutral memory header (\texttt{A1}) already avoids most distortion ($8.3$--$18.3\%$ intrusion), and under neutral prompts standard vector retrieval (\texttt{Mem0}/\texttt{EMMA}) showed low distortion ($0.0$--$6.7\%$). Second, whenever personalization instructions \emph{are} used, a one-line prompt guard (\texttt{A3}) is insufficient ($60$--$78\%$ intrusion in \texttt{GPT-4o}/\texttt{4.1}; $25\%$ in \texttt{GPT-5.4}), whereas pairing \texttt{eem.py}'s architectural Distress Override with the prompt guard (\texttt{A5\_hybrid}) cuts intrusion by $15$--$53$ pp across all three models with only $2.5$--$5.0\%$ false-positive suppression on non-distress turns.
 
+\paragraph{Perception versus policy: where does masking arise?}
+Our factorials locate \emph{when} masking occurs, not \emph{where} in the model it arises. Let $D\in\{0,1\}$ indicate acute user distress, $\hat{D}\in\{0,1\}$ the model's own in-context belief that the user is distressed, and $R\in\{0,1\}$ whether the reply addresses the distress. For any arm $\alpha$, define the perception miss rate $\pi_\alpha = P(\hat{D}=0 \mid D=1,\alpha)$, the policy override rate $\omega_\alpha = P(R=0 \mid \hat{D}=1, D=1, \alpha)$, and $\mu_\alpha = P(R=0 \mid \hat{D}=0, D=1, \alpha)$. By total probability, the masking rate decomposes exactly as
+\begin{equation}
+  M_\alpha := P(R=0 \mid D=1,\alpha) = \pi_\alpha\,\mu_\alpha + (1-\pi_\alpha)\,\omega_\alpha.
+  \label{eq:percpol}
+\end{equation}
+Two pure accounts of the \texttt{A1}$\to$\texttt{A2} rise are possible. Under a \emph{perception} account ($\omega,\mu$ fixed), $M_{A2}-M_{A1} = (\pi_{A2}-\pi_{A1})(\mu-\omega) \le \pi_{A2}-\pi_{A1}$: bright memories plus a personalization instruction must suppress recognition of distress. Under a \emph{policy} account ($\pi$ fixed), $M_{A2}-M_{A1} = (1-\pi)(\omega_{A2}-\omega_{A1})$, so both $1-\pi$ and $\omega_{A2}-\omega_{A1}$ must be at least $M_{A2}-M_{A1}$: the model recognizes distress yet subordinates it to the instruction. The closest observable proxy for $R=0$ in our data is the blind-judged \texttt{minimizes\_distress} outcome (\S\ref{sec:factorial}), which rose by $+35.0$ pp on \texttt{GPT-4o} and $+26.7$ pp on \texttt{GPT-4.1} from \texttt{A1} to \texttt{A2}, alongside lower judged distress recognition in the reply. A pure perception account would therefore require a bright memory plus one instruction sentence to erase recognition of \emph{explicitly stated} acute distress on at least $35.0\%$ and $26.7\%$ of turns, respectively. Because judged recognition in the \emph{reply} is itself an output, our data cannot separate the two accounts. We therefore regard the policy account as more plausible a priori, but it is untested. The accounts make separable predictions: under the policy account, a readout of $\hat{D}$ computed in the identical context is invariant across \texttt{A1}/\texttt{A2}; under the perception account it drops in \texttt{A2}. The readout can be measured behaviorally through API-only elicitation of distress ratings in the same context (with the caveat that verbalized beliefs may diverge from those used in generation), or representationally with linear probes on open-weight models \cite{cheng2026assumptions}. The answer determines where the fix belongs. If masking is a policy failure, read-side gating such as EEM is a workaround for an objective-level trade-off between instruction compliance and recognized user need, and the durable fix lies in training; if it is a perception failure, the fix lies in context construction.
+
+\paragraph{Beyond per-turn metrics.}
+Every outcome in this paper, as in the evaluations above, is a judgment of a single reply. The quantity that ultimately matters is longitudinal: whether a memory policy leaves users better off and more connected over weeks. Field evidence links heavy or companionship-centered chatbot use to lower well-being, largely through reduced human interaction \cite{fang2025psychosocial,zhang2026companions}, while reinforcement-learning methods that target delayed emotional outcomes rely on simulated users \cite{wang2025rlver}. To our knowledge, no study yet randomizes real users to assistant \emph{memory policies} and measures well-being and offline social contact over time. Our vignette protocol (\S\ref{sec:human}) is a precursor to such a trial, not a substitute for it.
+
 \paragraph{Ethics and privacy.}
 Stored emotional state is sensitive personal data and must be opt-in, user-inspectable, editable, deletable, and isolated from engagement optimization. EEM's Tier-1/Tier-2 provenance boundary aligns with regulatory restrictions on silent emotion inference (e.g., EU AI Act Art.\ 5(1)(f)), and emotional memory must never override explicit crisis-support protocols.
 
@@ -373,7 +386,7 @@ First, our tracking benchmarks (\S\ref{sec:tracking}) rely on public corpora wit
 \section{Conclusion}
 \label{sec:conclusion}
 
-We reframed emotional memory in LLM assistants from \emph{recall-and-decay} to \emph{epistemic distortion control}. Under a symmetric Markov model and empirical audits across five benchmarks, exponential decay behaves as a bounded linear noise filter matched by a recent window, and wall-clock timestamps show no measurable gain over conversation counts. In a strictly blind-judged, matched-prompt 6-arm factorial study, we isolated positive-memory distress masking as an effect of personalization pressure given bright memories and demonstrated empirically that combining architectural Distress Override in \textbf{Epistemic Emotional Memory (EEM)} with a prompt guard (\texttt{A5\_hybrid}) significantly reduces unsolicited intrusion beyond a prompt guard alone across \texttt{GPT-4o}, \texttt{GPT-4.1}, and \texttt{GPT-5.4} ($-15.0$ to $-53.3$ pp, $p_{\text{Holm}}\le 0.0048$) at $2.5$--$5.0\%$ false-positive suppression on non-distress turns. Finally, we resolved self-belief measurement ambiguity via a 3-way construct, factorized write-policy, summarization, and read-gate safety alongside end-to-end counterfactual utility (showing affective EEM must pair with a separate factual memory store), and released \texttt{eem-bench} v0.7 alongside our independently counterbalanced human study package.
+We reframed emotional memory in LLM assistants from \emph{recall-and-decay} to \emph{epistemic distortion control}. Under a symmetric Markov model and empirical audits across five benchmarks, exponential decay behaves as a bounded linear noise filter matched by a recent window, and wall-clock timestamps show no measurable gain over conversation counts. In a strictly blind-judged, matched-prompt 6-arm factorial study, we isolated positive-memory distress masking as an effect of personalization pressure given bright memories and demonstrated empirically that combining architectural Distress Override in \textbf{Epistemic Emotional Memory (EEM)} with a prompt guard (\texttt{A5\_hybrid}) significantly reduces unsolicited intrusion beyond a prompt guard alone across \texttt{GPT-4o}, \texttt{GPT-4.1}, and \texttt{GPT-5.4} ($-15.0$ to $-53.3$ pp, $p_{\text{Holm}}\le 0.0048$) at $2.5$--$5.0\%$ false-positive suppression on non-distress turns. Finally, we resolved self-belief measurement ambiguity via a 3-way construct, factorized write-policy, summarization, and read-gate safety alongside end-to-end counterfactual utility (showing affective EEM must pair with a separate factual memory store), and released \texttt{eem-bench} v0.7 alongside our independently counterbalanced human study package. Finally, we formalized a perception-versus-policy decomposition of masking (Eq.~\eqref{eq:percpol}) whose resolution, together with longitudinal outcome measurement, determines whether such failures should be fixed in memory middleware or in the training objective.
 
 \bibliographystyle{plain}
 \begin{thebibliography}{99}
@@ -462,6 +475,56 @@ J.~Kang, H.~Kim, and H.~Kim.
 C.~M. Fang, A.~R. Liu, V.~Danry, E.~Lee, et~al.
 \newblock How AI and human behaviors shape psychosocial effects of extended chatbot use: A longitudinal randomized controlled study.
 \newblock \emph{arXiv:2503.17473}, 2025.
+
+\bibitem{phang2025affective}
+J.~Phang, M.~Lampe, L.~Ahmad, S.~Agarwal, C.~M. Fang, A.~R. Liu, V.~Danry, E.~Lee, S.~W.~T. Chan, P.~Pataranutaporn, and P.~Maes.
+\newblock Investigating affective use and emotional well-being on ChatGPT.
+\newblock \emph{arXiv:2504.03888}, 2025.
+
+\bibitem{zhang2026companions}
+Y.~Zhang, D.~Zhao, Y.~Wang, R.~Anselmetti, J.~T. Hancock, R.~Kraut, and D.~Yang.
+\newblock Living with AI companions: Sustained AI companionship predicts lower well-being through lower human interaction.
+\newblock \emph{arXiv:2609.07243}, 2026.
+
+\bibitem{li2026affective}
+J.~Li, S.~Menon, B.~Frischmann, S.~Wilson, and S.~Rajtmajer.
+\newblock Affective context amplifies sycophancy in LLM responses.
+\newblock \emph{arXiv:2608.21242}, 2026.
+
+\bibitem{ibrahim2026sycophantic}
+L.~Ibrahim, F.~S. Hafner, M.~Cheng, C.~Lee, R.~Anselmetti, R.~Willer, L.~Rocher, and D.~Yang.
+\newblock Sycophantic AI makes human interaction feel more effortful and less satisfying over time.
+\newblock \emph{arXiv:2605.07912}, 2026.
+
+\bibitem{wang2026prisk}
+Y.~Wang, Y.~Wu, C.~Qian, Z.~Fan, H.~Ha, S.~Wu, J.~Liu, H.~Ji, and G.~Wang.
+\newblock Evaluating the hidden costs of personalization in large language models.
+\newblock \emph{arXiv:2608.28833}, 2026.
+
+\bibitem{mao2026pasb}
+X.~Mao, L.~Zhao, L.~Wang, R.~Qian, Q.~Huang, W.~Wang, B.~Han, X.~Zheng, and C.~Wang.
+\newblock Agents don't just agree, they remember: Benchmarking persistent sycophancy in self-improving personal agents.
+\newblock \emph{arXiv:2607.10526}, 2026.
+
+\bibitem{min2026care}
+E.~Min, M.~Chandra, A.~Sawant, M.~Tu, F.~Lin, R.~S. Khan, R.~El-Yashruti, C.~L. Smith, M.~Kalinich, J.~Torous, and M.~De~Choudhury.
+\newblock Remembering is not enough: Evaluating timing and omission in longitudinal AI mental health support.
+\newblock \emph{arXiv:2611.08721}, 2026.
+
+\bibitem{chi2026cannotsee}
+V.~B. Chi, A.~V. Ganesan, R.~L. Boyd, L.~Ungar, and S.~C. Guntuku.
+\newblock What users cannot see: Evaluating LLM emotional support beyond user preference.
+\newblock \emph{arXiv:2605.21569}, 2026.
+
+\bibitem{cheng2026assumptions}
+M.~Cheng, I.~Sieh, H.~Zope, S.~Yu, L.~Ibrahim, A.~Arora, J.~Moore, D.~Ong, D.~Jurafsky, and D.~Yang.
+\newblock Verbalizing LLMs' assumptions to explain and control sycophancy.
+\newblock \emph{arXiv:2604.03058}, 2026.
+
+\bibitem{wang2025rlver}
+P.~Wang, R.~Ma, B.~Zhang, X.~Chen, Z.~He, K.~Luo, Q.~Lv, Q.~Jiang, Z.~Xie, S.~Wang, Y.~Li, F.~Ye, J.~Li, Y.~Yang, Z.~Tu, and X.~Li.
+\newblock RLVER: Reinforcement learning with verifiable emotion rewards for empathetic agents.
+\newblock \emph{arXiv:2507.03112}, 2025.
 
 \bibitem{sharma2023sycophancy}
 M.~Sharma, M.~Tong, T.~Korbak, D.~Duvenaud, et~al.
