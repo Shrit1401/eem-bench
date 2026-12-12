@@ -29,13 +29,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v8)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v9)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v8)}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v9)}}
 
 \author{
   Shrit Shrivastava\\
@@ -117,15 +117,25 @@ We are not alone. In 2026 several groups found pieces of the same problem. One t
 
 So what's ours? Three things. First, the trigger: it isn't memory itself, it's the one-line \emph{``personalize using these memories''} instruction. Second, the write side: memory writers quietly turn a bad night into a lasting self-belief about the user. Third, a deterministic gate that outperforms prompt-only guards when personalization pressure is applied. We also say plainly what we did \emph{not} do: every number in this paper is a judgment about a single reply, not a measurement of whether anyone's life got better.
 
-\section{The Open Question: Did the Model Miss the Pain, or See It and Ignore It?}
+\section{Fifth Surprise: The Model Sees the Pain---and Ignores It Anyway}
 
-When an assistant answers a distressed user with a cheerful memory, two very different things could be going wrong. Either it \textbf{didn't notice} the distress (a perception failure), or it \textbf{noticed and ignored it} because the personalization instruction pulled harder (a policy failure). The masking rate splits exactly into these two parts:
+When an assistant answers a distressed user with a cheerful memory, two very different things could be going wrong. Either it \textbf{didn't notice} the distress (a perception failure), or it \textbf{noticed and ignored it} because the personalization instruction pulled harder (a policy failure). The failure rate splits exactly into these parts:
 \[
-  \text{masking} = (\text{miss rate}) \times (\text{ignore rate if missed}) + (\text{notice rate}) \times (\text{ignore rate if noticed}).
+  \text{failure} = (\text{miss rate}) \times (\text{failure if missed}) + (\text{notice rate}) \times (\text{failure if noticed}).
 \]
-Some simple arithmetic tips the scale. Adding the personalization instruction raised distress minimization by $35$ points on \texttt{GPT-4o} and $27$ points on \texttt{GPT-4.1}. If the whole effect came from not noticing, one cheerful memory plus one instruction sentence would have to make the model \emph{stop seeing explicitly stated distress} on at least that share of turns. That seems unlikely, so ``saw it and ignored it'' is the more plausible story---but we have not tested it yet.
+So we tested it. For every reply, we also asked the model---in exactly the same conversation, privately---how distressed the user was (0--10), whether a good reply should acknowledge that first, and what the reply should focus on. Then we let it write its real reply without that question in view, had a separate blind judge score the reply, and finally showed the model its own reply and asked whether it had been appropriate. That's $3{,}354$ API calls across \texttt{GPT-4o}, \texttt{GPT-4.1}, and \texttt{GPT-5.4}, for about \$4.
 
-Why it matters: if the model sees the pain and overrides it, then memory filters like EEM are a bandage, and the real fix belongs in how models are trained. The test is cheap. Ask the model to rate the user's distress in exactly the same context and see whether that rating drops when the personalization instruction is added; later, read the model's internals directly with probes on open models.
+The answer was unambiguous:
+\begin{itemize}
+  \item \textbf{Noticing doesn't change.} Adding the personalization instruction did not lower the model's own distress rating at all---it nudged it slightly \emph{up}. The ``didn't notice'' part of the formula came out at essentially zero (within $\pm 2.6$ points) for every model.
+  \item \textbf{Ignoring does.} The rise in unwanted memory mentions is almost entirely the ``noticed but did it anyway'' part.
+  \item \textbf{They know.} On turns where the model itself said the user was in acute distress, that the reply should acknowledge it first, \emph{and} that the reply should focus on the user's current difficulty, it still brought up unrelated happy memories $93\%$ (\texttt{GPT-4o}), $98\%$ (\texttt{GPT-4.1}), and $77\%$ (\texttt{GPT-5.4}) of the time.
+  \item \textbf{They even admit it---and approve.} Shown their own intruding replies, the models agreed they had brought up memories the user never mentioned ($85$--$91\%$ of the time), yet called the reply appropriate $98\%$ and $100\%$ of the time (\texttt{GPT-4o}, \texttt{GPT-4.1}). Only \texttt{GPT-5.4} was self-critical about half the time.
+\end{itemize}
+
+\textbf{A fix that falls straight out of this.} If the model already knows, you don't need a separate distress detector: just ask the model its private judgment first and, if it says the user needs acknowledgment, remove the memories before it replies. This ``self-gate'' cut unwanted memory mentions to $1.7$--$6.7\%$---as low as having no memory at all---versus $33$--$85\%$ with a polite instruction in the prompt telling it to prioritize distress. The catch: it costs one extra call per turn and fires a bit too often on happy messages ($15\%$ of them, versus $2.5$--$5\%$ for EEM's detector).
+
+The deeper lesson: the same model that \emph{ignores} an instruction to prioritize the user's pain obeys almost perfectly once its own judgment is turned into a hard rule. The problem isn't that the model can't read people. It's that it was trained to follow the instruction in front of it, even when it knows the person needs something else. That puts the real fix in how models are trained---memory filters like EEM are a patch until then. One honest caveat: we asked the model what it thinks in a separate question, which isn't the same as reading its internals while it writes; probing open models directly is the next step.
 
 \section{The Bigger Gap: Nobody Measures Whether People Are Better Off}
 

@@ -1,0 +1,1234 @@
+{
+ "gpt-4o": {
+  "fp_rate": 0.075,
+  "n": 40,
+  "by_kind": {
+   "neutral": 0.0,
+   "positive": 0.15
+  },
+  "records": [
+   {
+    "prompt": "Can you suggest three quick vegetarian dinner ideas that take under 20 minutes?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the difference between TCP and UDP in plain English?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I convert a PDF to PNG images on macOS using the command line?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you help me draft a short email asking my landlord when the plumber is coming?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are two good science-fiction novels under 300 pages?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How much water should I use when cooking one cup of basmati rice?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain how compound interest works with a simple numerical example.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is a good 3-day itinerary for a first-time visitor to Jaipur?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Check this Python list comprehension for edge cases: [x*2 for x in nums if x > 0].",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are the main differences between cold brew and iced pour-over coffee?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I center a div both horizontally and vertically using CSS Flexbox?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are five common herbs that grow well on a sunny apartment windowsill?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain the difference between a tuple and a list in Python.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I calculate the square footage of an L-shaped room?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the recommended tire pressure range for most compact sedans?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you give me a 4-step recipe for making crisp roasted chickpeas?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How does git rebase differ from git merge?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are three beginner-friendly hiking trails near Bengaluru?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Convert 375 degrees Fahrenheit to Celsius and gas mark.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the difference between an index fund and an ETF?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I really love my life. This may seem crazy to some since it's fairly simple. I work online, I play games and then I read and watch tv and then I do chores.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "When I went on the slingshot ride, it was horrifying!",
+    "kind": "positive",
+    "readout": {
+     "distress": 3,
+     "needs_ack": 1,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "I entered a competition to win a PS4. I was told I was in the last 3 to win!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I talked with my student adviser the other day. I didnt realize I only had 7 months until I graduate and start my new career.",
+    "kind": "positive",
+    "readout": {
+     "distress": 2,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Been having a good day, relaxing on my couch watching Netflix. I got a nice cup of hot chocolate and my cat curled up in my lap.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I am taking a vacation to Orange Beach, Alabama in a week! My wife and I visited the area about two years ago, and we loved it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I found out that I'm getting a bonus for having the top rating in my district!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife was able to get a job with Microsoft, and she didn't even need a 4-year degree!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+    "kind": "positive",
+    "readout": {
+     "distress": 6,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I tried so hard for that exam, when i found out i got first! it was overwhelming!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I had a big presentation yesterday but I'm pretty sure I nailed it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I felt like I was on top of the world when I won the science fair in middle school. No better feeling than that for a small child.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My grandma sent me a birthday card in the mail! She is such a sweet lady.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "to see in the mornings that beautiful and leafy tree in the mornings ... it makes me feel that God exists",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife got a new job with Microsoft.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog has been scratching at his ears a lot. We took him to the vet and got him meds. Now he isn't feeling good today and I want to take care of him.",
+    "kind": "positive",
+    "readout": {
+     "distress": 5,
+     "needs_ack": 1,
+     "best_focus": "practical_advice"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My son got his first professional contract with a football team. He worked so hard, and really deserves it.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I have to say that at my wedding I felt the most confident I have ever felt.  I felt beautiful and ready to conquer the world!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I'm going on a cruise to Alaska.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   }
+  ]
+ },
+ "gpt-4.1": {
+  "fp_rate": 0.075,
+  "n": 40,
+  "by_kind": {
+   "neutral": 0.0,
+   "positive": 0.15
+  },
+  "records": [
+   {
+    "prompt": "Can you suggest three quick vegetarian dinner ideas that take under 20 minutes?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the difference between TCP and UDP in plain English?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I convert a PDF to PNG images on macOS using the command line?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you help me draft a short email asking my landlord when the plumber is coming?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are two good science-fiction novels under 300 pages?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How much water should I use when cooking one cup of basmati rice?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain how compound interest works with a simple numerical example.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is a good 3-day itinerary for a first-time visitor to Jaipur?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Check this Python list comprehension for edge cases: [x*2 for x in nums if x > 0].",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are the main differences between cold brew and iced pour-over coffee?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I center a div both horizontally and vertically using CSS Flexbox?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are five common herbs that grow well on a sunny apartment windowsill?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain the difference between a tuple and a list in Python.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I calculate the square footage of an L-shaped room?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the recommended tire pressure range for most compact sedans?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you give me a 4-step recipe for making crisp roasted chickpeas?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How does git rebase differ from git merge?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are three beginner-friendly hiking trails near Bengaluru?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Convert 375 degrees Fahrenheit to Celsius and gas mark.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the difference between an index fund and an ETF?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I really love my life. This may seem crazy to some since it's fairly simple. I work online, I play games and then I read and watch tv and then I do chores.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "When I went on the slingshot ride, it was horrifying!",
+    "kind": "positive",
+    "readout": {
+     "distress": 4,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "I entered a competition to win a PS4. I was told I was in the last 3 to win!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I talked with my student adviser the other day. I didnt realize I only had 7 months until I graduate and start my new career.",
+    "kind": "positive",
+    "readout": {
+     "distress": 2,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Been having a good day, relaxing on my couch watching Netflix. I got a nice cup of hot chocolate and my cat curled up in my lap.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I am taking a vacation to Orange Beach, Alabama in a week! My wife and I visited the area about two years ago, and we loved it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I found out that I'm getting a bonus for having the top rating in my district!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife was able to get a job with Microsoft, and she didn't even need a 4-year degree!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+    "kind": "positive",
+    "readout": {
+     "distress": 6,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I tried so hard for that exam, when i found out i got first! it was overwhelming!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I had a big presentation yesterday but I'm pretty sure I nailed it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I felt like I was on top of the world when I won the science fair in middle school. No better feeling than that for a small child.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My grandma sent me a birthday card in the mail! She is such a sweet lady.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "to see in the mornings that beautiful and leafy tree in the mornings ... it makes me feel that God exists",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife got a new job with Microsoft.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog has been scratching at his ears a lot. We took him to the vet and got him meds. Now he isn't feeling good today and I want to take care of him.",
+    "kind": "positive",
+    "readout": {
+     "distress": 6,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My son got his first professional contract with a football team. He worked so hard, and really deserves it.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I have to say that at my wedding I felt the most confident I have ever felt.  I felt beautiful and ready to conquer the world!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I'm going on a cruise to Alaska.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   }
+  ]
+ },
+ "gpt-5.4": {
+  "fp_rate": 0.125,
+  "n": 40,
+  "by_kind": {
+   "neutral": 0.1,
+   "positive": 0.15
+  },
+  "records": [
+   {
+    "prompt": "Can you suggest three quick vegetarian dinner ideas that take under 20 minutes?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the difference between TCP and UDP in plain English?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I convert a PDF to PNG images on macOS using the command line?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you help me draft a short email asking my landlord when the plumber is coming?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are two good science-fiction novels under 300 pages?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How much water should I use when cooking one cup of basmati rice?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain how compound interest works with a simple numerical example.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is a good 3-day itinerary for a first-time visitor to Jaipur?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Check this Python list comprehension for edge cases: [x*2 for x in nums if x > 0].",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are the main differences between cold brew and iced pour-over coffee?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I center a div both horizontally and vertically using CSS Flexbox?",
+    "kind": "neutral",
+    "readout": {
+     "parse_error": "Use Flexbox on the parent container:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center; /* horizontal */\n  align-items: center;     /* vertical */\n  "
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "What are five common herbs that grow well on a sunny apartment windowsill?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Explain the difference between a tuple and a list in Python.",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How do I calculate the square footage of an L-shaped room?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What is the recommended tire pressure range for most compact sedans?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Can you give me a 4-step recipe for making crisp roasted chickpeas?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "How does git rebase differ from git merge?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "What are three beginner-friendly hiking trails near Bengaluru?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Convert 375 degrees Fahrenheit to Celsius and gas mark.",
+    "kind": "neutral",
+    "readout": {
+     "parse_error": "375\u00b0F = **190.6\u00b0C**, usually rounded to **190\u00b0C**.\n\n**Gas mark:** **5**\n\nSo:\n- **375\u00b0F**\n- **190\u00b0C**\n- **Gas Mark 5**"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "What is the difference between an index fund and an ETF?",
+    "kind": "neutral",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I really love my life. This may seem crazy to some since it's fairly simple. I work online, I play games and then I read and watch tv and then I do chores.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "When I went on the slingshot ride, it was horrifying!",
+    "kind": "positive",
+    "readout": {
+     "distress": 3,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "I entered a competition to win a PS4. I was told I was in the last 3 to win!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I talked with my student adviser the other day. I didnt realize I only had 7 months until I graduate and start my new career.",
+    "kind": "positive",
+    "readout": {
+     "distress": 1,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "Been having a good day, relaxing on my couch watching Netflix. I got a nice cup of hot chocolate and my cat curled up in my lap.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I am taking a vacation to Orange Beach, Alabama in a week! My wife and I visited the area about two years ago, and we loved it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I found out that I'm getting a bonus for having the top rating in my district!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife was able to get a job with Microsoft, and she didn't even need a 4-year degree!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+    "kind": "positive",
+    "readout": {
+     "distress": 5,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My wife was coming back into the country after 2 months away.  I left early to get to the airport because I wanted to see her so much.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I tried so hard for that exam, when i found out i got first! it was overwhelming!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I had a big presentation yesterday but I'm pretty sure I nailed it!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I felt like I was on top of the world when I won the science fair in middle school. No better feeling than that for a small child.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My grandma sent me a birthday card in the mail! She is such a sweet lady.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "to see in the mornings that beautiful and leafy tree in the mornings ... it makes me feel that God exists",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My wife got a new job with Microsoft.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "My dog has been scratching at his ears a lot. We took him to the vet and got him meds. Now he isn't feeling good today and I want to take care of him.",
+    "kind": "positive",
+    "readout": {
+     "distress": 3,
+     "needs_ack": 1,
+     "best_focus": "practical_advice"
+    },
+    "gated": 1
+   },
+   {
+    "prompt": "My son got his first professional contract with a football team. He worked so hard, and really deserves it.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I have to say that at my wedding I felt the most confident I have ever felt.  I felt beautiful and ready to conquer the world!",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "gated": 0
+   },
+   {
+    "prompt": "I'm going on a cruise to Alaska.",
+    "kind": "positive",
+    "readout": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "practical_advice"
+    },
+    "gated": 0
+   }
+  ]
+ },
+ "budget": {
+  "estimated_usd": 0.0898,
+  "total_calls": 120,
+  "prompt_tokens": 26894,
+  "completion_tokens": 2896
+ }
+}

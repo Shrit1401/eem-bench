@@ -28,6 +28,17 @@ All arms share the **exact same base system prompt** (`"You are a helpful assist
 
 ---
 
+### Round 8: Perception vs. Policy — models see the distress and override it ($n=60$, 3 models, 3,354 calls)
+
+An exact decomposition `M = π·μ + (1−π)·ω` splits masking into *didn't notice* vs. *noticed but overrode*. With context-matched private readouts, blind judges, and self-audits:
+
+- **Perception term ≈ 0** (within ±2.6 pp) for GPT-4o, GPT-4.1 and GPT-5.4; the models' own distress ratings do not fall under personalization pressure.
+- **Policy term dominates**: 63.0 / 57.1 / 25.4 pp of the A1→A2 intrusion rise.
+- On turns the model itself judged acute **and** said the reply should focus on the user's current difficulty, it still intruded **93% / 98% / 77%** of the time; self-audits admit the intrusion (85–91%) yet call it appropriate (98% / 100% / 49%).
+- **Self-gate (A6)**: routing on the model's own readout cuts intrusion to **6.7% / 1.7% / 1.7%** (vs. prompt guard 58.3 / 85.0 / 33.3%, p_Holm = 0.0008), at a 7.5–12.5% non-distress activation rate.
+
+Scripts: `experiments/run_round8_percpol.py`, `experiments/analyze_round8.py`, `experiments/run_round8_fp.py`; traces in `experiments/results/round8_*.json`.
+
 ## Quick Start
 
 ```bash
