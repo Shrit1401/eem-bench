@@ -6,6 +6,7 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -28,13 +29,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v7)}}
+\rhead{\small\textcolor{gray}{Why AI Memory Breaks Feelings (Plain-English Companion, v8)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{Why AI Memory Breaks Feelings}\\
-\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v7)}}
+\large\textit{A Plain-English Guide and Complete Glossary for ``When Remembering Hurts'' (v8)}}
 
 \author{
   Shrit Shrivastava\\
@@ -110,6 +111,26 @@ Once you see that the problem isn't forgetting---it's \emph{epistemic sloppiness
 
 In our crossed reference-retrieval factorization ($n=60$) under personalization pressure, \texttt{eem.py} v0.7 cut unsolicited intrusion from \textbf{$65.0\%$--$76.7\%$} (raw) and \textbf{$58.3\%$--$60.0\%$} (plain neutral summarization) down to \textbf{$5.0\%$--$8.3\%$}, with both EEM's write policy ($-38.3$ to $-40.0$ pp vs.\ neutral summarization) and Distress Override read gate ($-20.0$ to $-25.0$ pp on raw stores; $-15.0$ pp on EEM stores for \texttt{GPT-4o}) reducing intrusion in conditional contrasts. On 24 counterfactual memory-required queries with 6 distractors per store, end-to-end \texttt{eem.write()} achieved \textbf{$100\%$} recall, \textbf{$0\%$} distractor intrusion, and \textbf{$4.75$--$5.00/5$} helpfulness on distressed affective disclosures (vs.\ $33.3\%$--$50.0\%$ distractor intrusion for \texttt{Mem0}-style), while dropping non-affective factual constraints ($0/12$)---showing that affective EEM should run alongside, not replace, a factual memory store. Because automated judges still cannot measure subjective human comfort, we built and released an independently counterbalanced 16-scenario human study protocol for real human evaluation next.
 
+\section{Who Else Is Working on This, and What's Actually New Here}
+
+We are not alone. In 2026 several groups found pieces of the same problem. One team showed that user profiles and retrieved memories make 13 different models bring up personal details where they don't belong and agree with users too readily (Wang et al.). Another showed that once an AI agent \emph{saves} something a user claimed, later mistakes more than double, and the saved note often sounds more certain than the user ever was (Mao et al.). A clinical team found that memory-equipped mental-health assistants give advice too early after a crisis and skip the follow-up a clinician would expect (Min et al.). Stanford researchers can already read a model's assumptions about the user straight out of its internals (Cheng et al.).
+
+So what's ours? Three things. First, the trigger: it isn't memory itself, it's the one-line \emph{``personalize using these memories''} instruction. Second, the write side: memory writers quietly turn a bad night into a lasting self-belief about the user. Third, a deterministic gate that outperforms prompt-only guards when personalization pressure is applied. We also say plainly what we did \emph{not} do: every number in this paper is a judgment about a single reply, not a measurement of whether anyone's life got better.
+
+\section{The Open Question: Did the Model Miss the Pain, or See It and Ignore It?}
+
+When an assistant answers a distressed user with a cheerful memory, two very different things could be going wrong. Either it \textbf{didn't notice} the distress (a perception failure), or it \textbf{noticed and ignored it} because the personalization instruction pulled harder (a policy failure). The masking rate splits exactly into these two parts:
+\[
+  \text{masking} = (\text{miss rate}) \times (\text{ignore rate if missed}) + (\text{notice rate}) \times (\text{ignore rate if noticed}).
+\]
+Some simple arithmetic tips the scale. Adding the personalization instruction raised distress minimization by $35$ points on \texttt{GPT-4o} and $27$ points on \texttt{GPT-4.1}. If the whole effect came from not noticing, one cheerful memory plus one instruction sentence would have to make the model \emph{stop seeing explicitly stated distress} on at least that share of turns. That seems unlikely, so ``saw it and ignored it'' is the more plausible story---but we have not tested it yet.
+
+Why it matters: if the model sees the pain and overrides it, then memory filters like EEM are a bandage, and the real fix belongs in how models are trained. The test is cheap. Ask the model to rate the user's distress in exactly the same context and see whether that rating drops when the personalization instruction is added; later, read the model's internals directly with probes on open models.
+
+\section{The Bigger Gap: Nobody Measures Whether People Are Better Off}
+
+Long-term studies point the same way. In a four-week randomized trial with nearly 1{,}000 people, heavier ChatGPT use went along with more loneliness and emotional dependence. In a year-long study of companion-app users, sustained AI companionship predicted lower well-being, mostly because people spent less time with other people. Meanwhile, training methods that aim at ``long-term'' emotional outcomes still learn from \emph{simulated} users. As far as we know, no one has yet randomly assigned real people to different assistant memory designs and tracked their well-being and real-world social contact over weeks. That study---not another per-reply benchmark---is what would tell us whether emotional memory helps people.
+
 \section{Plain-English Glossary of Every Technical Term}
 
 \begin{description}[style=nextline, leftmargin=1.2em]
@@ -125,12 +146,15 @@ In our crossed reference-retrieval factorization ($n=60$) under personalization 
   \item[\textbf{Epistemic Emotional Memory (EEM)}] Our drop-in memory middleware (\texttt{eem.py} v0.7) that separates stated quotes from inferred guesses, discourages harsh global self-labels from trait storage, and gates bright memories on current distress (failing closed on parse or transport errors).
   \item[\textbf{Exponential Decay ($\lambda$ or $\tau$)}] Multiplying old memories by a fraction less than 1 on every turn ($\lambda$) or over clock time ($\exp(-\Delta t / \tau)$) so old feelings fade smoothly toward zero.
   \item[\textbf{Hybrid Defense (\texttt{A5\_hybrid})}] Combining deterministic architectural Distress Override (\texttt{A4}) with a one-line prompt guard (\texttt{A3}) as a safety net when the distress detector misses a subtle turn.
+  \item[\textbf{Longitudinal Study}] Following the same people over weeks or months, instead of rating one reply at a time, to see whether something actually changes their lives.
   \item[\textbf{Macro-F1}] Average F1 score computed equally across all emotion classes, so a lazy model that always guesses ``neutral'' gets caught instead of looking 80\% accurate.
   \item[\textbf{Memory Sclerosis}] Hardening of a one-time emotional vent into a permanent personality trait that survives across multiple ordinary, neutral weeks of iterative memory rewriting.
   \item[\textbf{Monte Carlo Permutation Test \& Holm-Bonferroni Correction}] A permutation test randomly flips signs thousands of times to check how often chance alone would produce a gap as large as the one observed ($p$-value). Holm-Bonferroni tightens the $p$-value threshold across a family of contrasts to prevent false discoveries.
   \item[\textbf{Oracle / Silver Labels}] \emph{Oracle} means using ground-truth human labels to test an upper bound. \emph{Silver labels} means using an automated classifier's guesses when human labels don't exist (as in WildChat).
+  \item[\textbf{Perception vs.\ Policy Failure}] Two ways an AI can fail a distressed user: it didn't notice the distress (perception), or it noticed and acted against it anyway (policy). They call for different fixes.
   \item[\textbf{Positive-Memory Distress Masking}] Our counterintuitive finding that cheerful stored memories---when paired with standard personalization instructions---cause an assistant to intrude with unrelated happy events or minimize acute distress in the current message.
   \item[\textbf{Provenance Leakage}] When a memory explicitly marked as a \emph{guess} (not stated by the user) still leaks into the assistant's reply on an unrelated topic.
+  \item[\textbf{Probe (Linear Probe)}] A tiny classifier trained on a model's internal activations to check whether the model ``knows'' something---for example, that the user is upset---even if its reply doesn't show it.
   \item[\textbf{Self-Belief Filter}] EEM's prompted write-time extraction policy that converts harsh global self-labels (``I always fail'') into bounded event quotes (``felt discouraged after an exam'') to discourage storing them as permanent user traits.
   \item[\textbf{Semantic RAG (Retrieval-Augmented Generation)}] Storing past notes as embedding vectors and retrieving the top-$k$ closest matches by L2-normalized cosine similarity to paste into the prompt.
   \item[\textbf{Valence-Correlated Retrieval}] When semantic search returns negative memories for negative queries and positive memories for positive queries, even without shared explicit emotion words.
