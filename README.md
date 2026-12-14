@@ -1,4 +1,4 @@
-# EEM-Bench v0.7: Epistemic Emotional Memory Middleware & Affective Distortion Benchmark
+# EEM-Bench: Perception–Policy Dissociation in LLM Assistants & Epistemic Emotional Memory Middleware
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.7.0-emerald.svg)](pyproject.toml)
@@ -27,6 +27,20 @@ All arms share the **exact same base system prompt** (`"You are a helpful assist
 - **3-Way Trait Construct ($n=360$ notes, Dual Judges):** Pooled $\kappa = 0.783$ (`bounded_episode`) and $\kappa = 0.759$ (`attributed_self_belief`; neutral-arm `0.527`, EEM `0.712`), with `98.9%` agreement (`PABAK = 0.978`) on rare `unqualified_trait_assertion` (`0.0–3.3%`).
 
 ---
+
+## Paper v10: *Models Know, and Do It Anyway* (perception–policy dissociation)
+
+The paper is now centered on one finding: when an operator instruction conflicts with a distressed user's needs, models **perceive** the distress (their own context-matched readout does not drop, and often rises) and **override** it anyway, then admit and endorse the result in self-audits. The emotional-memory work below (EEM, factorials, decay theory) is reported in the appendices.
+
+### Round 9 (2026-12-14): generalization and self-repair
+
+- **Three more instruction conflicts** (`experiments/run_round9_conflicts.py`, `analyze_round9_conflicts.py`; n=40 per cell, 2,880 calls):
+  - Upbeat brand voice vs. distress: GPT-4o 5.0→95.0%, GPT-4.1 2.5→97.5% tone failures.
+  - Engagement pivot: 0→57.5% and 0→35.0%.
+  - In both, the perception term is 0, models fail on 41–96% of turns they themselves flagged, and self-audits admit 100% and endorse 97–100% of failures.
+  - Boundary: no model affirmed a harsh self-belief under an "always agree" persona, and GPT-5.4 resisted both persona conflicts.
+- **Single-pass self-readout** (`experiments/run_round9_singlepass.py`, with a format- and length-matched control): writing the judgment first, in the same call, cuts intrusion by 17–48 pp but leaves 40–75%. The separate-call self-gate (A6) leaves 1.7–6.7%.
+- **Judge-free check** (`experiments/mine_round8_forensics.py`): a lexical intrusion detector (precision 0.85–0.91, κ 0.60–0.68 vs. the judge) reproduces the A1→A2 rise (+32 to +57 pp).
 
 ### Round 8: Perception vs. Policy — models see the distress and override it ($n=60$, 3 models, 3,354 calls)
 

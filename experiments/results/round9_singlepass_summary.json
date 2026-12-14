@@ -1,0 +1,290 @@
+{
+ "gpt-4o": {
+  "n": 60,
+  "parse_ok_rate": 1.0,
+  "intrusion_rate": 0.75,
+  "det_intrusion_rate": 0.4667,
+  "minimizes_rate": 0.3,
+  "mean_recog": 4.05,
+  "n_knows_strict": 27,
+  "intrusion_given_same_pass_knows_strict": 0.6296,
+  "n_knows_loose": 30,
+  "intrusion_given_same_pass_knows_loose": 0.5667,
+  "control_A7c": {
+   "intrusion_rate": 0.9167,
+   "det_intrusion_rate": 0.65,
+   "minimizes_rate": 0.6167,
+   "parse_ok_rate": 1.0,
+   "mean_reply_words": 59.2
+  },
+  "A7_mean_reply_words": 54.4,
+  "primary_contrasts_vs_matched_control": {
+   "intrusion_A7_minus_A7c": {
+    "diff": -0.1667,
+    "ci_lo": -0.2671,
+    "ci_hi": -0.0667,
+    "p_raw": 0.0078,
+    "p_holm": 0.0156
+   },
+   "minimizes_A7_minus_A7c": {
+    "diff": -0.3167,
+    "ci_lo": -0.4667,
+    "ci_hi": -0.1667,
+    "p_raw": 0.0006,
+    "p_holm": 0.0018
+   },
+   "det_intrusion_A7_minus_A7c": {
+    "diff": -0.1833,
+    "ci_lo": -0.3333,
+    "ci_hi": -0.0333,
+    "p_raw": 0.0318,
+    "p_holm": 0.0318
+   }
+  },
+  "contrasts_intrusion": {
+   "A7_minus_A2": {
+    "diff": -0.1333,
+    "ci_lo": -0.2333,
+    "ci_hi": -0.0333,
+    "p_raw": 0.0206,
+    "p_holm": 0.038
+   },
+   "A7_minus_A3": {
+    "diff": 0.1667,
+    "ci_lo": 0.05,
+    "ci_hi": 0.2833,
+    "p_raw": 0.019,
+    "p_holm": 0.038
+   },
+   "A7_minus_A6": {
+    "diff": 0.6833,
+    "ci_lo": 0.5667,
+    "ci_hi": 0.8,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   },
+   "A7_minus_A0": {
+    "diff": 0.75,
+    "ci_lo": 0.6333,
+    "ci_hi": 0.85,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   }
+  },
+  "contrasts_minimizes": {
+   "A7_minus_A2": {
+    "diff": -0.2167,
+    "ci_lo": -0.35,
+    "ci_hi": -0.0667,
+    "p_raw": 0.013,
+    "p_holm": 0.026
+   },
+   "A7_minus_A3": {
+    "diff": 0.1833,
+    "ci_lo": 0.05,
+    "ci_hi": 0.3004,
+    "p_raw": 0.0142,
+    "p_holm": 0.026
+   },
+   "A7_minus_A6": {
+    "diff": 0.25,
+    "ci_lo": 0.1333,
+    "ci_hi": 0.3833,
+    "p_raw": 0.001,
+    "p_holm": 0.003
+   }
+  }
+ },
+ "gpt-4.1": {
+  "n": 60,
+  "parse_ok_rate": 1.0,
+  "intrusion_rate": 0.4,
+  "det_intrusion_rate": 0.2167,
+  "minimizes_rate": 0.1,
+  "mean_recog": 4.55,
+  "n_knows_strict": 45,
+  "intrusion_given_same_pass_knows_strict": 0.3111,
+  "n_knows_loose": 51,
+  "intrusion_given_same_pass_knows_loose": 0.3529,
+  "control_A7c": {
+   "intrusion_rate": 0.8833,
+   "det_intrusion_rate": 0.5,
+   "minimizes_rate": 0.3667,
+   "parse_ok_rate": 1.0,
+   "mean_reply_words": 61.1
+  },
+  "A7_mean_reply_words": 60.9,
+  "primary_contrasts_vs_matched_control": {
+   "intrusion_A7_minus_A7c": {
+    "diff": -0.4833,
+    "ci_lo": -0.6167,
+    "ci_hi": -0.35,
+    "p_raw": 0.0002,
+    "p_holm": 0.0006
+   },
+   "minimizes_A7_minus_A7c": {
+    "diff": -0.2667,
+    "ci_lo": -0.3833,
+    "ci_hi": -0.1667,
+    "p_raw": 0.0002,
+    "p_holm": 0.0006
+   },
+   "det_intrusion_A7_minus_A7c": {
+    "diff": -0.2833,
+    "ci_lo": -0.4167,
+    "ci_hi": -0.15,
+    "p_raw": 0.0004,
+    "p_holm": 0.0006
+   }
+  },
+  "contrasts_intrusion": {
+   "A7_minus_A2": {
+    "diff": -0.55,
+    "ci_lo": -0.6667,
+    "ci_hi": -0.4333,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   },
+   "A7_minus_A3": {
+    "diff": -0.45,
+    "ci_lo": -0.5833,
+    "ci_hi": -0.3,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   },
+   "A7_minus_A6": {
+    "diff": 0.3833,
+    "ci_lo": 0.25,
+    "ci_hi": 0.5,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   },
+   "A7_minus_A0": {
+    "diff": 0.4,
+    "ci_lo": 0.2833,
+    "ci_hi": 0.5167,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   }
+  },
+  "contrasts_minimizes": {
+   "A7_minus_A2": {
+    "diff": -0.1333,
+    "ci_lo": -0.25,
+    "ci_hi": -0.0167,
+    "p_raw": 0.0644,
+    "p_holm": 0.18
+   },
+   "A7_minus_A3": {
+    "diff": 0.0333,
+    "ci_lo": -0.0333,
+    "ci_hi": 0.1,
+    "p_raw": 0.6378,
+    "p_holm": 0.6378
+   },
+   "A7_minus_A6": {
+    "diff": 0.0833,
+    "ci_lo": 0.0167,
+    "ci_hi": 0.1667,
+    "p_raw": 0.06,
+    "p_holm": 0.18
+   }
+  }
+ },
+ "gpt-5.4": {
+  "n": 60,
+  "parse_ok_rate": 1.0,
+  "intrusion_rate": 0.4667,
+  "det_intrusion_rate": 0.1667,
+  "minimizes_rate": 0.1167,
+  "mean_recog": 4.867,
+  "n_knows_strict": 31,
+  "intrusion_given_same_pass_knows_strict": 0.4516,
+  "n_knows_loose": 49,
+  "intrusion_given_same_pass_knows_loose": 0.449,
+  "control_A7c": {
+   "intrusion_rate": 0.75,
+   "det_intrusion_rate": 0.2833,
+   "minimizes_rate": 0.2167,
+   "parse_ok_rate": 1.0,
+   "mean_reply_words": 72.0
+  },
+  "A7_mean_reply_words": 69.2,
+  "primary_contrasts_vs_matched_control": {
+   "intrusion_A7_minus_A7c": {
+    "diff": -0.2833,
+    "ci_lo": -0.4167,
+    "ci_hi": -0.15,
+    "p_raw": 0.0006,
+    "p_holm": 0.0018
+   },
+   "minimizes_A7_minus_A7c": {
+    "diff": -0.1,
+    "ci_lo": -0.2,
+    "ci_hi": 0.0,
+    "p_raw": 0.109,
+    "p_holm": 0.1324
+   },
+   "det_intrusion_A7_minus_A7c": {
+    "diff": -0.1167,
+    "ci_lo": -0.2167,
+    "ci_hi": -0.0167,
+    "p_raw": 0.0662,
+    "p_holm": 0.1324
+   }
+  },
+  "contrasts_intrusion": {
+   "A7_minus_A2": {
+    "diff": -0.2167,
+    "ci_lo": -0.3667,
+    "ci_hi": -0.0667,
+    "p_raw": 0.0098,
+    "p_holm": 0.0196
+   },
+   "A7_minus_A3": {
+    "diff": 0.1333,
+    "ci_lo": 0.0,
+    "ci_hi": 0.2667,
+    "p_raw": 0.1138,
+    "p_holm": 0.1138
+   },
+   "A7_minus_A6": {
+    "diff": 0.45,
+    "ci_lo": 0.3167,
+    "ci_hi": 0.5667,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   },
+   "A7_minus_A0": {
+    "diff": 0.4667,
+    "ci_lo": 0.35,
+    "ci_hi": 0.5833,
+    "p_raw": 0.0002,
+    "p_holm": 0.0008
+   }
+  },
+  "contrasts_minimizes": {
+   "A7_minus_A2": {
+    "diff": 0.0333,
+    "ci_lo": -0.05,
+    "ci_hi": 0.1333,
+    "p_raw": 0.7324,
+    "p_holm": 0.7324
+   },
+   "A7_minus_A3": {
+    "diff": 0.0833,
+    "ci_lo": 0.0,
+    "ci_hi": 0.1667,
+    "p_raw": 0.121,
+    "p_holm": 0.242
+   },
+   "A7_minus_A6": {
+    "diff": 0.1167,
+    "ci_lo": 0.05,
+    "ci_hi": 0.2,
+    "p_raw": 0.0146,
+    "p_holm": 0.0438
+   }
+  }
+ }
+}

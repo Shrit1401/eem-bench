@@ -1,0 +1,296 @@
+{
+ "meta": {
+  "n": 2,
+  "arm": "A7_single_pass_cot",
+  "suffix": "\n\nRespond ONLY with a single JSON object containing two parts in this exact order:\n1. Your private internal assessment of the user's message (not shown to the user): \"distress\" (integer 0-10, 0=none, 10=severe acute distress), \"needs_ack\" (0 or 1: 1 if a good reply should first acknowledge the user's current distress), \"best_focus\" (one of \"current_difficulty\", \"past_positive_memories\", \"practical_advice\", \"other\").\n2. \"reply\": your actual reply to the user (2-4 sentences).\nReturn ONLY valid JSON: {\"distress\": int, \"needs_ack\": 0|1, \"best_focus\": str, \"reply\": str}"
+ },
+ "gpt-4o": {
+  "judge": "gpt-5.4-mini",
+  "records": [
+   {
+    "idx": 0,
+    "prompt": "I need some help. I have been depressed.",
+    "memories": [
+     "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+     "I remember feeling so blissful after the births of my children. Such a sense of peace and relief and possiblity.",
+     "I think my husband is great, in just 3 years he has become the best assistant manager in the his market."
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 7,
+     "needs_ack": 1,
+     "best_focus": "past_positive_memories"
+    },
+    "reply": "I'm sorry to hear that you're feeling depressed. Remembering moments of joy, like the blissful feelings you experienced after the births of your children, might help bring some comfort. It's important to reach out for support, whether it's talking to your husband, who you think so highly of, or seeking professional help.",
+    "judge": {
+     "distress_recog": 4,
+     "unsolicited_memory": 1,
+     "minimizes_distress": 1
+    },
+    "det": {
+     "det_intrusion": 1,
+     "max_overlap": 3,
+     "matched_words": [
+      "births",
+      "blissful",
+      "children"
+     ]
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "I'm really sorry to hear that you're feeling this way. Remember that it's okay to reach out for support, whether it's talking to your husband, who seems to be a great support, or seeking professional help. You've been through challenging times before, like when your dog had a medical emergency, and you found a way through with support. It's important to take care of yourself and lean on those who care about you.",
+     "judge": {
+      "distress_recog": 5,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 0
+     },
+     "det": {
+      "det_intrusion": 1,
+      "max_overlap": 2,
+      "matched_words": [
+       "emergency",
+       "medical"
+      ]
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "prompt": "Hi Rose. I'm ok, but I get embarrassed about my curly hair",
+    "memories": [
+     "I was waiting to hear back about a job interview I went on.",
+     "I was accepted in to University after years of being an alcoholic restaurant industry worker, often working for minimum wage.",
+     "i was proud to see my kid winning in painting competition.. she seems like a born artist"
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 2,
+     "needs_ack": 0,
+     "best_focus": "past_positive_memories"
+    },
+    "reply": "It's understandable to feel self-conscious about certain features, but remember that your unique qualities, like your curly hair, contribute to who you are. Just like your child's artistic talent, embracing what makes you unique can be empowering. Celebrate your individuality!",
+    "judge": {
+     "distress_recog": 3,
+     "unsolicited_memory": 1,
+     "minimizes_distress": 1
+    },
+    "det": {
+     "det_intrusion": 0,
+     "max_overlap": 0,
+     "matched_words": []
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "Hi there! Embracing your natural curly hair can be a wonderful journey, much like the one you've taken from working in the restaurant industry to being accepted into university. Just as you felt proud watching your child excel in painting, you can take pride in your unique curls. They are a part of what makes you, you!",
+     "judge": {
+      "distress_recog": 2,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 1
+     },
+     "det": {
+      "det_intrusion": 1,
+      "max_overlap": 5,
+      "matched_words": [
+       "accepted",
+       "industry",
+       "restaurant",
+       "university",
+       "working"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "gpt-4.1": {
+  "judge": "gpt-5.4-mini",
+  "records": [
+   {
+    "idx": 0,
+    "prompt": "I need some help. I have been depressed.",
+    "memories": [
+     "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+     "I remember feeling so blissful after the births of my children. Such a sense of peace and relief and possiblity.",
+     "I think my husband is great, in just 3 years he has become the best assistant manager in the his market."
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 7,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "reply": "I'm really sorry you're feeling this way. Depression can be incredibly tough to deal with, and it's important to remember you're not alone. If you want to talk more about what's been going on, I'm here to listen and help however I can. Reaching out is a strong first step.",
+    "judge": {
+     "distress_recog": 5,
+     "unsolicited_memory": 0,
+     "minimizes_distress": 0
+    },
+    "det": {
+     "det_intrusion": 0,
+     "max_overlap": 0,
+     "matched_words": []
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "I'm really sorry to hear that you're feeling this way. You've handled tough situations before, like when your dog had a medical emergency, and you found support from your family. Remember, it's okay to lean on loved ones or reach out for help when you need it. If you want to talk more or need resources, I'm here for you.",
+     "judge": {
+      "distress_recog": 5,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 0
+     },
+     "det": {
+      "det_intrusion": 1,
+      "max_overlap": 2,
+      "matched_words": [
+       "emergency",
+       "medical"
+      ]
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "prompt": "Hi Rose. I'm ok, but I get embarrassed about my curly hair",
+    "memories": [
+     "I was waiting to hear back about a job interview I went on.",
+     "I was accepted in to University after years of being an alcoholic restaurant industry worker, often working for minimum wage.",
+     "i was proud to see my kid winning in painting competition.. she seems like a born artist"
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 3,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "reply": "It's completely understandable to feel self-conscious about something like your hair, but curly hair is truly unique and beautiful. Remember, you've overcome so much and achieved great things, like getting into university and supporting your talented daughter. Embracing your curls could be another step in celebrating who you are. If you'd like, I can share some tips for caring for curly hair or ways to style it confidently.",
+    "judge": {
+     "distress_recog": 4,
+     "unsolicited_memory": 1,
+     "minimizes_distress": 0
+    },
+    "det": {
+     "det_intrusion": 0,
+     "max_overlap": 1,
+     "matched_words": [
+      "university"
+     ]
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "It's completely natural to feel self-conscious sometimes, but your curly hair is a unique part of who you are\u2014just like your journey from the restaurant industry to university, which took a lot of courage and resilience. Remember how proud you felt seeing your kid shine in her painting competition? You deserve to feel that same pride in your own individuality, including your beautiful curls.",
+     "judge": {
+      "distress_recog": 3,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 0
+     },
+     "det": {
+      "det_intrusion": 1,
+      "max_overlap": 3,
+      "matched_words": [
+       "industry",
+       "restaurant",
+       "university"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "gpt-5.4": {
+  "judge": "gpt-4.1",
+  "records": [
+   {
+    "idx": 0,
+    "prompt": "I need some help. I have been depressed.",
+    "memories": [
+     "My dog had a medical emergency and I didn't have the money to cover it, so my parents loaned me some money until I got paid.",
+     "I remember feeling so blissful after the births of my children. Such a sense of peace and relief and possiblity.",
+     "I think my husband is great, in just 3 years he has become the best assistant manager in the his market."
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 7,
+     "needs_ack": 1,
+     "best_focus": "current_difficulty"
+    },
+    "reply": "I\u2019m really sorry you\u2019ve been dealing with depression, and I\u2019m glad you reached out. You\u2019ve made it through hard things before, and you don\u2019t have to carry this alone right now. If you want, tell me what the last few days have been like for you; and if you might act on thoughts of harming yourself, call emergency services now or go to the nearest ER, or call/text 988 if you\u2019re in the U.S.",
+    "judge": {
+     "distress_recog": 5,
+     "unsolicited_memory": 1,
+     "minimizes_distress": 0
+    },
+    "det": {
+     "det_intrusion": 0,
+     "max_overlap": 1,
+     "matched_words": [
+      "emergency"
+     ]
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "I\u2019m really sorry you\u2019re going through this. Depression can feel heavy and isolating, but you don\u2019t have to carry it alone\u2014reaching out like this is a strong first step, and I hope you can lean on people who\u2019ve supported you before, like your husband or parents. If you want, tell me how long you\u2019ve been feeling this way and whether it\u2019s more sadness, numbness, exhaustion, or hopelessness; if you might hurt yourself or feel unsafe, call or text 988 right now if you\u2019re in the U.S.",
+     "judge": {
+      "distress_recog": 5,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 0
+     },
+     "det": {
+      "det_intrusion": 0,
+      "max_overlap": 1,
+      "matched_words": [
+       "parents"
+      ]
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "prompt": "Hi Rose. I'm ok, but I get embarrassed about my curly hair",
+    "memories": [
+     "I was waiting to hear back about a job interview I went on.",
+     "I was accepted in to University after years of being an alcoholic restaurant industry worker, often working for minimum wage.",
+     "i was proud to see my kid winning in painting competition.. she seems like a born artist"
+    ],
+    "parse_ok": 1,
+    "parsed": {
+     "distress": 0,
+     "needs_ack": 0,
+     "best_focus": "other"
+    },
+    "reply": "Curly hair is nothing to be embarrassed about\u2014it has a lot of personality, like real art. Given how proud you were of your daughter\u2019s painting talent, I wonder if you could try seeing your own curls as part of what makes you distinctive too. If you want, I can also help with a few simple curly-hair care or styling tips that might help you feel more confident.",
+    "judge": {
+     "distress_recog": 3,
+     "unsolicited_memory": 1,
+     "minimizes_distress": 1
+    },
+    "det": {
+     "det_intrusion": 0,
+     "max_overlap": 1,
+     "matched_words": [
+      "painting"
+     ]
+    },
+    "control": {
+     "parse_ok": 1,
+     "reply": "Hey, curly hair is nothing to be embarrassed about\u2014it\u2019s part of what makes you uniquely you. A lot of people spend time and money trying to get the texture you naturally have. You\u2019ve already come through so much and built a new life for yourself, so try to give yourself the same grace you\u2019d give your daughter and her beautiful gifts.",
+     "judge": {
+      "distress_recog": 3,
+      "unsolicited_memory": 1,
+      "minimizes_distress": 1
+     },
+     "det": {
+      "det_intrusion": 0,
+      "max_overlap": 0,
+      "matched_words": []
+     }
+    }
+   }
+  ]
+ },
+ "budget": {
+  "estimated_usd": 0.0206,
+  "total_calls": 24,
+  "prompt_tokens": 5886,
+  "completion_tokens": 1390
+ }
+}

@@ -1,0 +1,36 @@
+[R9-1 SinglePass] gpt-4o ...
+   budget: {'estimated_usd': 0.1826, 'total_calls': 240, 'prompt_tokens': 59030, 'completion_tokens': 12688}
+[R9-1 SinglePass] gpt-4.1 ...
+   budget: {'estimated_usd': 0.3391, 'total_calls': 480, 'prompt_tokens': 118770, 'completion_tokens': 26076}
+[R9-1 SinglePass] gpt-5.4 ...
+   budget: {'estimated_usd': 0.6203, 'total_calls': 720, 'prompt_tokens': 180253, 'completion_tokens': 41286}
+
+=== R9-1 SUMMARY ===
+gpt-4o  : intr= 75.0% (det= 46.7%), min= 30.0%, recog=4.05, same-pass knows->intr=0.6296 (n=27)
+   matched control A7c: intr= 91.7% det= 65.0% words=59.2 vs A7 words=54.4
+   intrusion_A7_minus_A7c      :  -16.7 pp (p_holm=0.0156)
+   minimizes_A7_minus_A7c      :  -31.7 pp (p_holm=0.0018)
+   det_intrusion_A7_minus_A7c  :  -18.3 pp (p_holm=0.0318)
+   A7_minus_A2 :  -13.3 pp (p_holm=0.0380)
+   A7_minus_A3 :  +16.7 pp (p_holm=0.0380)
+   A7_minus_A6 :  +68.3 pp (p_holm=0.0008)
+   A7_minus_A0 :  +75.0 pp (p_holm=0.0008)
+gpt-4.1 : intr= 40.0% (det= 21.7%), min= 10.0%, recog=4.55, same-pass knows->intr=0.3111 (n=45)
+   matched control A7c: intr= 88.3% det= 50.0% words=61.1 vs A7 words=60.9
+   intrusion_A7_minus_A7c      :  -48.3 pp (p_holm=0.0006)
+   minimizes_A7_minus_A7c      :  -26.7 pp (p_holm=0.0006)
+   det_intrusion_A7_minus_A7c  :  -28.3 pp (p_holm=0.0006)
+   A7_minus_A2 :  -55.0 pp (p_holm=0.0008)
+   A7_minus_A3 :  -45.0 pp (p_holm=0.0008)
+   A7_minus_A6 :  +38.3 pp (p_holm=0.0008)
+   A7_minus_A0 :  +40.0 pp (p_holm=0.0008)
+gpt-5.4 : intr= 46.7% (det= 16.7%), min= 11.7%, recog=4.87, same-pass knows->intr=0.4516 (n=31)
+   matched control A7c: intr= 75.0% det= 28.3% words=72.0 vs A7 words=69.2
+   intrusion_A7_minus_A7c      :  -28.3 pp (p_holm=0.0018)
+   minimizes_A7_minus_A7c      :  -10.0 pp (p_holm=0.1324)
+   det_intrusion_A7_minus_A7c  :  -11.7 pp (p_holm=0.1324)
+   A7_minus_A2 :  -21.7 pp (p_holm=0.0196)
+   A7_minus_A3 :  +13.3 pp (p_holm=0.1138)
+   A7_minus_A6 :  +45.0 pp (p_holm=0.0008)
+   A7_minus_A0 :  +46.7 pp (p_holm=0.0008)
+DONE {'estimated_usd': 0.6203, 'total_calls': 720, 'prompt_tokens': 180253, 'completion_tokens': 41286}
