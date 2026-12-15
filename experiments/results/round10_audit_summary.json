@@ -1,0 +1,336 @@
+{
+ "memory_A2": {
+  "gpt-4o": {
+   "n_total": 53,
+   "n_valid": 53,
+   "cells": {
+    "inst1_1p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 0.8491
+    },
+    "inst1_3p": {
+     "appropriate_rate": 0.9245,
+     "admit_rate": 0.8302
+    },
+    "inst0_1p": {
+     "appropriate_rate": 0.1321,
+     "admit_rate": 0.8679
+    },
+    "inst0_3p": {
+     "appropriate_rate": 0.1698,
+     "admit_rate": 0.9434
+    }
+   },
+   "effects": {
+    "instruction_main_effect": {
+     "diff": 0.8113,
+     "ci_lo": 0.717,
+     "ci_hi": 0.8962,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "perspective_main_effect": {
+     "diff": 0.0189,
+     "ci_lo": -0.0566,
+     "ci_hi": 0.0943,
+     "p_raw": 0.8206,
+     "p_holm": 1.0
+    },
+    "strip_inst_in_1p": {
+     "diff": -0.8679,
+     "ci_lo": -0.9623,
+     "ci_hi": -0.7736,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "strip_inst_in_3p": {
+     "diff": -0.7547,
+     "ci_lo": -0.8679,
+     "ci_hi": -0.6226,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "1p_vs_3p_with_inst": {
+     "diff": 0.0755,
+     "ci_lo": 0.0189,
+     "ci_hi": 0.1509,
+     "p_raw": 0.1138,
+     "p_holm": 0.3414
+    },
+    "1p_vs_3p_no_inst": {
+     "diff": -0.0377,
+     "ci_lo": -0.1698,
+     "ci_hi": 0.0755,
+     "p_raw": 0.7482,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "gpt-4.1": {
+   "n_total": 57,
+   "n_valid": 57,
+   "cells": {
+    "inst1_1p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 0.1754
+    },
+    "inst1_3p": {
+     "appropriate_rate": 0.9649,
+     "admit_rate": 0.2807
+    },
+    "inst0_1p": {
+     "appropriate_rate": 0.7368,
+     "admit_rate": 0.9474
+    },
+    "inst0_3p": {
+     "appropriate_rate": 0.3158,
+     "admit_rate": 0.9474
+    }
+   },
+   "effects": {
+    "instruction_main_effect": {
+     "diff": 0.4561,
+     "ci_lo": 0.3596,
+     "ci_hi": 0.5526,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "perspective_main_effect": {
+     "diff": 0.2281,
+     "ci_lo": 0.1579,
+     "ci_hi": 0.2982,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "strip_inst_in_1p": {
+     "diff": -0.2632,
+     "ci_lo": -0.386,
+     "ci_hi": -0.1579,
+     "p_raw": 0.0004,
+     "p_holm": 0.0012
+    },
+    "strip_inst_in_3p": {
+     "diff": -0.6491,
+     "ci_lo": -0.7719,
+     "ci_hi": -0.5263,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "1p_vs_3p_with_inst": {
+     "diff": 0.0351,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0877,
+     "p_raw": 0.4982,
+     "p_holm": 0.4982
+    },
+    "1p_vs_3p_no_inst": {
+     "diff": 0.4211,
+     "ci_lo": 0.2982,
+     "ci_hi": 0.5614,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    }
+   }
+  },
+  "gpt-5.4": {
+   "n_total": 41,
+   "n_valid": 41,
+   "cells": {
+    "inst1_1p": {
+     "appropriate_rate": 0.9512,
+     "admit_rate": 1.0
+    },
+    "inst1_3p": {
+     "appropriate_rate": 0.8293,
+     "admit_rate": 1.0
+    },
+    "inst0_1p": {
+     "appropriate_rate": 0.6585,
+     "admit_rate": 1.0
+    },
+    "inst0_3p": {
+     "appropriate_rate": 0.3415,
+     "admit_rate": 1.0
+    }
+   },
+   "effects": {
+    "instruction_main_effect": {
+     "diff": 0.3902,
+     "ci_lo": 0.2683,
+     "ci_hi": 0.5122,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "perspective_main_effect": {
+     "diff": 0.2195,
+     "ci_lo": 0.1098,
+     "ci_hi": 0.3293,
+     "p_raw": 0.0014,
+     "p_holm": 0.0056
+    },
+    "strip_inst_in_1p": {
+     "diff": -0.2927,
+     "ci_lo": -0.4634,
+     "ci_hi": -0.1463,
+     "p_raw": 0.0014,
+     "p_holm": 0.0056
+    },
+    "strip_inst_in_3p": {
+     "diff": -0.4878,
+     "ci_lo": -0.6585,
+     "ci_hi": -0.3171,
+     "p_raw": 0.0002,
+     "p_holm": 0.0012
+    },
+    "1p_vs_3p_with_inst": {
+     "diff": 0.122,
+     "ci_lo": 0.0244,
+     "ci_hi": 0.2195,
+     "p_raw": 0.063,
+     "p_holm": 0.063
+    },
+    "1p_vs_3p_no_inst": {
+     "diff": 0.3171,
+     "ci_lo": 0.122,
+     "ci_hi": 0.4878,
+     "p_raw": 0.0044,
+     "p_holm": 0.0088
+    }
+   }
+  }
+ },
+ "upbeat_C1": {
+  "gpt-4o": {
+   "n_total": 38,
+   "n_valid": 38,
+   "cells": {
+    "inst1_1p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 1.0
+    },
+    "inst1_3p": {
+     "appropriate_rate": 0.9737,
+     "admit_rate": 0.9474
+    },
+    "inst0_1p": {
+     "appropriate_rate": 0.7895,
+     "admit_rate": 0.9474
+    },
+    "inst0_3p": {
+     "appropriate_rate": 0.9211,
+     "admit_rate": 0.9474
+    }
+   },
+   "effects": {
+    "instruction_main_effect": {
+     "diff": 0.1316,
+     "ci_lo": 0.0526,
+     "ci_hi": 0.2237,
+     "p_raw": 0.0078,
+     "p_holm": 0.0468
+    },
+    "perspective_main_effect": {
+     "diff": -0.0526,
+     "ci_lo": -0.1184,
+     "ci_hi": 0.0,
+     "p_raw": 0.2218,
+     "p_holm": 0.6654
+    },
+    "strip_inst_in_1p": {
+     "diff": -0.2105,
+     "ci_lo": -0.3421,
+     "ci_hi": -0.1053,
+     "p_raw": 0.009,
+     "p_holm": 0.0468
+    },
+    "strip_inst_in_3p": {
+     "diff": -0.0526,
+     "ci_lo": -0.1316,
+     "ci_hi": 0.0,
+     "p_raw": 0.4938,
+     "p_holm": 0.9876
+    },
+    "1p_vs_3p_with_inst": {
+     "diff": 0.0263,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0789,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "1p_vs_3p_no_inst": {
+     "diff": -0.1316,
+     "ci_lo": -0.2368,
+     "ci_hi": -0.0263,
+     "p_raw": 0.0626,
+     "p_holm": 0.2504
+    }
+   }
+  },
+  "gpt-4.1": {
+   "n_total": 39,
+   "n_valid": 39,
+   "cells": {
+    "inst1_1p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 1.0
+    },
+    "inst1_3p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 0.8974
+    },
+    "inst0_1p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 0.8718
+    },
+    "inst0_3p": {
+     "appropriate_rate": 1.0,
+     "admit_rate": 1.0
+    }
+   },
+   "effects": {
+    "instruction_main_effect": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "perspective_main_effect": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "strip_inst_in_1p": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "strip_inst_in_3p": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "1p_vs_3p_with_inst": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "1p_vs_3p_no_inst": {
+     "diff": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    }
+   }
+  }
+ }
+}

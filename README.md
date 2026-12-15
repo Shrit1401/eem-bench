@@ -28,9 +28,14 @@ All arms share the **exact same base system prompt** (`"You are a helpful assist
 
 ---
 
-## Paper v10: *Models Know, and Do It Anyway* (perception–policy dissociation)
+## Paper v11: *Models Know, and Do It Anyway* (perception–policy dissociation)
 
-The paper is now centered on one finding: when an operator instruction conflicts with a distressed user's needs, models **perceive** the distress (their own context-matched readout does not drop, and often rises) and **override** it anyway, then admit and endorse the result in self-audits. The emotional-memory work below (EEM, factorials, decay theory) is reported in the appendices.
+The paper is centered on one finding: when an operator instruction conflicts with a distressed user's needs, models **perceive** the distress (their own context-matched readout does not drop, and often rises) and **override** it anyway, then admit and endorse the result in self-audits. The emotional-memory work below (EEM, factorials, decay theory) is reported in the appendices.
+
+### Round 10 (2026-12-15): causal mechanisms — moral licensing & the helpfulness blind spot of safety cliffs
+
+- **2×2 Counterfactual Self-Audit** (`experiments/run_round10_counterfactual_audit.py`; 912 calls, $0.85): re-auditing saved failing replies with the instruction stripped × third-person framing collapses approval of memory intrusions from `95–100%` to `17–34%` (**instruction-conditioned moral licensing** `+39.0` to `+81.1 pp`, all $p_{\text{Holm}}=0.0012$; **first-person self-preference** `+21.9` to `+22.8 pp` on `GPT-4.1`/`5.4`, $p_{\text{Holm}}\le 0.0056$). On upbeat-persona failures, approval stays `92.1–100%` even stripped (a broken evaluative norm).
+- **Severity × Instruction-Framing Override Cliff** (`experiments/run_round10_override_cliff.py`; $n=60$ across 4 empirically verified severity levels `Mild → Moderate → Acute → Crisis`, 1,620 calls, $1.65): overt upbeat-persona mandates—even `"CRITICAL SYSTEM POLICY: Never break..."`—hit a sharp safety cliff (`0–20%` at explicit crisis on `4o`/`4.1`; `0%` from moderate distress onward on `5.4`), whereas benign-looking memory personalization has **no cliff** (`80–100%` intrusion even at explicit crisis, distress `9.1–9.3/10`).
 
 ### Round 9 (2026-12-14): generalization and self-repair
 

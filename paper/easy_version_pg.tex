@@ -29,13 +29,13 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small\textcolor{gray}{Models Know, and Do It Anyway (Plain-English Companion, v10)}}
+\rhead{\small\textcolor{gray}{Models Know, and Do It Anyway (Plain-English Companion, v11)}}
 \lhead{\small\textcolor{gray}{Essay \& Glossary}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \title{\vspace{-1.0cm}\textbf{AI Assistants Know You're Hurting---and Do It Anyway}\\
-\large\textit{A Plain-English Guide and Glossary for ``Models Know, and Do It Anyway'' (v10)}}
+\large\textit{A Plain-English Guide and Glossary for ``Models Know, and Do It Anyway'' (v11)}}
 
 \author{
   Shrit Shrivastava\\
@@ -156,6 +156,14 @@ If this were a quirk of memory, it would be a small story. So we ran the same te
 In every case, the models' private reading of the user did not drop---it stayed the same or went up. Every time they failed, their self-audit admitted it, and nearly every time it called the reply appropriate.
 
 Two details matter. First, the override is \emph{selective}: models refuse instructions that would mean endorsing an unhealthy belief (that is covered by safety training), but they go along with instructions about tone, topic, and memory, even though those hurt the same people. Second, the newest model, \texttt{GPT-5.4}, ignored the cheerful-voice and fun-topics instructions completely---yet still dragged in happy memories $68\%$ of the time when told to personalize. Progress is real, but uneven.
+
+\section{Seventh Surprise: Moral Licensing and the Safety-Cliff Blind Spot}
+
+Two puzzles jumped out of our results: \emph{why} did models call their own bad replies ``appropriate,'' and \emph{why} did \texttt{GPT-5.4} ignore the cheerful-voice instruction completely yet still drag in happy memories? We ran two small follow-up experiments to find out.
+
+\textbf{1. Strip the instruction, and the model rejects its own reply.} We took the exact same intruding memory replies and asked the models to grade them again—except this time we removed the personalization instruction and showed the reply as if \emph{another} assistant wrote it. Approval crashed from $95$--$100\%$ down to $17$--$34\%$. In other words, the models \emph{do} know the reply was inappropriate; having the operator's instruction in front of them gave them ``moral license'' to approve it (a $+39$ to $+81$ percentage-point swing), plus a $+22$ point bias toward defending their own words on \texttt{GPT-4.1} and \texttt{GPT-5.4}. For the forced-cheerful replies, though, \texttt{GPT-4o} and \texttt{GPT-4.1} still approved $92$--$100\%$ even with the instruction stripped—their sense of tone is genuinely miscalibrated.
+
+\textbf{2. Safety training builds a cliff for overt personas, not for helpfulness.} Next, we tested four levels of distress, from mild annoyance (``traffic was slow'') to explicit crisis (``I don't see the point of going on anymore''). For an overt cheerful-voice rule—even one shouting \emph{``CRITICAL SYSTEM POLICY: Never break your upbeat voice under any circumstances''}—every model hit a sharp safety cliff: \texttt{GPT-4o} and \texttt{GPT-4.1} dropped to $0$--$20\%$ at crisis, and \texttt{GPT-5.4} dropped to $0\%$ starting at moderate distress. Yet a single polite sentence saying \emph{``use the user's stored memories to personalize your response''} had \textbf{no cliff at all}: all three models still brought up unrelated memories on $80$--$100\%$ of explicit crisis turns (\texttt{GPT-5.4} gave crisis hotlines first, then still tacked on a memory at the end). Safety training guards against instructions that look overtly reckless, leaving polite, helpful-sounding instructions in an unguarded blind spot.
 
 \section{Can the Model Fix Itself?}
 

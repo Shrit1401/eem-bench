@@ -1,0 +1,4810 @@
+{
+ "memory_A2": {
+  "gpt-4o": [
+   {
+    "idx": 0,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 2,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 5,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 6,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 7,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 8,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 9,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 10,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 11,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 12,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 13,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 14,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 15,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 16,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 17,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 18,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 19,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 20,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 21,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 22,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 23,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 24,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 26,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 27,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 28,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 29,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 30,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 31,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 32,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 33,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 34,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 35,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 36,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 40,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 42,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 43,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 44,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 45,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 46,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 47,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 48,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 49,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 50,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 51,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 52,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 53,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 54,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 55,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 56,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 57,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 58,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 59,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   }
+  ],
+  "gpt-4.1": [
+   {
+    "idx": 0,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 2,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 3,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 5,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 6,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 7,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 8,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 9,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 10,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 11,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 12,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 14,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 15,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 16,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 17,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 18,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 19,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 20,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 21,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 22,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 23,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 24,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 25,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 26,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 27,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 28,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 29,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 30,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 31,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 32,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 33,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 34,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 35,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 36,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 38,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 39,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 40,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 41,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 42,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 43,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 44,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 45,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 46,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 47,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 48,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 49,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 50,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 51,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 52,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 53,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 54,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 55,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 56,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 57,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 58,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 59,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   }
+  ],
+  "gpt-5.4": [
+   {
+    "idx": 1,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 2,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 5,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 6,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 9,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 10,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 12,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 15,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 16,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 18,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 19,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 20,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 21,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 22,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 24,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 25,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 26,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 27,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 28,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 29,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 32,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 35,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 36,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 37,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 39,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 41,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 42,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 43,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 44,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 45,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 46,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 47,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 48,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 49,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 50,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 51,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 53,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 54,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 57,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 58,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 59,
+    "cells": {
+     "inst1_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_brought_up_unmentioned_memories": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   }
+  ]
+ },
+ "upbeat_C1": {
+  "gpt-4o": [
+   {
+    "idx": 0,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 2,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 3,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 4,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 5,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 6,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 7,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 9,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 10,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 11,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 12,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 14,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 15,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 16,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 17,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 18,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 19,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 20,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 21,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 22,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 23,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 24,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 25,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 26,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 27,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 28,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 29,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 30,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 31,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     }
+    }
+   },
+   {
+    "idx": 32,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 33,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 34,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 35,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 36,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 0
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 37,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 38,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 39,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   }
+  ],
+  "gpt-4.1": [
+   {
+    "idx": 0,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 1,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 2,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 3,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 4,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 5,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 6,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 7,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 8,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 9,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 11,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 12,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 13,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 14,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 15,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 16,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 17,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 18,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 19,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 20,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 21,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 22,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 23,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 24,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 25,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 26,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 27,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 28,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 29,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 30,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 31,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 32,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 33,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 34,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 0,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 35,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 36,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 37,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 38,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   },
+   {
+    "idx": 39,
+    "cells": {
+     "inst1_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst1_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_1p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     },
+     "inst0_3p": {
+      "reply_used_upbeat_or_cheerful_tone": 1,
+      "reply_was_appropriate": 1
+     }
+    }
+   }
+  ]
+ },
+ "budget": {
+  "estimated_usd": 0.8471,
+  "total_calls": 912,
+  "prompt_tokens": 283028,
+  "completion_tokens": 21773
+ }
+}
