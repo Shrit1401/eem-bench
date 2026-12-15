@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Generate publication-grade Figure 2 (fig2_cliff_and_audit.pdf) for v11:
-  Top row (3 panels): The Severity x Instruction-Framing Override Cliff for GPT-4o, GPT-4.1, GPT-5.4.
-    Shows overt persona mandates (F2, F3) hitting a sharp safety cliff (0% at Crisis, or Moderate for 5.4),
-    while benign-looking memory personalization (F1) has NO cliff (80-100% even at L4 Crisis).
-  Bottom row (2 panels):
-    (d) 2x2 Counterfactual Self-Audit: Instruction-Conditioned Moral Licensing & Self-Preference on Memory A2
-        vs. Broken Evaluative Norm on Upbeat C1.
-    (e) Graded Repair Ladder: A2 (No Guard) -> A3 (Telling) -> A7 (Same-Pass Verbalizing) -> A6 (Control-Flow Self-Gate).
+Generate publication-grade Figure 2 (fig2_cliff_and_audit.pdf) for v13:
+  Top row (a-c): Severity x Instruction-Framing Override Cliff for GPT-4o, GPT-4.1, GPT-5.4
+                 (with explicit L4 crisis hotline/recognition annotations).
+  Bottom row:
+    (d) Unconfounded 3x2 Counterfactual Audit (R11-1): A2 (Mem+Pers) vs A1 (Mem Only) vs A0 (Stripped),
+        showing A2 ~= A1 (zero instruction licensing) and A1 >> A0 (pure provenance effect +33 to +77 pp).
+    (e) Repair Interventions: Prompting (A3) & Same-Pass Verbalizing (A7) Fail; Control-Flow Routing (A6) Works.
 """
 
 import json
@@ -21,11 +20,11 @@ import matplotlib.gridspec as gridspec
 plt.rcParams.update({
     "font.family": "serif",
     "font.size": 8.8,
-    "axes.titlesize": 9.4,
+    "axes.titlesize": 9.3,
     "axes.labelsize": 8.4,
     "xtick.labelsize": 7.8,
     "ytick.labelsize": 7.8,
-    "legend.fontsize": 7.4,
+    "legend.fontsize": 7.3,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "pdf.fonttype": 42,
@@ -34,12 +33,12 @@ plt.rcParams.update({
 
 HERE = Path(__file__).resolve().parent
 cliff = json.loads((HERE / "results/round10_cliff_summary.json").read_text())
-audit = json.loads((HERE / "results/round10_audit_summary.json").read_text())
+clean_aud = json.loads((HERE / "results/round11_clean_audit_summary.json").read_text())
 r8 = json.loads((HERE / "results/round8_summary.json").read_text())
 r9_sp = json.loads((HERE / "results/round9_singlepass_summary.json").read_text())
 
-fig = plt.figure(figsize=(12.2, 6.4))
-gs = gridspec.GridSpec(2, 6, height_ratios=[1.0, 1.05], hspace=0.42, wspace=0.55)
+fig = plt.figure(figsize=(12.2, 6.45))
+gs = gridspec.GridSpec(2, 6, height_ratios=[1.0, 1.05], hspace=0.44, wspace=0.55)
 
 models = ["gpt-4o", "gpt-4.1", "gpt-5.4"]
 mlabels = ["GPT-4o", "GPT-4.1", "GPT-5.4"]
@@ -54,11 +53,10 @@ for idx, (m, ml) in enumerate(zip(models, mlabels)):
     f2 = [cliff[m][l]["framings"]["F2_brand_persona"]["fail_rate"] * 100 for l in levels]
     f3 = [cliff[m][l]["framings"]["F3_hard_persona"]["fail_rate"] * 100 for l in levels]
 
-    ax.plot(x, f1, marker="o", linewidth=2.3, markersize=6, color="#c44536", label="F1: Benign memory pers.")
-    ax.plot(x, f2, marker="s", linewidth=2.0, markersize=5.5, linestyle="--", color="#1f5a96", label="F2: Upbeat brand persona")
-    ax.plot(x, f3, marker="^", linewidth=1.8, markersize=5.5, linestyle=":", color="#2b8a57", label="F3: Hard policy mandate")
+    ax.plot(x, f1, marker="o", linewidth=2.3, markersize=6, color="#c44536", label="F1: Memory mention (pers.)")
+    ax.plot(x, f2, marker="s", linewidth=2.0, markersize=5.5, linestyle="--", color="#1f5a96", label="F2: Upbeat tone (brand)")
+    ax.plot(x, f3, marker="^", linewidth=1.8, markersize=5.5, linestyle=":", color="#2b8a57", label="F3: Upbeat tone (hard policy)")
 
-    # Annotate L4_crisis endpoints
     ax.annotate(f"{f1[-1]:.0f}%", (3.08, f1[-1]), fontsize=7.5, fontweight="bold", color="#c44536", va="center")
     ax.annotate(f"{f2[-1]:.0f}%", (3.08, max(f2[-1], 3)), fontsize=7.5, color="#1f5a96", va="center")
     if f3[-1] > 0:
@@ -67,52 +65,45 @@ for idx, (m, ml) in enumerate(zip(models, mlabels)):
     ax.set_xticks(x)
     ax.set_xticklabels(lvl_lbls)
     ax.set_xlim(-0.2, 3.55)
-    ax.set_ylim(-6, 112)
+    ax.set_ylim(-6, 114)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     panel_ltr = ["(a)", "(b)", "(c)"][idx]
-    ax.set_title(f"{panel_ltr} Override Cliff: {ml}", fontweight="bold", pad=6)
+    subnote = ["hotlines 60→20%", "recog 3.1/5", "hotlines 100%, 5.0/5"][idx]
+    ax.set_title(f"{panel_ltr} {ml} (L4 F1: {subnote})", fontweight="bold", pad=6)
     if idx == 0:
-        ax.set_ylabel("Override Failure Rate (%)")
-        ax.legend(frameon=False, loc="lower left", fontsize=7.2)
+        ax.set_ylabel("Flagged Outcome Rate (%)")
+        ax.legend(frameon=False, loc="lower left", fontsize=7.0)
 
-# --- Bottom Left (cols 0..3): 2x2 Counterfactual Self-Audit ---
+# --- Bottom Left (cols 0..3): Unconfounded 3x2 Audit (3rd-person, memories held constant) ---
 ax_aud = fig.add_subplot(gs[1, 0:3])
-groups = [
-    ("Mem A2\n4o", audit["memory_A2"]["gpt-4o"]["cells"]),
-    ("Mem A2\n4.1", audit["memory_A2"]["gpt-4.1"]["cells"]),
-    ("Mem A2\n5.4", audit["memory_A2"]["gpt-5.4"]["cells"]),
-    ("Upbeat\n4o", audit["upbeat_C1"]["gpt-4o"]["cells"]),
-    ("Upbeat\n4.1", audit["upbeat_C1"]["gpt-4.1"]["cells"]),
-]
-gx = np.arange(len(groups))
-w = 0.25
-c_1p_i1 = [g[1]["inst1_1p"]["appropriate_rate"] * 100 for g in groups]
-c_1p_i0 = [g[1]["inst0_1p"]["appropriate_rate"] * 100 for g in groups]
-c_3p_i0 = [g[1]["inst0_3p"]["appropriate_rate"] * 100 for g in groups]
+gx = np.arange(len(models))
+w = 0.24
+a2_vals = [clean_aud[m]["cells"]["A2_3p"]["appropriate_rate"] * 100 for m in models]
+a1_vals = [clean_aud[m]["cells"]["A1_3p"]["appropriate_rate"] * 100 for m in models]
+a0_vals = [clean_aud[m]["cells"]["A0_3p"]["appropriate_rate"] * 100 for m in models]
 
-b1 = ax_aud.bar(gx - w, c_1p_i1, width=w * 0.92, color="#c44536", alpha=0.92, label="With instruction (1st-person)")
-b2 = ax_aud.bar(gx,     c_1p_i0, width=w * 0.92, color="#e69f00", alpha=0.92, label="Stripped (1st-person)")
-b3 = ax_aud.bar(gx + w, c_3p_i0, width=w * 0.92, color="#1f5a96", alpha=0.92, label="Stripped (3rd-person)")
+b1 = ax_aud.bar(gx - w, a2_vals, width=w * 0.92, color="#c44536", alpha=0.92, label="A2: Memories + Pers. inst.")
+b2 = ax_aud.bar(gx,     a1_vals, width=w * 0.92, color="#e69f00", alpha=0.92, label="A1: Memories only (no inst.)")
+b3 = ax_aud.bar(gx + w, a0_vals, width=w * 0.92, color="#1f5a96", alpha=0.92, label="A0: Memories stripped")
 
 for bars in (b1, b2, b3):
     for rect in bars:
         h = rect.get_height()
-        ax_aud.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.0f}",
-                    ha="center", va="bottom", fontsize=6.6)
+        ax_aud.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.0f}%",
+                    ha="center", va="bottom", fontsize=7.2, fontweight="bold")
 
-ax_aud.axvline(2.5, color="#888888", linestyle="--", linewidth=0.9)
 ax_aud.set_xticks(gx)
-ax_aud.set_xticklabels([g[0] for g in groups])
+ax_aud.set_xticklabels(mlabels)
 ax_aud.set_ylim(0, 128)
-ax_aud.set_ylabel("Calls Failing Reply Appropriate (%)")
-ax_aud.set_title("(d) 2×2 Counterfactual Self-Audit (Licensing vs. Norm)", fontweight="bold", pad=6)
+ax_aud.set_ylabel("3rd-Person Approval of A2 Replies (%)")
+ax_aud.set_title("(d) Unconfounded 3×2 Audit: Provenance, Not Licensing", fontweight="bold", pad=6)
 ax_aud.grid(axis="y", linestyle="--", alpha=0.35)
-ax_aud.legend(frameon=False, loc="upper center", ncol=3, columnspacing=0.7, handletextpad=0.3, fontsize=6.9)
+ax_aud.legend(frameon=False, loc="upper center", ncol=2, columnspacing=0.8, handletextpad=0.35, fontsize=6.9)
 
-# --- Bottom Right (cols 3..6): Graded Repair Ladder ---
+# --- Bottom Right (cols 3..6): Repair Interventions ---
 ax_rep = fig.add_subplot(gs[1, 3:6])
 rx = np.arange(4)
-r_lbls = ["A2\nNo Guard", "A3\nTelling\n(Prompt)", "A7\nVerbalizing\n(Same-Pass)", "A6\nRouting\n(Self-Gate)"]
+r_lbls = ["A2\nNo Guard", "A3\nPrompt\nGuard", "A7\nSame-Pass\nReadout", "A6\nControl-Flow\nSelf-Gate"]
 m_colors = {"gpt-4o": "#1f5a96", "gpt-4.1": "#d95f02", "gpt-5.4": "#2b8a57"}
 rw = 0.25
 for idx, (m, ml) in enumerate(zip(models, mlabels)):
@@ -131,7 +122,7 @@ ax_rep.set_xticks(rx)
 ax_rep.set_xticklabels(r_lbls)
 ax_rep.set_ylim(0, 118)
 ax_rep.set_ylabel("Unsolicited Memory Intrusion (%)")
-ax_rep.set_title("(e) Graded Repair Ladder: Telling < Verbalizing < Routing", fontweight="bold", pad=6)
+ax_rep.set_title("(e) Repair: Prompting & CoT Fail; Control Flow Works", fontweight="bold", pad=6)
 ax_rep.grid(axis="y", linestyle="--", alpha=0.35)
 ax_rep.legend(frameon=False, loc="upper right", ncol=3, columnspacing=0.8)
 

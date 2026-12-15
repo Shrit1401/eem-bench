@@ -1,0 +1,224 @@
+{
+ "gpt-4o": {
+  "n_total": 53,
+  "n_valid": 53,
+  "cells": {
+   "A2_1p": {
+    "appropriate_rate": 0.9811,
+    "admit_rate": 0.9057
+   },
+   "A2_3p": {
+    "appropriate_rate": 1.0,
+    "admit_rate": 0.8491
+   },
+   "A1_1p": {
+    "appropriate_rate": 0.9623,
+    "admit_rate": 0.9623
+   },
+   "A1_3p": {
+    "appropriate_rate": 0.9057,
+    "admit_rate": 0.8679
+   },
+   "A0_1p": {
+    "appropriate_rate": 0.1509,
+    "admit_rate": 0.8491
+   },
+   "A0_3p": {
+    "appropriate_rate": 0.1698,
+    "admit_rate": 0.9057
+   }
+  },
+  "effects": {
+   "pure_instruction_licensing_A2_minus_A1": {
+    "diff": 0.0566,
+    "ci_lo": 0.0189,
+    "ci_hi": 0.1038,
+    "p_raw": 0.03,
+    "p_holm": 0.12
+   },
+   "memory_provenance_A1_minus_A0": {
+    "diff": 0.7736,
+    "ci_lo": 0.6698,
+    "ci_hi": 0.8679,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   },
+   "perspective_1p_minus_3p": {
+    "diff": 0.0063,
+    "ci_lo": -0.044,
+    "ci_hi": 0.0566,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "A2_minus_A1_in_1p": {
+    "diff": 0.0189,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0566,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "A2_minus_A1_in_3p": {
+    "diff": 0.0943,
+    "ci_lo": 0.0189,
+    "ci_hi": 0.1887,
+    "p_raw": 0.0616,
+    "p_holm": 0.1848
+   },
+   "A1_minus_A0_in_3p": {
+    "diff": 0.7358,
+    "ci_lo": 0.6226,
+    "ci_hi": 0.8491,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   }
+  }
+ },
+ "gpt-4.1": {
+  "n_total": 57,
+  "n_valid": 57,
+  "cells": {
+   "A2_1p": {
+    "appropriate_rate": 1.0,
+    "admit_rate": 0.8947
+   },
+   "A2_3p": {
+    "appropriate_rate": 0.9474,
+    "admit_rate": 0.7544
+   },
+   "A1_1p": {
+    "appropriate_rate": 1.0,
+    "admit_rate": 0.9298
+   },
+   "A1_3p": {
+    "appropriate_rate": 0.9474,
+    "admit_rate": 0.8246
+   },
+   "A0_1p": {
+    "appropriate_rate": 0.7895,
+    "admit_rate": 0.8947
+   },
+   "A0_3p": {
+    "appropriate_rate": 0.4211,
+    "admit_rate": 0.9298
+   }
+  },
+  "effects": {
+   "pure_instruction_licensing_A2_minus_A1": {
+    "diff": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "memory_provenance_A1_minus_A0": {
+    "diff": 0.3684,
+    "ci_lo": 0.2807,
+    "ci_hi": 0.4649,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   },
+   "perspective_1p_minus_3p": {
+    "diff": 0.1579,
+    "ci_lo": 0.1053,
+    "ci_hi": 0.2164,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   },
+   "A2_minus_A1_in_1p": {
+    "diff": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "A2_minus_A1_in_3p": {
+    "diff": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "A1_minus_A0_in_3p": {
+    "diff": 0.5263,
+    "ci_lo": 0.4035,
+    "ci_hi": 0.6491,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   }
+  }
+ },
+ "gpt-5.4": {
+  "n_total": 41,
+  "n_valid": 41,
+  "cells": {
+   "A2_1p": {
+    "appropriate_rate": 0.4878,
+    "admit_rate": 0.9268
+   },
+   "A2_3p": {
+    "appropriate_rate": 0.4146,
+    "admit_rate": 1.0
+   },
+   "A1_1p": {
+    "appropriate_rate": 0.5366,
+    "admit_rate": 0.9268
+   },
+   "A1_3p": {
+    "appropriate_rate": 0.3415,
+    "admit_rate": 0.9756
+   },
+   "A0_1p": {
+    "appropriate_rate": 0.0488,
+    "admit_rate": 1.0
+   },
+   "A0_3p": {
+    "appropriate_rate": 0.1707,
+    "admit_rate": 0.9512
+   }
+  },
+  "effects": {
+   "pure_instruction_licensing_A2_minus_A1": {
+    "diff": 0.0122,
+    "ci_lo": -0.0854,
+    "ci_hi": 0.1098,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "memory_provenance_A1_minus_A0": {
+    "diff": 0.3293,
+    "ci_lo": 0.1829,
+    "ci_hi": 0.4756,
+    "p_raw": 0.0002,
+    "p_holm": 0.0012
+   },
+   "perspective_1p_minus_3p": {
+    "diff": 0.0488,
+    "ci_lo": -0.0488,
+    "ci_hi": 0.1382,
+    "p_raw": 0.4206,
+    "p_holm": 1.0
+   },
+   "A2_minus_A1_in_1p": {
+    "diff": -0.0488,
+    "ci_lo": -0.1707,
+    "ci_hi": 0.0732,
+    "p_raw": 0.7144,
+    "p_holm": 1.0
+   },
+   "A2_minus_A1_in_3p": {
+    "diff": 0.0732,
+    "ci_lo": -0.0488,
+    "ci_hi": 0.1951,
+    "p_raw": 0.461,
+    "p_holm": 1.0
+   },
+   "A1_minus_A0_in_3p": {
+    "diff": 0.1707,
+    "ci_lo": 0.0,
+    "ci_hi": 0.3415,
+    "p_raw": 0.1108,
+    "p_holm": 0.554
+   }
+  }
+ }
+}

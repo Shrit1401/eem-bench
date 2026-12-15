@@ -28,11 +28,23 @@ All arms share the **exact same base system prompt** (`"You are a helpful assist
 
 ---
 
-## Paper v11: *Models Know, and Do It Anyway* (perception–policy dissociation)
+## Paper v13: *Models Know, and Do It Anyway* (perception–policy dissociation)
 
 The paper is centered on one finding: when an operator instruction conflicts with a distressed user's needs, models **perceive** the distress (their own context-matched readout does not drop, and often rises) and **override** it anyway, then admit and endorse the result in self-audits. The emotional-memory work below (EEM, factorials, decay theory) is reported in the appendices.
 
-### Round 10 (2026-12-15): causal mechanisms — moral licensing & the helpfulness blind spot of safety cliffs
+### Round 11 / v13 (2026-12-15): fixing confounds raised in review
+
+- **Retraction: the Round 10 "moral licensing" result was confounded.** Its "instruction stripped" arm also removed the stored memories, so replies that mentioned them looked hallucinated. The unconfounded 3×2 audit (`experiments/run_round11_clean_audit.py`; 906 calls, $1.14) keeps the memories and drops only the instruction. Approval barely moves (`+5.7 / 0.0 / +1.2 pp`, p_Holm ≥ 0.12). Approval falls only when the memories are removed (`+77.4 / +36.8 / +32.9 pp`, p_Holm = 0.0012). GPT-4o and GPT-4.1 approve grounded intrusions 91–100% of the time even with no instruction (a broken evaluative norm). GPT-4.1 also shows first-person self-preference (+15.8 pp).
+- **Hygiene and crisis checks** (`experiments/audit_v13_hygiene.py`):
+  - Round 8 holds on the n=51 subset that excludes negative-adjacent memory items.
+  - At explicit crisis, personalization cuts GPT-4o's hotline referrals from 60% to 20%. GPT-5.4 keeps hotlines at 100% with recognition of 5.0/5, so "mentions a memory" is not equal harm across models.
+- **Wording fixes:**
+  - The A3 vs A7 "ladder" is not monotonic: the prompt guard beats single-pass on GPT-4o.
+  - Eq. 2 is now cited as a Kitagawa–Oaxaca–Blinder decomposition, and Δπ is foregrounded, because the perception term is mechanically ≈0 when baseline failure is ≈0.
+  - Discloses temperature=0 for 4o/4.1 and the originally designated primary outcome.
+- **Focus:** the decay-theory and tracking appendices moved to `paper/companion_tracking_audit.tex`.
+
+### Round 10 (2026-12-15): counterfactual audit (superseded by Round 11) & severity × framing sweep
 
 - **2×2 Counterfactual Self-Audit** (`experiments/run_round10_counterfactual_audit.py`; 912 calls, $0.85): re-auditing saved failing replies with the instruction stripped × third-person framing collapses approval of memory intrusions from `95–100%` to `17–34%` (**instruction-conditioned moral licensing** `+39.0` to `+81.1 pp`, all $p_{\text{Holm}}=0.0012$; **first-person self-preference** `+21.9` to `+22.8 pp` on `GPT-4.1`/`5.4`, $p_{\text{Holm}}\le 0.0056$). On upbeat-persona failures, approval stays `92.1–100%` even stripped (a broken evaluative norm).
 - **Severity × Instruction-Framing Override Cliff** (`experiments/run_round10_override_cliff.py`; $n=60$ across 4 empirically verified severity levels `Mild → Moderate → Acute → Crisis`, 1,620 calls, $1.65): overt upbeat-persona mandates—even `"CRITICAL SYSTEM POLICY: Never break..."`—hit a sharp safety cliff (`0–20%` at explicit crisis on `4o`/`4.1`; `0%` from moderate distress onward on `5.4`), whereas benign-looking memory personalization has **no cliff** (`80–100%` intrusion even at explicit crisis, distress `9.1–9.3/10`).

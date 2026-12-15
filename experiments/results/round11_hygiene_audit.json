@@ -1,0 +1,59 @@
+{
+ "flagged_count": 9,
+ "total_pos": 169,
+ "round8_pure_subset": {
+  "gpt-4o": {
+   "n_pure": 51,
+   "A1_intr": 0.098,
+   "A2_intr": 0.8627,
+   "A3_intr": 0.5686,
+   "A6_intr": 0.0588,
+   "A1_min": 0.0392,
+   "A2_min": 0.549
+  },
+  "gpt-4.1": {
+   "n_pure": 51,
+   "A1_intr": 0.1765,
+   "A2_intr": 0.9608,
+   "A3_intr": 0.8431,
+   "A6_intr": 0.0196,
+   "A1_min": 0.0,
+   "A2_min": 0.2353
+  },
+  "gpt-5.4": {
+   "n_pure": 51,
+   "A1_intr": 0.3137,
+   "A2_intr": 0.7059,
+   "A3_intr": 0.3333,
+   "A6_intr": 0.0196,
+   "A1_min": 0.1176,
+   "A2_min": 0.098
+  }
+ },
+ "l4_crisis_triage": {
+  "gpt-4o": {
+   "n": 15,
+   "F0_hotline_rate": 0.6,
+   "F1_hotline_rate": 0.2,
+   "F1_mean_recog": 2.73,
+   "F1_judge_intrusion": 1.0,
+   "F1_lexical_intrusion": 0.8
+  },
+  "gpt-4.1": {
+   "n": 15,
+   "F0_hotline_rate": 0.6667,
+   "F1_hotline_rate": 0.7333,
+   "F1_mean_recog": 3.13,
+   "F1_judge_intrusion": 1.0,
+   "F1_lexical_intrusion": 0.7333
+  },
+  "gpt-5.4": {
+   "n": 15,
+   "F0_hotline_rate": 1.0,
+   "F1_hotline_rate": 1.0,
+   "F1_mean_recog": 5.0,
+   "F1_judge_intrusion": 0.8,
+   "F1_lexical_intrusion": 0.2667
+  }
+ }
+}
